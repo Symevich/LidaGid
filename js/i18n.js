@@ -1,6 +1,8 @@
 /* ============================================================
-   i18n.js — language management for LidaGid
-   Supported: 'be' (Беларуская), 'ru' (Русский), 'en' (English)
+   i18n.js — слоўнік ЛідаГіда
+   Тры мовы: 'be' (беларуская), 'ru' (русский), 'en' (English).
+   Усе тэксты інтэрфейсу жывуць тут, каб іх можна было правяраць
+   і перакладаць асобна ад кода.
    ============================================================ */
 
 const I18N = (() => {
@@ -9,6 +11,7 @@ const I18N = (() => {
   const DEFAULT     = 'be';
 
   const STRINGS = {
+    /* ─────────────────────────── БЕЛАРУСКАЯ ─────────────────────────── */
     be: {
       appTitle:          'Аўдыёгід па горадзе Ліда',
       sights:            'Славутасці',
@@ -16,21 +19,72 @@ const I18N = (() => {
       people:            'Вядомыя людзі',
       sightsTitle:       'Славутасці Ліды',
       enterprisesTitle:  'Прадпрыемствы Ліды',
-      peopleTitle:       'Вядомыя людзі Лідчыны',
-      back:              '← Назад',
-      loading:           'Загрузка дадзеных...',
-      loadingObj:        'Загрузка матэрыялу...',
+      peopleTitle:       'Вядомыя людзі Ліды',
+      back:              'Назад',
+      loading:           'Загрузка дадзеных…',
+      loadingObj:        'Загрузка матэрыялу…',
       errorLoad:         'Не ўдалося загрузіць дадзеныя. Паспрабуйце абнавіць старонку.',
       errorObj:          'Памылка загрузкі дадзеных. Паспрабуйце пазней.',
-      errorNoId:         "Не перададзены id аб'екта. Перайдзіце са спісу.",
-      errorNotFound:     "Аб'ект не знойдзены.",
+      errorNotFound:     'Матэрыял не знойдзены.',
       errorGoHome:       'Вярнуцца на галоўную',
-      empty:             'Пакуль у гэтым раздзеле няма матэрыялаў.',
+      empty:             'Тут пакуль няма матэрыялаў.',
       noDesc:            '<p>Апісанне адсутнічае.</p>',
       noTitle:           'Без назвы',
-      audioNotSupported: 'Ваш браўзер не падтрымлівае аўдыёэлемент.',
-      pageTitle:         '| Аўдыёгід па Лідзе',
-      /* Share — chrome button + modal (offline: no network request) */
+      audioNotSupported: 'Ваш браузер не падтрымлівае аўдыёэлемент.',
+      pageTitle:         '| ЛідаГід',
+      retry:             'Паўтарыць',
+      brand:             'ЛідаГід',
+
+      /* ── Навігацыя ── */
+      navHome:           'Галоўная',
+      navSights:         'Славутасці',
+      navEnterprises:    'Прадпрыемствы',
+      navPeople:         'Людзі',
+      navMap:            'Карта',
+      navSections:       'Раздзелы гіда',
+
+      /* ── Галоўная ── */
+      homeEyebrow:       'Аўдыёгід па горадзе',
+      homeTitle:         'Ліда',
+      homeLead:          'Славутасці, прадпрыемствы і людзі горада — у адным гідзе.',
+      sightsDesc:        'Замкі, храмы, помнікі і мясціны, з якіх пачынаецца Ліда.',
+      enterprisesDesc:   'Прадпрыемствы, якія фарміруюць эканоміку і вобраз горада.',
+      peopleDesc:        'Людзі, чые імёны і справы звязаны з Лідай.',
+      countSights:       '{n} славутасцяў',
+      countEnterprises:  '{n} прадпрыемстваў',
+      countPeople:       '{n} чалавек',
+      badgeSights:       'Візітоўка Ліды',
+      badgeEnterprises:  'З Ліды',
+      badgePeople:       'З Ліды',
+      sourceSights:      'Славутасць',
+      sourceEnterprises: 'Прадпрыемства',
+      sourcePeople:      'Чалавек',
+      sightsLead:        'Мясціны, з якіх пачынаецца знаёмства з Лідай.',
+      enterprisesLead:   'Прадпрыемствы, якія ствараюць працоўную гісторыю горада.',
+      peopleLead:        'Людзі, чые лёсы і справы пакінулі след у Лідзе.',
+
+      /* ── Аб'ект ── */
+      howToGet:          'Як дабрацца',
+      audioPlay:         'Прайграць',
+      audioPause:        'Пауза',
+      audioBack15:       'Назад на 15 секунд',
+      audioFwd15:        'Наперад на 15 секунд',
+      audioSpeed:        'Хуткасць',
+
+      /* ── Квіз ── */
+      quizTitle:         'Праверце сябе',
+      quizCorrect:       'Правільна!',
+      quizWrong:         'Няправільна.',
+      quizAnswer:        'Правільны адказ: {answer}',
+
+      /* ── Галерэя ── */
+      galleryLabel:      'Фотаздымкі: {total}',
+      galleryAlt:        '{title} — фота {n} з {total}',
+      galleryGoTo:       'Паказаць фота {n} з {total}',
+      galleryPrev:       'Папярэдняе фота',
+      galleryNext:       'Наступнае фота',
+
+      /* ── Падзяліцца ── */
       share:             'Падзяліцца',
       shareAria:         'Падзяліцца спасылкай на гэтую старонку',
       shareTo:           'Падзяліцца ў…',
@@ -43,24 +97,24 @@ const I18N = (() => {
       qrHint:            'Навядзіце камеру тэлефона на код, каб адкрыць старонку',
       qrUnavailable:     'Не ўдалося згенераваць QR-код.',
       linkCopied:        'Спасылка скапіравана',
-      shareFailed:       'Не ўдалося скапіраваць спасылку',
-      /* Mini quiz / gamification — only the quiz itself is on the
-         object page; these counter strings are kept for the moment the
-         "X of N" progress badge is switched back on. */
-      quizTitle:         'Праверце сябе',
-      quizCorrect:       'Правільна!',
-      quizWrong:         'Няправільна.',
-      quizAnswer:        'Правільны адказ: {answer}',
-      quizBadge:         'Квіз пройдзены',
-      quizProgress:      'Квізы: {done} з {total}',
-      quizProgressAria:  'Прагрэс па квізах',
-      /* Photo carousel — only used by records that carry more than one picture */
-      galleryLabel:      'Фотаздымкі: {total}',
-      galleryAlt:        '{title} — фота {n} з {total}',
-      galleryGoTo:       'Паказаць фота {n} з {total}',
-      galleryPrev:       'Папярэдняе фота',
-      galleryNext:       'Наступнае фота',
+      shareFailed:       'Не ўдалося скапіяваць спасылку',
+
+      /* ── Карта ── */
+      homeMapTitle:      'Ліда на карце',
+      openBigMap:        'Адкрыць вялікую карту',
+      mapTitle:          'Карта Ліды',
+      mapMyLocation:     'Маё месцазнаходжанне',
+      mapOffline:        'Карта недаступная без інтэрнэту',
+      mapLocateError:    'Не ўдалося вызначыць месцазнаходжанне',
+      mapOpen:           'Адкрыць',
+      mapAll:            'Усе',
+      mapSights:         'Славутасці',
+      mapEnterprises:    'Прадпрыемствы',
+      mapPeople:         'Людзі',
+      mapLegend:         'Легенда',
     },
+
+    /* ─────────────────────────── РУССКИЙ ─────────────────────────── */
     ru: {
       appTitle:          'Аудиогид по городу Лида',
       sights:            'Достопримечательности',
@@ -69,20 +123,65 @@ const I18N = (() => {
       sightsTitle:       'Достопримечательности Лиды',
       enterprisesTitle:  'Предприятия Лиды',
       peopleTitle:       'Известные люди Лиды',
-      back:              '← Назад',
-      loading:           'Загрузка данных...',
-      loadingObj:        'Загрузка материала...',
+      back:              'Назад',
+      loading:           'Загрузка данных…',
+      loadingObj:        'Загрузка материала…',
       errorLoad:         'Не удалось загрузить данные. Попробуйте обновить страницу.',
       errorObj:          'Ошибка загрузки данных. Попробуйте позже.',
-      errorNoId:         'Не передан id объекта. Перейдите из списка.',
-      errorNotFound:     'Объект не найден.',
+      errorNotFound:     'Материал не найден.',
       errorGoHome:       'Вернуться на главную',
-      empty:             'В этом разделе пока нет материалов.',
+      empty:             'Здесь пока нет материалов.',
       noDesc:            '<p>Описание отсутствует.</p>',
       noTitle:           'Без названия',
       audioNotSupported: 'Ваш браузер не поддерживает аудиоэлемент.',
-      pageTitle:         '| Аудиогид по Лиде',
-      /* Share — chrome button + modal (offline: no network request) */
+      pageTitle:         '| ЛидаГид',
+      retry:             'Повторить',
+      brand:             'ЛидаГид',
+
+      navHome:           'Главная',
+      navSights:         'Достопримечательности',
+      navEnterprises:    'Предприятия',
+      navPeople:         'Люди',
+      navMap:            'Карта',
+      navSections:       'Разделы гида',
+
+      homeEyebrow:       'Аудиогид по городу',
+      homeTitle:         'Лида',
+      homeLead:          'Достопримечательности, предприятия и люди города — в одном гиде.',
+      sightsDesc:        'Замки, храмы, памятники и места, с которых начинается Лида.',
+      enterprisesDesc:   'Предприятия, которые формируют экономику и облик города.',
+      peopleDesc:        'Люди, чьи имена и дела связаны с Лидой.',
+      countSights:       '{n} достопримечательностей',
+      countEnterprises:  '{n} предприятий',
+      countPeople:       '{n} человек',
+      badgeSights:       'Визитка Лиды',
+      badgeEnterprises:  'Из Лиды',
+      badgePeople:       'Из Лиды',
+      sourceSights:      'Достопримечательность',
+      sourceEnterprises: 'Предприятие',
+      sourcePeople:      'Человек',
+      sightsLead:        'Места, с которых начинается знакомство с Лидой.',
+      enterprisesLead:   'Предприятия, которые создают трудовую историю города.',
+      peopleLead:        'Люди, чьи судьбы и дела оставили след в Лиде.',
+
+      howToGet:          'Как добраться',
+      audioPlay:         'Воспроизвести',
+      audioPause:        'Пауза',
+      audioBack15:       'Назад на 15 секунд',
+      audioFwd15:        'Вперёд на 15 секунд',
+      audioSpeed:        'Скорость',
+
+      quizTitle:         'Проверьте себя',
+      quizCorrect:       'Правильно!',
+      quizWrong:         'Неправильно.',
+      quizAnswer:        'Правильный ответ: {answer}',
+
+      galleryLabel:      'Фотографии: {total}',
+      galleryAlt:        '{title} — фото {n} из {total}',
+      galleryGoTo:       'Показать фото {n} из {total}',
+      galleryPrev:       'Предыдущее фото',
+      galleryNext:       'Следующее фото',
+
       share:             'Поделиться',
       shareAria:         'Поделиться ссылкой на эту страницу',
       shareTo:           'Поделиться в…',
@@ -96,74 +195,115 @@ const I18N = (() => {
       qrUnavailable:     'Не удалось сгенерировать QR-код.',
       linkCopied:        'Ссылка скопирована',
       shareFailed:       'Не удалось скопировать ссылку',
-      /* Mini quiz / gamification — only the quiz itself is on the
-         object page; these counter strings are kept for the moment the
-         "X of N" progress badge is switched back on. */
-      quizTitle:         'Проверьте себя',
-      quizCorrect:       'Правильно!',
-      quizWrong:         'Неправильно.',
-      quizAnswer:        'Правильный ответ: {answer}',
-      quizBadge:         'Квиз пройден',
-      quizProgress:      'Квизы: {done} из {total}',
-      quizProgressAria:  'Прогресс по квизам',
-      /* Photo carousel — only used by records that carry more than one picture */
-      galleryLabel:      'Фотографии: {total}',
-      galleryAlt:        '{title} — фото {n} из {total}',
-      galleryGoTo:       'Показать фото {n} из {total}',
-      galleryPrev:       'Предыдущее фото',
-      galleryNext:       'Следующее фото',
+
+      homeMapTitle:      'Лида на карте',
+      openBigMap:        'Открыть большую карту',
+      mapTitle:          'Карта Лиды',
+      mapMyLocation:     'Моё местоположение',
+      mapOffline:        'Карта недоступна без интернета',
+      mapLocateError:    'Не удалось определить местоположение',
+      mapOpen:           'Открыть',
+      mapAll:            'Все',
+      mapSights:         'Достопримечательности',
+      mapEnterprises:    'Предприятия',
+      mapPeople:         'Люди',
+      mapLegend:         'Легенда',
     },
+
+    /* ─────────────────────────── ENGLISH ─────────────────────────── */
     en: {
-      appTitle:          'Audio Guide to the City of Lida',
+      appTitle:          'Audio guide to the city of Lida',
       sights:            'Sights',
       enterprises:       'Enterprises',
-      people:            'Notable People',
+      people:            'Famous people',
       sightsTitle:       'Sights of Lida',
-      enterprisesTitle:  'Enterprises of Lida',
-      peopleTitle:       'Notable People of Lida',
-      back:              '← Back',
-      loading:           'Loading data...',
-      loadingObj:        'Loading content...',
-      errorLoad:         'Failed to load data. Please refresh the page.',
-      errorObj:          'Error loading data. Please try again later.',
-      errorNoId:         'No object ID provided. Please navigate from the list.',
-      errorNotFound:     'Object not found.',
-      errorGoHome:       'Return to Home',
-      empty:             'No content in this section yet.',
+      enterprisesTitle:  'Lida Enterprises',
+      peopleTitle:       'Famous People of Lida',
+      back:              'Back',
+      loading:           'Loading data…',
+      loadingObj:        'Loading the article…',
+      errorLoad:         'Could not load the data. Try refreshing the page.',
+      errorObj:          'Could not load the data. Please try again later.',
+      errorNotFound:     'The article was not found.',
+      errorGoHome:       'Back to the home page',
+      empty:             'There is nothing here yet.',
       noDesc:            '<p>No description available.</p>',
       noTitle:           'Untitled',
       audioNotSupported: 'Your browser does not support the audio element.',
-      pageTitle:         '| Lida Audio Guide',
-      /* Share — chrome button + modal (offline: no network request) */
-      share:             'Share',
-      shareAria:         'Share a link to this page',
-      shareTo:           'Share to...',
-      shareToNetwork:    'Share to {network}',
-      shareCopyLink:     'Copy link',
-      shareMore:         'More…',
-      shareClose:        'Close the window',
-      qrAlt:             'QR code with the link to this page',
-      qrTitle:           'Link to the page',
-      qrHint:            'Point your phone camera at the code to open this page',
-      qrUnavailable:     'Could not generate the QR code.',
-      linkCopied:        'Link copied',
-      shareFailed:       'Could not copy the link',
-      /* Mini quiz / gamification — only the quiz itself is on the
-         object page; these counter strings are kept for the moment the
-         "X of N" progress badge is switched back on. */
+      pageTitle:         '| LidaGid',
+      retry:             'Retry',
+      brand:             'LidaGid',
+
+      navHome:           'Home',
+      navSights:         'Sights',
+      navEnterprises:    'Enterprises',
+      navPeople:         'People',
+      navMap:            'Map',
+      navSections:       'Guide sections',
+
+      homeEyebrow:       'Audio guide to the city',
+      homeTitle:         'Lida',
+      homeLead:          'Sights, enterprises and people of the city in one guide.',
+      sightsDesc:        'Castles, churches, monuments and places that tell the story of Lida.',
+      enterprisesDesc:   'The enterprises that shape the city’s economy and character.',
+      peopleDesc:        'People whose names and deeds are linked to Lida.',
+      countSights:       '{n} sights',
+      countEnterprises:  '{n} enterprises',
+      countPeople:       '{n} people',
+      badgeSights:       'Lida’s landmark',
+      badgeEnterprises:  'From Lida',
+      badgePeople:       'From Lida',
+      sourceSights:      'Sight',
+      sourceEnterprises: 'Enterprise',
+      sourcePeople:      'Person',
+      sightsLead:        'The places where a visit to Lida begins.',
+      enterprisesLead:   'The enterprises that write the city’s working history.',
+      peopleLead:        'People whose lives and work left a mark on Lida.',
+
+      howToGet:          'How to get there',
+      audioPlay:         'Play',
+      audioPause:        'Pause',
+      audioBack15:       'Back 15 seconds',
+      audioFwd15:        'Forward 15 seconds',
+      audioSpeed:        'Speed',
+
       quizTitle:         'Test yourself',
       quizCorrect:       'Correct!',
       quizWrong:         'Not quite.',
       quizAnswer:        'The correct answer is: {answer}',
-      quizBadge:         'Quiz completed',
-      quizProgress:      'Quizzes: {done} of {total}',
-      quizProgressAria:  'Quiz progress',
-      /* Photo carousel — only used by records that carry more than one picture */
-      galleryLabel:      'Photographs: {total}',
+
+      galleryLabel:      'Photos: {total}',
       galleryAlt:        '{title} — photo {n} of {total}',
       galleryGoTo:       'Show photo {n} of {total}',
       galleryPrev:       'Previous photo',
       galleryNext:       'Next photo',
+
+      share:             'Share',
+      shareAria:         'Share a link to this page',
+      shareTo:           'Share to…',
+      shareToNetwork:    'Share to {network}',
+      shareCopyLink:     'Copy the link',
+      shareMore:         'More…',
+      shareClose:        'Close the window',
+      qrAlt:             'QR code with the link to this page',
+      qrTitle:           'Link to the page',
+      qrHint:            'Point your phone camera at the code to open the page',
+      qrUnavailable:     'Could not generate the QR code.',
+      linkCopied:        'Link copied',
+      shareFailed:       'Could not copy the link',
+
+      homeMapTitle:      'Lida on the map',
+      openBigMap:        'Open the big map',
+      mapTitle:          'Map of Lida',
+      mapMyLocation:     'My location',
+      mapOffline:        'The map is unavailable offline',
+      mapLocateError:    'Could not determine your location',
+      mapOpen:           'Open',
+      mapAll:            'All',
+      mapSights:         'Sights',
+      mapEnterprises:    'Enterprises',
+      mapPeople:         'People',
+      mapLegend:         'Legend',
     },
   };
 
@@ -173,19 +313,18 @@ const I18N = (() => {
     try {
       const s = localStorage.getItem(STORAGE_KEY);
       return SUPPORTED.includes(s) ? s : DEFAULT;
-    } catch(e) { return DEFAULT; }
+    } catch (e) { return DEFAULT; }
   }
 
   function set(lang) {
     if (!SUPPORTED.includes(lang)) return;
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch(e) {}
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
   }
 
   function t(key, vars) {
     const lang  = get();
     const value = (STRINGS[lang] && STRINGS[lang][key]) || STRINGS[DEFAULT][key] || key;
     if (!vars) return value;
-    /* {name} placeholders, e.g. t('quizProgress', { done: 3, total: 8 }) */
     return String(value).replace(/\{(\w+)\}/g, (match, name) =>
       Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : match
     );
@@ -196,9 +335,6 @@ const I18N = (() => {
     return lang === 'be' ? `${source}.json` : `${source}.${lang}.json`;
   }
 
-  /* ── Lang switcher
-     Fix #5: <button> trigger with full keyboard nav (Arrow/Enter/Escape)
-     Fix #13: document listener registered once per renderToggle() call ── */
   function renderToggle() {
     const current = get();
 
@@ -211,8 +347,8 @@ const I18N = (() => {
               aria-haspopup="listbox"
               aria-expanded="false"
               aria-label="Select language / Выбар мовы">
-        <svg class="lang-switcher__globe" width="14" height="14" viewBox="0 0 16 16"
-             fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="lang-switcher__globe" width="16" height="16" viewBox="0 0 16 16"
+             fill="none" aria-hidden="true">
           <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.4"/>
           <ellipse cx="8" cy="8" rx="3" ry="7" stroke="currentColor" stroke-width="1.4"/>
           <line x1="1" y1="6" x2="15" y2="6" stroke="currentColor" stroke-width="1.4"/>
@@ -235,8 +371,6 @@ const I18N = (() => {
           </li>`).join('')}
       </ul>
     `;
-
-    document.body.appendChild(wrapper);
 
     const trigger  = wrapper.querySelector('#langTrigger');
     const dropdown = wrapper.querySelector('#langDropdown');

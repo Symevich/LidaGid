@@ -1,58 +1,40 @@
 /* ============================================================
-   RESET & VARIABLES
+   style.css — LidaLens
+   Візуальная мова «Цэгла і ручнік»: цёплая папера, чарніла,
+   адзін моцны цагляны акцэнт, чырвоны арнамент-ручнік, буйныя фота.
+   Усе колеры — толькі праз токены (:root). Жорсткіх #hex у
+   кампанентах няма (выключэнне — data-URI арнаменту і цёмная тэма).
+   ============================================================ */
+
+/* ============================================================
+   1. TOKENS
    ============================================================ */
 
 *,
 *::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  /* ── Палітра «цэгла і ручнік» ──
-     Цёплая папера, адно моцнае акцэнтавае цэглавае чырвонае; бурштын —
-     толькі для дробязі (нумары, бэйджы, падкрэсленні). Усе колеры жывуць
-     тут: ні адзін кампанент не мае права на ўласны #hex. */
-  --bg:            #f6f0e4;
-  --surface:       #fffdf8;
-  --surface-2:     #f3e9d8;
-  --text:          #231d1a;
-  --muted:         #6b5f57;
-  --brick:         #9c3b2a;
-  --brick-dark:    #7a2a1d;
-  --amber:         #f5a623;
+  /* ── Палітра ── */
+  --bg:            #f6f0e4;   /* цёплая папера */
+  --surface:       #fffdf8;   /* карткі */
+  --surface-2:     #f3e9d8;   /* другасная паверхня (квіз, матавы фон фота) */
+  --text:          #231d1a;   /* чарніла */
+  --muted:         #6b5f57;   /* другасны тэкст */
+  --brick:         #9c3b2a;   /* галоўны акцэнт */
+  --brick-dark:    #7a2a1d;   /* hover / active */
+  --amber:         #f5a623;   /* другасны акцэнт: нумары, бэйджы */
   --ok:            #2f7d4a;
   --bad:           #b3261e;
-  /* Тэкст на --brick: адзінае месца, дзе белы карэктны. */
-  --on-accent:     #fff;
   --border-muted:  rgba(107, 95, 87, 0.28);
   --hero-scrim:    rgba(30, 16, 10, 0.62);
   --paper-line:    rgba(107, 95, 87, 0.14);
 
-  /* Адценне раздзела — толькі для монаграмы спісу. Гэта дробязь, таму яна
-     не канкуруе з адзіным моцным акцэнтам --brick. */
-  --section-sights:      var(--amber);
-  --section-enterprises: color-mix(in srgb, var(--brick) 78%, var(--amber));
-  --section-people:      var(--ok);
-
-  /* ── Шрыфты: Lora загалоўкам, Roboto інтэрфейсу ── */
+  /* ── Шрыфты ── */
   --font-display: "Lora", Georgia, "Times New Roman", serif;
   --font-ui:      "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* ── Арнамент «ручнік»: ромб з кропкаю і рыскамі па баках ──
-     Адзін паўтаральны матыў на ўвесь праект, таму ён у токене, а не
-     ў некалькіх правілах. Цёмная тэма пераазначае яго разам з палітрай. */
-  --ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12' viewBox='0 0 22 12'%3E%3Cpath d='M11 1l5 5-5 5-5-5z' fill='none' stroke='%239c3b2a' stroke-width='1.3'/%3E%3Ccircle cx='11' cy='6' r='1.5' fill='%239c3b2a'/%3E%3Cpath d='M0 6h3M19 6h3' stroke='%239c3b2a' stroke-width='1.3'/%3E%3C/svg%3E");
-
-  /* Каб форма элементаў і палосы пракруткі самі паварочваліся ў цёмную. */
-  color-scheme: light dark;
-
-  /* ── Spacing ──
-     Every gap, padding and vertical step comes from this 4px grid. Nothing
-     outside it: a stray 14px here and a stray 18px there is how a layout
-     drifts out of alignment. */
+  /* ── Сетка адступаў (4px) ── */
   --space-1:  4px;
   --space-2:  8px;
   --space-3: 12px;
@@ -61,117 +43,69 @@
   --space-6: 24px;
   --space-7: 32px;
 
-  /* ── Corner radii ── */
-  --radius-sm:   10px;  /* дробныя чыпы, радкі кода */
-  --radius-md:   10px;  /* кнопкі, унутраныя блокі */
-  --radius-lg:   14px;  /* картка па змаўчанні */
-  --radius-xl:   20px;  /* шторкі-вынікі */
-  --radius-pill: 999px; /* пілюлі і галоўныя кнопкі */
+  /* ── Радыусы ── */
+  --radius-sm:   10px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-pill: 999px;
 
-  /* ── Elevation ──
-     Цені цёплыя, на карычневай аснове: сіне-шэрая цень на цёплай паперы
-     выглядае як бруд. */
+  /* ── Цені (цёплыя, не сіне-шэрыя) ── */
   --shadow:       0 12px 30px rgba(60, 30, 15, 0.12);
   --shadow-hover: 0 20px 42px rgba(60, 30, 15, 0.22);
   --shadow-menu:  0  8px 24px rgba(60, 30, 15, 0.22);
   --shadow-modal: 0 24px 60px rgba(40, 20, 10, 0.35);
 
-  /* ── Focus ──
-     Колца адносна цёмнае да цёплай паперы і бачнае на пілюлі --brick. */
   --focus-ring: var(--brick);
 
-  /* ── Safe areas (notches, rounded corners, home indicator) ──
-     With viewport-fit=cover these stop being 0 and the fixed chrome has to
-     steer around them. */
+  /* ── Бяспечныя зоны ── */
   --safe-top:    env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left:   env(safe-area-inset-left, 0px);
   --safe-right:  env(safe-area-inset-right, 0px);
 
-  /* ── Floating chrome geometry ──
-     The chrome is fixed, so the first line of every view has to be pushed
-     below it by hand. Which makes the pills' own box part of the layout:
-     both numbers that describe it live here, the pills take their height
-     from --chrome-h and the clearance is computed from the pair. Changing a
-     padding or a font size in a control can therefore no longer leave a
-     stale gap under the heading. */
-  --chrome-inset: var(--space-4);  /* screen edge → nearest edge of a pill */
-  --chrome-h: 40px;                /* every pill is exactly this tall */
-
-  /* ── Каркас ──
-     Вышыні палос агалоўя і ніжняй навігацыі трымаюцца асобна ад --chrome-h:
-     гэта розныя па сэнсе элементы, хоць на вузкім экране яны супадаюць. */
+  /* ── Каркас ── */
   --topbar-h:    56px;
   --bottomnav-h: 64px;
-
-  /* Distance from the top of a view's content to the lower edge of the
-     chrome, plus --space-1 of air. Only the inset is displaced by the safe
-     area, and that displacement is added back here, so the breathing gap is
-     identical on a notched screen. The mobile breakpoint tightens the inset
-     and this follows it. */
-  --chrome-clearance: calc(
-    var(--chrome-inset) + var(--chrome-h) + var(--space-1) + var(--safe-top)
-  );
-
-  /* Bottom margin of a view and of the map below it. Redefined per
-     breakpoint so the two never drift apart. */
-  --page-gap: var(--space-7);
-
-  /* Screen-edge gutter on phones, widened by the safe area in landscape. */
-  --gutter: var(--space-4);
-
-  /* ── Layout ceilings ──
-     Every view is sized in percentages and had no ceiling at all, so a
-     2560 px monitor stretched the home page to 1792 px and a section to
-     1664 px. Each view now stops growing at its own width, and the map below
-     it uses the same token so the two stay aligned. */
-  --page-max:    1000px;  /* the home view and its map */
-  --section-max:  900px;  /* a section view and its map */
-  --object-max:   760px;  /* one object: a narrower reading column */
-
-  /* Агульны столак для самай шырокай старонкі і для шырыні радка
-     артыкула (≈66 сімвалаў — колькасць, пры якой вока не губляе радок). */
+  --gutter:      var(--space-4);
   --content-max: 1120px;
-  --read-max:    36rem;
+  --read-max:    36rem;   /* ≈ 66 сімвалаў у радку артыкула */
 
-  /* ── Photos ──
-     A hero photo is bounded, never cropped: it keeps the proportions of its
-     own file and is limited only by this ceiling. 480 px is the height a 3:2
-     photo reaches at the widest the object page is allowed to get, so the
-     wide and the tall envelopes end up agreeing with each other. */
-  --photo-max-h: 480px;
+  /* ── Арнамент-«ручнік» ──
+     Адзін паўтаральны матыў: ромб з кропкай. Чырвоны --brick (#9c3b2a)
+     на празрыстым. Выкарыстоўваецца эканомна: палоска пад загалоўкам,
+     раздзяляльнік блокаў, верхняя паласа шторкі выніку. */
+  --ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12' viewBox='0 0 22 12'%3E%3Cpath d='M11 1l5 5-5 5-5-5z' fill='none' stroke='%239c3b2a' stroke-width='1.3'/%3E%3Ccircle cx='11' cy='6' r='1.5' fill='%239c3b2a'/%3E%3Cpath d='M0 6h3M19 6h3' stroke='%239c3b2a' stroke-width='1.3'/%3E%3C/svg%3E");
 }
 
-/* ── Цёмная тэма ──
-   Не другая палітра, а пераазначэньне тых самых токенаў: кампаненты пра
-   колеры не ведаюць і таму цямнеюць самі. */
+/* Цёмная тэма (этап 7) */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg:            #1b1512;
-    --surface:       #261e1a;
-    --surface-2:     #2f251f;
-    --text:          #f1e8da;
-    --muted:         #b6a595;
-    --brick:         #d2644f;
-    --brick-dark:    #e07a63;
-    --amber:         #f5b642;
-    --ok:            #59a878;
-    --bad:           #e06a63;
-    --border-muted:  rgba(241, 232, 218, 0.20);
-    --hero-scrim:    rgba(0, 0, 0, 0.66);
-    --paper-line:    rgba(241, 232, 218, 0.12);
-    --shadow:        0 12px 30px rgba(0, 0, 0, 0.45);
-    --shadow-hover:  0 20px 42px rgba(0, 0, 0, 0.55);
-    --shadow-menu:   0  8px 24px rgba(0, 0, 0, 0.55);
-    --shadow-modal:  0 24px 60px rgba(0, 0, 0, 0.65);
-    /* Арнамент — частка палітры, таму ў цёмнай ён перафарбоўваецца. */
-    --ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12' viewBox='0 0 22 12'%3E%3Cpath d='M11 1l5 5-5 5-5-5z' fill='none' stroke='%23d2644f' stroke-width='1.3'/%3E%3Ccircle cx='11' cy='6' r='1.5' fill='%23d2644f'/%3E%3Cpath d='M0 6h3M19 6h3' stroke='%23d2644f' stroke-width='1.3'/%3E%3C/svg%3E");
+    --bg:           #1b1512;
+    --surface:      #261e1a;
+    --surface-2:    #2f251f;
+    --text:         #f1e8da;
+    --muted:        #b6a595;
+    --brick:        #d2644f;
+    --brick-dark:   #e07a63;
+    --amber:        #f5b642;
+    --ok:           #59a878;
+    --bad:          #e06a63;
+    --border-muted: rgba(241, 232, 218, 0.20);
+    --hero-scrim:   rgba(0, 0, 0, 0.66);
+    --paper-line:   rgba(241, 232, 218, 0.12);
+    --shadow:       0 12px 30px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 20px 42px rgba(0, 0, 0, 0.5);
+    --shadow-menu:  0  8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.6);
   }
 }
 
 /* ============================================================
-   BASE
+   2. BASE
    ============================================================ */
+
+html { scroll-behavior: smooth; }
 
 body {
   min-height: 100vh;
@@ -179,1364 +113,1357 @@ body {
   font-size: 16px;
   line-height: 1.55;
   color: var(--text);
-  /* Цёплая папера: фон нясе --bg, ніякіх халодных градыентаў. */
-  background: var(--bg);
-  /* the last row of a list must not end up under the home indicator */
-  padding-bottom: var(--safe-bottom);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(156, 59, 42, 0.06), transparent 34%),
+    radial-gradient(circle at 92% 6%, rgba(245, 166, 35, 0.07), transparent 30%),
+    var(--bg);
+  background-attachment: fixed;
+  padding-bottom: calc(var(--safe-bottom));
+  -webkit-font-smoothing: antialiased;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+/* ніжняя навігацыя на мабільным пакідае месца пад сабой */
+body.has-bottomnav { padding-bottom: calc(var(--bottomnav-h) + var(--safe-bottom) + var(--space-4)); }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; }
+h1 { font-size: clamp(30px, 6vw, 48px); }
+h2 { font-size: clamp(22px, 4vw, 30px); }
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
-img {
-  display: block;
-  max-width: 100%;
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  overflow: hidden; white-space: nowrap;
 }
 
-/* ── Тыпаграфія ──
-   Загалоўкі — Lora: яна трымае той друкарскі тон, без якога гэтая
-   палітра выглядае як звычайны вэб. Інтэрфейс застаецца на Roboto. */
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+.noscript-msg {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 2rem;
+  font-size: 1rem; line-height: 1.8; text-align: center; color: var(--muted);
 }
 
-/* ── Арнамент «ручнік» ──
-   Акцэнт, а не дэкор: палоска пад загалоўкам, раздзяляльнік, верх шторкі.
-   Больш за два ўжыванні на экран — ужо шум. */
+/* ── Арнамент ── */
 .ornament {
-  /* Радковы span не бачыць width/height — палоска павінна быць блокам. */
-  display: block;
   height: 12px;
   background-image: var(--ornament);
   background-repeat: repeat-x;
   background-position: center;
   opacity: 0.9;
 }
+/* Палоска-вышыванка на ўсю даўжыню экрана.
+   Такі арнамент жыве ПА-ЗА .container: кантэйнер звужае змесціва на --gutter
+   з кожнага боку, таму ўнутры яго палоска ніколі не даходзіла да краёў, а
+   варыянт з max-width прыціскаўся да ЛЕВАГА краю пад цэнтраваным загалоўкам.
+   Па-за кантэйнерам шырыня элемента — шырыня старонкі. */
+.ornament--bleed { width: 100%; max-width: none; }
+.ornament--divider { margin: var(--space-6) 0; opacity: 0.6; }
 
-.ornament--divider {
-  margin: var(--space-5) 0;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
 
-/* На ўсю шырыню экрана — калі палоска стаіць на мяжы панэлі. */
-.ornament--bleed {
-  margin-inline: calc(-1 * var(--gutter));
+/* ============================================================
+   3. КАРКАС: верхняя панэль
+   ============================================================ */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-muted);
+  padding-top: var(--safe-top);
+  transition: transform 0.28s ease;
+}
+/* пры пракрутцы ўніз на старонцы аб'екта шапка з'язджае */
+body.nav-hidden .topbar { transform: translateY(-100%); }
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--topbar-h);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 calc(var(--gutter) + var(--safe-left)) 0 calc(var(--gutter) + var(--safe-right));
 }
 
-/* ── Надзагаловак ── */
-.eyebrow {
-  font-family: var(--font-ui);
-  font-size: 12px;
+.topbar__brand {
+  font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.4;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 1.3rem;
   color: var(--brick);
+  letter-spacing: 0.01em;
 }
 
-/* ── Круглая іконка-кнопка ── */
-.icon-btn {
+.topbar__back {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid var(--border-muted);
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
   border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.topbar__back:focus-visible { background: var(--surface-2); color: var(--brick); }
+.topbar__back[hidden] { display: none; }
+.topbar__back svg { flex-shrink: 0; }
+
+.topbar__nav { display: none; gap: var(--space-1); margin-left: var(--space-4); }
+
+.topbar__navlink {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  color: var(--muted);
+  transition: color 0.2s, background 0.2s;
+}
+.topbar__navlink--active { color: var(--brick); font-weight: 500; }
+
+.topbar__actions { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; }
+
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; padding: 0;
+  border: 1px solid var(--border-muted);
+  border-radius: 50%;
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
-  transition: background 0.25s, box-shadow 0.25s, transform 0.25s;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
 }
+.icon-btn:focus-visible { background: var(--surface-2); color: var(--brick); transform: translateY(-1px); }
+.icon-btn[hidden] { display: none; }
 
-.icon-btn:hover { box-shadow: var(--shadow); }
-
-/* ── Бэйджы і чыпы ── */
-.badge {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--surface-2);
-  color: var(--muted);
-  font-family: var(--font-ui);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+/* верхняя панэль празрыстая над hero-фота старонкі аб'екта */
+.topbar--over-hero {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
 }
-
-/* Бачны фокус на ўсім, што можна націснуць або зафакусіць з клавіятуры.
-   Кампанент можа дадаць сваё, але забіраць колца яму нельга. */
-:focus-visible {
-  outline: 2px solid var(--brick);
-  outline-offset: 2px;
-}
+.topbar--over-hero .topbar__back,
+.topbar--over-hero .icon-btn,
+.topbar--over-hero .lang-switcher__trigger { color: #fff; border-color: rgba(255, 255, 255, 0.4); background: rgba(30, 16, 10, 0.28); }
+.topbar--over-hero .topbar__brand { color: #fff; }
+.topbar--over-hero .topbar__navlink { color: rgba(255, 255, 255, 0.85); }
 
 /* ============================================================
-   NOSCRIPT — Fix #15
+   4. Ніжняя навігацыя (мабільны)
    ============================================================ */
 
-.noscript-msg {
+.bottomnav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 60;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  padding: 2rem;
-  font-size: 1rem;
-  line-height: 1.8;
-  text-align: center;
-  color: var(--muted);
+  height: calc(var(--bottomnav-h) + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border-muted);
 }
+.bottomnav[hidden] { display: none; }
+
+.bottomnav__item {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  transition: color 0.2s;
+}
+.bottomnav__item--active { color: var(--brick); }
+.bottomnav__item svg { display: block; }
+
+/* цэнтральная кнопка камеры — акцэнтавая, крыху выступае */
+.bottomnav__center {
+  position: relative;
+  /* Калонка цягнецца пад свой подпіс, а не застаецца 64px: радок
+     «Ліда ў аб'ектыве» ў 64px не змяшчаўся і пераносіўся на два радкі,
+     прычым першы радок маляваўся цагляным колерам па цагляным крузе —
+     цалкам нябачны. Шырыня калонкі = шырыня подпісу (але не менш за 64px),
+     таму FAB застаецца па цэнтры экрана, бо бакавыя элементы flex:1 роўныя. */
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 64px;
+}
+.bottomnav__label {
+  /* радкі заўсёды па цэнтры — і калі адзін, і калі два */
+  text-align: center;
+  line-height: 1.25;
+}
+.bottomnav__center .bottomnav__label {
+  /* Колер не зафіксаваны: подпіс успадкоўвае --muted ад .bottomnav__item,
+     каб кнопка камеры не выглядала пастаянна выбранай. */
+  /* Адна палоска: у 64px калонцы радок ламаўся напалову і апошні радок
+     выходзіў за ніжнюю мяжу панэлі. Месца па баках стае: суседнія подпісы
+     ў 393px шырыні займаюць ~62px і ~30px пры ~151px на калонку. */
+  white-space: nowrap;
+}
+.bottomnav__fab {
+  display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px;
+  margin-top: -22px;
+  border-radius: 50%;
+  background: var(--brick);
+  color: #fff;
+  box-shadow: var(--shadow);
+  transition: background 0.2s, transform 0.2s;
+}
+.bottomnav__center:focus-visible .bottomnav__fab { background: var(--brick-dark); transform: translateY(-2px); }
 
 /* ============================================================
-   PAGE LAYOUT
+   5. ЛЕЙАЎТ
    ============================================================ */
 
 #app { display: block; }
 
-.page {
-  width: 70%;
-  max-width: var(--page-max);
-  margin: 0 auto var(--page-gap);
-  /* The floating controls are fixed, so they sit on top of whatever comes
-     first. The clearance lives here rather than on the children: padding
-     cannot collapse with a child's margin, so the heading, the loading
-     banner and the object card all land at exactly the same distance from
-     the top. It is applied unconditionally, so nothing shifts when the
-     chrome slides away on scroll. */
-  padding-top: var(--chrome-clearance);
-}
+.page { padding-top: var(--space-6); }
+.page--home { padding-top: var(--space-5); }
+.page--map { padding-top: 0; }
+.page--object { padding-top: 0; display: flow-root; }
+/* hero-фота сядзіць пад празрыстай шапкай — без «пустога» зазору пад ёй */
+.page--object > .hero { margin-top: calc(-1 * (var(--topbar-h) + var(--safe-top))); }
 
-.page--section {
-  width: 65%;
-  max-width: var(--section-max);
-}
-
-/* The object page has no heading: its first element is the card itself. A
-   white block sitting right under the pill needs more air than a line of
-   text, whose glyphs already start a few pixels into their line box. */
-.page--object {
-  width: 60%;
-  /* Without a ceiling the card grows with the monitor. At 1920 px it was
-     1152 px wide, so a plain 3:2 photo filled 741 px of height and a
-     portrait source (960×1371) was stretched to 1590 px — taller than the
-     screen it was on. Past this width the text measure suffers too. */
-  max-width: var(--object-max);
-  padding-top: calc(var(--chrome-clearance) + var(--space-4));
-}
-
-.page__header {
-  margin-bottom: var(--space-5);
-}
-
-.page__title {
-  font-size: clamp(30px, 6vw, 48px);
-  line-height: 1.2;
-  text-align: center;
-}
-
-/* Палоска-ручнік пад загалоўкам старонкі ці ўнутры карткі аб'екта —
-   адзінае месца арнаменту на версе экрана. */
-.page__header .ornament {
-  width: 88px;
-  margin: var(--space-3) auto 0;
-}
-
-.object-card .ornament {
-  width: 88px;
+.container {
+  width: min(100% - 2 * var(--gutter), var(--content-max));
   margin-inline: auto;
 }
+.container--read { max-width: var(--read-max); }
 
-/* ============================================================
-   LANGUAGE SWITCHER (globe dropdown)
-   Fix #5: trigger is now a <button> with full keyboard support
-   ============================================================ */
-
-/* Top-right chrome: the share button sits on the left of the language
-   switcher (DOM order inside .top-chrome decides the visual order). */
-.top-chrome {
-  position: fixed;
-  /* the fixed chrome steers around the notch and the rounded screen corners */
-  top: calc(var(--chrome-inset) + var(--safe-top));
-  right: calc(var(--chrome-inset) + var(--safe-right));
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+.page__progress { /* пераходы паміж экранамі */
+  animation: page-in 0.22s ease-out both;
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-.share-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--chrome-h);
-  height: var(--chrome-h);
-  padding: 0;
-  border: 1px solid var(--border-muted);
-  border-radius: 50%;
-  /* Папера, а не чарніла: прыбор ціхі, фотаздымак пад ім галоўны. */
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  color: var(--text);
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
-}
-
-.share-button:hover,
-.share-button:focus-visible {
-  background: color-mix(in srgb, var(--surface) 98%, transparent);
-  box-shadow: var(--shadow-hover);
-  transform: translateY(-1px);
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-/* hidden on the home screen (see updateChrome in app.js) */
-.share-button[hidden] { display: none; }
-
-.share-button svg { display: block; }
-
-.lang-switcher {
-  position: relative;
-  font-family: var(--font-ui);
-}
-
-.lang-switcher__trigger {
-  display: inline-flex;
-  align-items: center;
-  /* --space-2 of padding would already add up to less than the pill height,
-     so the label ends up vertically centred whatever its line box does */
-  min-height: var(--chrome-h);
-  padding: var(--space-2) var(--space-4);
-  gap: var(--space-2);
-  border: 1px solid var(--border-muted);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  color: var(--text);
-  font-size: 0.9rem;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
-  user-select: none;
-  white-space: nowrap;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-.lang-switcher__trigger:hover,
-.lang-switcher__trigger:focus-visible {
-  background: color-mix(in srgb, var(--surface) 98%, transparent);
-  box-shadow: var(--shadow-hover);
-  transform: translateY(-1px);
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.lang-switcher__globe  { flex-shrink: 0; color: var(--brick); }
-.lang-switcher__label  { color: var(--text); }
-.lang-switcher__caret  {
-  flex-shrink: 0;
-  color: var(--muted);
-  transition: transform 0.25s;
-}
-.lang-switcher--open .lang-switcher__caret { transform: rotate(180deg); }
-
-.lang-switcher__dropdown {
-  display: none;
-  position: absolute;
-  top: calc(100% + var(--space-2));
-  right: 0;
-  min-width: 148px;
-  margin: 0;
-  padding: var(--space-1) 0;
-  list-style: none;
-  background: var(--surface);
-  border: 1px solid var(--border-muted);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-menu);
-  overflow: hidden;
-}
-
-.lang-switcher__dropdown--open { display: block; }
-
-.lang-switcher__option {
-  padding: var(--space-2) var(--space-4);
-  font-size: 0.82rem;
-  color: var(--muted);
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s;
-}
-
-.lang-switcher__option:hover,
-.lang-switcher__option:focus-visible {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.lang-switcher__option--active {
+.eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--brick);
-  font-weight: 600;
-  cursor: default;
-  background: var(--surface-2);
 }
 
 /* ============================================================
-   BACK BUTTON
+   6. ГАЛОЎНАЯ
    ============================================================ */
 
-.back-button {
-  position: fixed;
-  top: calc(var(--chrome-inset) + var(--safe-top));
-  left: calc(var(--chrome-inset) + var(--safe-left));
-  z-index: 50;
-  display: inline-flex;
-  align-items: center;
-  /* same box as the language pill: the two sit on one line */
-  min-height: var(--chrome-h);
-  padding: var(--space-2) var(--space-4);
-  gap: var(--space-2);
-  /* the other two chrome buttons reset this; here the UA bevel survived,
-     adding 4px of phantom height and a visible edge on the pill */
-  border: 1px solid var(--border-muted);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  color: var(--text);
-  font-family: var(--font-ui);
-  font-size: 0.9rem;
-  box-shadow: var(--shadow);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
+.home-hero { text-align: center; margin-bottom: var(--space-6); }
+.home-hero__title { margin: var(--space-2) 0 var(--space-3); }
 
-.back-button[hidden] { display: none; }
+.section-title { margin-bottom: var(--space-4); }
 
-/* the transition is declared with the rest of the chrome, further down */
-.back-button:hover,
-.back-button:focus-visible {
-  background: color-mix(in srgb, var(--surface) 98%, transparent);
-  box-shadow: var(--shadow-hover);
-  transform: translateY(-1px);
-}
-
-.back-button:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-/* ============================================================
-   SCROLL-AWARE CHROME (Safari-like)
-   The floating controls slide away while the page scrolls down and
-   come back on the first upward scroll — or as soon as the top of
-   the page is reached. app.js toggles the body class.
-   ============================================================ */
-
-.top-chrome,
-.back-button {
-  transition: transform 0.3s ease, opacity 0.3s ease,
-              background 0.25s, box-shadow 0.25s;
-}
-
-body.chrome-hidden .top-chrome,
-body.chrome-hidden .back-button {
-  transform: translateY(-140%);
-  opacity: 0;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .top-chrome,
-  .back-button { transition: none; }
-
-  /* Decorative motion: the lift and the slow zoom carry no information. */
-  .card,
-  .list-item,
-  .card__bg,
-  .quiz__option,
-  .quiz__chevron,
-  .gallery__dot::before,
-  .gallery__arrow,
-  .share-social__icon { transition: none; }
-
-  /* the carousel snap must not animate between photos either */
-  .gallery__track { scroll-behavior: auto; }
-
-  .card:hover,
-  .card:focus-visible,
-  .list-item:hover,
-  .list-item:focus-visible,
-  .card:hover .card__bg,
-  .card:focus-visible .card__bg { transform: none; }
-
-  /* the lift doubled as the focus cue, so put a ring back */
-  .card:focus-visible,
-  .list-item:focus-visible {
-    outline: 2px solid var(--brick);
-    outline-offset: 3px;
-  }
-}
-
-/* ============================================================
-   CARD GRID
-   ============================================================ */
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--space-4);
-}
-
-.page--section .card-grid,
-.page--list .card-grid {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-/* ============================================================
-   CARD (image card with overlay)
-   ============================================================ */
-
-.card {
+/* ── CTA «Ліда ў аб'ектыве» ── */
+.lens-cta {
   position: relative;
-  min-height: 260px;
   display: flex;
-  align-items: flex-end;
-  padding: var(--space-4);
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--brick-dark), var(--brick));
+  color: #fff;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.lens-cta:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+
+.lens-cta__badge {
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  width: 60px; height: 60px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.16);
+}
+.lens-cta__body { display: flex; flex-direction: column; gap: 2px; }
+.lens-cta__title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
+.lens-cta__desc { color: rgba(255, 255, 255, 0.82); font-size: 0.95rem; }
+.lens-cta__arrow { margin-left: auto; font-size: 1.5rem; }
+.lens-cta__frame { position: absolute; inset: 10px; pointer-events: none; }
+.lens-cta__frame::before,
+.lens-cta__frame::after,
+.lens-cta__frame i::before,
+.lens-cta__frame i::after {
+  content: ""; position: absolute; width: 16px; height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+.lens-cta__frame::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.lens-cta__frame::after  { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.lens-cta__frame i::before { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.lens-cta__frame i::after  { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+/* ── Чыпы-фільтры ── */
+/* ── Спіс славутасцяў ── */
+.sight-list { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.feature-card {
+  position: relative;
+  display: block;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  isolation: isolate;
-  color: var(--on-accent);
   box-shadow: var(--shadow);
+  isolation: isolate;
+  color: #fff;
   transition: transform 0.3s, box-shadow 0.3s;
 }
-
-.card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  /* Цёплая заслона: загаловак чытаецца на любым фота. */
-  background: linear-gradient(
-    to top,
-    var(--hero-scrim),
-    color-mix(in srgb, var(--hero-scrim) 24%, transparent) 55%,
-    transparent
-  );
+.feature-card:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.feature-card__img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.feature-card__scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(30, 16, 10, 0.82), rgba(30, 16, 10, 0.08) 60%, transparent);
 }
-
-.card:hover,
-.card:focus-visible {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
-}
-
-.card__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-size: cover;
-  background-position: center;
-  transition: transform 0.35s ease;
-}
-
-.card:hover .card__bg,
-.card:focus-visible .card__bg { transform: scale(1.04); }
-
-.card__title {
-  position: relative;
-  z-index: 2;
-  font-family: var(--font-display);
-  font-size: clamp(18px, 2.1vw, 26px);
+.feature-card__badge {
+  position: absolute; top: var(--space-3); right: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--amber);
+  color: #231d1a;
+  font-size: 0.75rem;
   font-weight: 700;
-  /* Цень цёплая, з токена заслоны: над фота яна чытаецца як глыбіня. */
-  text-shadow: 0 3px 14px var(--hero-scrim);
+  letter-spacing: 0.02em;
 }
+.feature-card__caption { display: block; position: absolute; left: var(--space-5); right: var(--space-5); bottom: var(--space-4); }
+.feature-card__title { display: block; font-size: clamp(20px, 4vw, 28px); text-shadow: 0 3px 14px rgba(0, 0, 0, 0.4); }
+.feature-card__desc { display: block; color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; }
 
-/* ============================================================
-   LIST ITEM
-   ============================================================ */
-
-.list-item {
+.sight-grid {
   display: flex;
-  align-items: center;
-  gap: var(--space-5);
-  width: 100%;
-  padding: var(--space-4) var(--space-5);
-  background: var(--surface);
-  border: 1px solid var(--border-muted);
+  flex-wrap: wrap;
+  justify-content: center;   /* няпоўны апошні шэраг цэнтруецца */
+  gap: var(--space-4);
+}
+/* Роўныя шырыні картак пад лік слупкоў; паколькі рост забаронены (flex: 0 0 …),
+   няпоўны апошні шэраг застаецца па цэнтры, а не туліцца ўлева. */
+.sight-card { flex: 0 0 calc((100% - var(--space-4)) / 2); }
+
+.sight-card {
+  position: relative;
+  display: flex; flex-direction: column;
   border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
   box-shadow: var(--shadow);
   transition: transform 0.25s, box-shadow 0.25s;
 }
+.sight-card:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.sight-card:focus-visible .sight-card__title { color: var(--brick); }
+.sight-card:focus-visible { outline: 2px solid var(--brick); outline-offset: 2px; }
 
-.list-item:hover,
-.list-item:focus-visible {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-hover);
+.sight-card__media { position: relative; }
+.sight-card__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.sight-card__num {
+  position: absolute; top: var(--space-2); left: var(--space-2);
+  display: flex; align-items: center; justify-content: center;
+  min-width: 30px; height: 30px; padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--amber);
+  color: #231d1a;
+  font-size: 0.8rem; font-weight: 700;
+}
+.sight-card__body { padding: var(--space-3); }
+.sight-card__title { font-size: 1.05rem; }
+.sight-card__desc { margin-top: 2px; color: var(--muted); font-size: 0.85rem; }
+
+/* Манаграма замест фота, калі файл не загрузіўся */
+.sight-card__monogram,
+.feature-card__monogram {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; aspect-ratio: 4 / 3;
+  background: var(--surface-2); color: var(--brick);
+  font-family: var(--font-display); font-size: 3rem;
+}
+.feature-card__monogram { aspect-ratio: 16 / 9; }
+
+/* ── Міні-карта ── */
+.home-map { margin-top: var(--space-7); }
+.home-map__frame { height: 320px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+.home-map__frame[hidden] { display: none; }
+.home-map__cta {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+  width: 100%;
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-lg);
+  background: var(--surface); color: var(--brick); font-weight: 500;
 }
 
-.list-item__image {
-  width: 84px;
-  height: 84px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  object-fit: cover;
-}
+.page-footer { margin-top: var(--space-7); text-align: center; color: var(--muted); font-size: 0.85rem; }
 
-/* Па змаўчанні монаграма нейтральная; раздзел падфарбоўвае сваю ніжэй. */
-.list-item__monogram {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* ============================================================
+   7. СТАРОНКА АБ'ЕКТА
+   ============================================================ */
+
+.hero { position: relative; margin-bottom: var(--space-5); }
+.hero__media { position: relative; background: var(--bg); }
+/* фота паказваем цалкам, без абрэзкі; ніз мякка раствараем у фон старонкі */
+.hero__img {
+  display: block; width: 100%; height: auto; max-height: min(85vh, 760px); object-fit: contain;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+}
+.hero__monogram {
+  width: 100%; height: min(68vh, 560px);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--brick-dark); color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-display); font-size: 5rem;
+}
+/* зацямняем толькі верх — пад белыя кнопкі празрыстай шапкі */
+.hero__scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(30, 16, 10, 0.5) 0%, transparent 30%);
+}
+/* загаловак заўсёды пад фота, каб не перакрываць здымак */
+.hero__caption { padding: var(--space-5) 0 var(--space-2); }
+.hero__title { color: var(--text); }
+.hero__chip {
+  display: inline-block; margin-top: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
   background: var(--surface-2);
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: 1.7rem;
-  font-weight: 700;
-  user-select: none;
+  color: var(--muted); font-size: 0.82rem;
 }
+.hero__inner { max-width: var(--content-max); margin-inline: auto; padding-inline: var(--gutter); }
 
-/* Кожны раздзел падфарбоўвае сваю монаграму. Колеры — токены, таму
-   разметка пра іх не ведае, а цёмная тэма атрымлівае іх бясплатна. */
-.card-grid--sights .list-item__monogram      { background: var(--section-sights); }
-.card-grid--enterprises .list-item__monogram { background: var(--section-enterprises); }
-.card-grid--people .list-item__monogram      { background: var(--section-people); }
-
-/* Партрэтнае фота ў круглым абрэзе бярэ верх кадра, а не сярэдзіну:
-   на партрэце сярэдзіна — гэта грудзі без твару. */
-.card-grid--people .list-item__image { object-position: center 30%; }
-
-.list-item__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+/* ── Прыліпная панэль аўдыягіда ── */
+.audio-player {
+  position: relative;
+  margin: 0 auto var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
 }
-
-.list-item__title {
-  font-size: 1.1rem;
-  font-weight: 700;
+/* да верху прыліпае толькі падчас прайгравання, інакш з'язджае са старонкай */
+.audio-player--playing {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--safe-top) + var(--space-2));
+  z-index: 45;
 }
+body.nav-hidden .audio-player--playing { top: calc(var(--safe-top) + var(--space-3)); }
 
-.list-item__desc {
-  font-size: 0.9rem;
+.audio-player__row { display: flex; align-items: center; gap: var(--space-3); }
+.audio-player__play {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  border: 0; border-radius: 50%;
+  background: var(--brick); color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.audio-player__play:focus-visible { background: var(--brick-dark); transform: translateY(-1px); }
+.audio-player__play svg { display: block; }
+
+/* анімаваныя «хвалі» падчас прайгравання */
+.audio-wave { display: none; align-items: flex-end; gap: 3px; height: 22px; width: 22px; }
+.audio-wave__bar { width: 3px; height: 30%; background: var(--brick); border-radius: 2px; animation: wave 0.9s ease-in-out infinite; }
+.audio-wave__bar:nth-child(2) { animation-delay: 0.15s; }
+.audio-wave__bar:nth-child(3) { animation-delay: 0.3s; }
+.audio-player--playing .audio-wave { display: inline-flex; }
+@keyframes wave { 0%, 100% { height: 30%; } 50% { height: 100%; } }
+
+.audio-player__main { flex: 1 1 auto; min-width: 0; }
+.audio-player__progress {
+  position: relative;
+  height: 22px;
+  display: flex; align-items: center;
+  cursor: pointer;
+}
+.audio-player__track { width: 100%; height: 6px; border-radius: var(--radius-pill); background: var(--surface-2); overflow: hidden; }
+.audio-player__fill { height: 100%; width: 0; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--amber), var(--brick)); }
+.audio-player__time { margin-top: 2px; font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.audio-player__tools { display: flex; align-items: center; gap: var(--space-1); margin-top: var(--space-2); }
+.audio-player__skip {
+  min-width: 44px; height: 34px; padding: 0 var(--space-2);
+  border: 1px solid var(--border-muted); border-radius: var(--radius-pill);
+  background: var(--surface); color: var(--text); font-size: 0.78rem; cursor: pointer;
+}
+.audio-player__speed { display: inline-flex; gap: 2px; margin-left: auto; }
+.audio-player__speed-btn {
+  min-width: 40px; height: 34px; padding: 0 var(--space-2);
+  border: 1px solid var(--border-muted); border-radius: var(--radius-pill);
+  background: var(--surface); color: var(--muted); font-size: 0.78rem; cursor: pointer;
+}
+.audio-player__speed-btn[aria-pressed="true"] { background: var(--brick); border-color: var(--brick); color: #fff; }
+
+/* ── Хуткія факты ── */
+.facts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+.fact-chip {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
-/* ============================================================
-   OBJECT CARD
-   ============================================================ */
-
-/* The floating controls sit above the very first element of every view. On
-   an object page that first element is the card itself — the heading lives
-   inside it, not in a .page__header — but .page already reserves the room
-   for both. */
-.object-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-5);
-  background: var(--surface);
-  border: 1px solid var(--border-muted);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+/* ── Артыкул ── */
+.article { font-family: var(--font-display); font-size: 18px; line-height: 1.7; color: var(--text); }
+.article p { margin-bottom: var(--space-4); }
+.article h2 { margin: var(--space-5) 0 var(--space-3); font-size: 22px; }
+.article blockquote {
+  margin: var(--space-5) 0;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--amber);
+  font-style: italic;
+  color: var(--muted);
+}
+.article--dropcap > p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.1em;
+  line-height: 0.82;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--brick);
+  font-weight: 700;
 }
 
-/* Without this the card shows as an empty white box while the data loads:
-   `display: flex` above beats the browser's own `[hidden] { display: none }`,
-   and the content then jumps up when the banner is dropped. */
-.object-card[hidden] { display: none; }
-
-/* ── Hero photo ──
-   Never cropped and never stretched: the box follows the proportions of the
-   file itself and only the ceiling bounds it, so a 960×1371 portrait and a
-   1280×853 landscape read at a similar size without either being chopped to
-   match the other. */
-.object-card__image,
-.gallery__image {
-  border-radius: var(--radius-lg);
-}
-
-.object-card__image {
+/* ── Двухслупковы дэсктопны макет старонкі аб'екта ── */
+/* Базавыя (мабільныя) водступы: без іх тэкст артыкула туліўся да самых краёў
+   экрана. На дэсктопе (media ≥1100px) дадаецца яшчэ і двухслупковая сетка. */
+.object-layout {
   display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: var(--photo-max-h);
-  /* the auto margin stops the flex card from stretching the photo to full
-     width, and centres it when it ends up narrower than the card */
+  width: min(100% - 2 * var(--gutter), var(--content-max));
   margin-inline: auto;
 }
+.object-aside { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-6); }
 
-/* ── Photo carousel ──
-   Native scroll-snap rather than a transform slider: the swipe and the
-   momentum come from the browser, so touch, trackpad, keyboard and screen
-   readers all behave the way the platform already taught the user. Every
-   slide is exactly one track wide, which is what keeps the dot maths exact. */
+/* ── Мінікарта аб'екта ── */
+.mini-map__frame { height: 260px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; }
+.mini-map__link {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--brick);
+  border-radius: var(--radius-pill);
+  background: var(--brick); color: #fff; font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.mini-map__link:focus-visible { background: var(--brick-dark); transform: translateY(-1px); }
+
+/* ── Выбар карты («Як дабрацца») ── */
+.map-choose { position: relative; }
+.map-choose > summary { list-style: none; cursor: pointer; }
+.map-choose > summary::-webkit-details-marker { display: none; }
+.map-choose__menu {
+  position: absolute; left: 0; top: calc(100% + 6px); min-width: 100%; z-index: 55;
+  margin: 0; padding: var(--space-1); list-style: none;
+  background: var(--surface); border: 1px solid var(--border-muted);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-menu);
+}
+.map-choose--up .map-choose__menu { top: auto; bottom: calc(100% + 6px); left: auto; right: 0; }
+.map-choose__item {
+  display: block; padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md); color: var(--text);
+  font-size: 0.92rem; white-space: nowrap; text-decoration: none;
+}
+.map-choose__item:focus-visible { background: var(--surface-2); color: var(--brick); }
+
+/* ============================================================
+   8. ГАЛЕРЭЯ
+   ============================================================ */
+
 .gallery__viewport { position: relative; }
-
 .gallery__track {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
+  display: flex; overflow-x: auto;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
   border-radius: var(--radius-lg);
-  /* The dots below are the affordance; a scrollbar through the middle of a
-     photo is not. Swipe, arrow keys and the dots all still work without it. */
   scrollbar-width: none;
 }
-
 .gallery__track::-webkit-scrollbar { display: none; }
-
-.gallery__track:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
+.gallery__track:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .gallery__image {
-  /* A slide has to be exactly one track wide for the swipe and for the dot
-     maths, so the photo is fitted inside that box instead of defining it —
-     which means a matte around a photo that is not 3:2, never a crop. */
   flex: 0 0 100%;
   aspect-ratio: 3 / 2;
   object-fit: contain;
   background: var(--surface-2);
+  border-radius: var(--radius-lg);
   scroll-snap-align: start;
 }
-
-.gallery__dots {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--space-1);
-}
-
-/* A 24px tap target around a small painted dot. The padding trick would need
-   an off-grid number, so the dot itself is a centred pseudo-element. */
-.gallery__dot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.gallery__dot::before {
-  content: '';
-  width: 42%;
-  height: 42%;
-  border-radius: var(--radius-pill);
-  background: var(--border-muted);
-  transition: background-color 0.2s ease;
-}
-
-.gallery__dot:hover::before { background: var(--muted); }
-
-.gallery__dot[aria-current='true']::before {
-  background: var(--text);
-  transform: scale(1.25);
-}
-
-.gallery__dot:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-/* ── Carousel arrows ──
-   Full-size previous/next controls for anyone who would rather click than
-   swipe. They overlay the photo on a dark pill, because the picture
-   underneath can be any colour and cannot be trusted for contrast. */
+.gallery__dots { display: flex; justify-content: center; margin-top: var(--space-1); }
+.gallery__dot { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.gallery__dot::before { content: ''; width: 42%; height: 42%; border-radius: var(--radius-pill); background: var(--border-muted); transition: background-color 0.2s ease, transform 0.2s ease; }
+.gallery__dot[aria-current='true']::before { background: var(--brick); transform: scale(1.25); }
 .gallery__arrow {
-  position: absolute;
-  top: 50%;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  /* the pill height every floating control on the site shares */
-  width: var(--chrome-h);
-  height: var(--chrome-h);
-  border: 0;
-  border-radius: var(--radius-pill);
-  /* Цёплая заслона: пад arrow можа быць фота любога колеру. */
-  background: var(--hero-scrim);
-  color: var(--on-accent);
-  transform: translateY(-50%);
-  cursor: pointer;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  position: absolute; top: 50%; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  border: 0; border-radius: var(--radius-pill);
+  background: rgba(30, 16, 10, 0.55); color: #fff;
+  transform: translateY(-50%); cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
 }
-
 .gallery__arrow--prev { left: var(--space-2); }
 .gallery__arrow--next { right: var(--space-2); }
-
-.gallery__arrow:hover { transform: translateY(-50%) scale(1.06); }
-
-/* A faded arrow still tells the reader there is a carousel here, which a
-   hidden one would not. */
-.gallery__arrow:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.gallery__arrow:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.object-card__audio-wrap { width: 100%; }
-.object-card__audio-player { width: 100%; }
-
-.object-card__text {
-  /* Кароткі радок — гэта чытэльнасць: ≈66 сімвалаў, не больш. */
-  max-width: var(--read-max);
-  margin-inline: auto;
-  font-size: clamp(15px, 1.6vw, 19px);
-}
-
-.object-card__text p { margin-bottom: var(--space-3); }
-
-/* the last paragraph would add its own margin on top of the card padding */
-.object-card__text p:last-child { margin-bottom: 0; }
-
-.object-card__meta {
-  color: var(--muted);
-  text-align: center;
-}
-
-/* ============================================================
-   STATES
-   ============================================================ */
-
-.status {
-  width: min(700px, 100%);
-  margin: var(--space-5) auto;
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--border-muted);
-  box-shadow: var(--shadow);
-  text-align: center;
-  color: var(--muted);
-}
-
-.status--error {
-  border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent);
-  color: var(--bad);
-}
-
-.status--empty {
-  /* Fix #1: was var(--color-border-tertiary) which was undefined */
-  border: 1px solid var(--border-muted);
-  color: var(--muted);
-}
-
-.status a {
-  color: var(--text);
-  text-decoration: underline;
-}
-
-/* ============================================================
-   MAP
-   ============================================================ */
-
-.map-section {
-  width: 70%;
-  max-width: var(--page-max);
-  height: 420px;
-  margin: 0 auto var(--page-gap);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
-
-.map-section--section {
-  width: 65%;
-  max-width: var(--section-max);
-}
-
-/* Leaflet unavailable (offline CDN) — the container is hidden by app.js */
-.map-section[hidden] { display: none; }
-
-.map-popup {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  min-width: 160px;
-}
-
-.map-popup__img {
-  width: 100%;
-  height: 110px;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-}
-
-.map-popup__title {
-  font-family: var(--font-ui);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text);
-  text-decoration: none;
-  line-height: 1.3;
-}
-
-.map-popup__title:hover { text-decoration: underline; }
-
-.map-popup-wrap .leaflet-popup-content-wrapper {
-  border-radius: var(--radius-md);
-  padding: 0;
-  overflow: hidden;
-}
-
-.map-popup-wrap .leaflet-popup-content { margin: 0; padding: var(--space-3); }
-
-.map-popup-wrap .leaflet-popup-close-button {
-  top: var(--space-2) !important;
-  right: var(--space-2) !important;
-  width: 24px !important;
-  height: 24px !important;
-  line-height: 24px !important;
-  font-size: 18px !important;
-  background: color-mix(in srgb, var(--surface) 85%, transparent) !important;
-  border-radius: 50% !important;
-  color: var(--text) !important;
-  z-index: 10;
-}
-
-/* ============================================================
-   RESPONSIVE — tablet (≤ 1024px)
-   ============================================================ */
-
-@media (max-width: 1024px) {
-  .page          { width: 82%; }
-  .page--section { width: 82%; }
-  .page--object  { width: 82%; }
-
-  .map-section          { width: 82%; }
-  .map-section--section { width: 82%; }
-}
-
-/* ============================================================
-   RESPONSIVE — small tablet / large mobile (≤ 800px)
-   ============================================================ */
-
-@media (max-width: 800px) {
-  /* one step tighter, and the map below the view follows the same value */
-  :root { --page-gap: var(--space-6); }
-
-  .page,
-  .page--section,
-  .page--object {
-    width: 92%;
-    margin: 0 auto var(--page-gap);
-  }
-
-  .map-section,
-  .map-section--section {
-    width: 92%;
-    height: 360px;
-  }
-
-  .card { min-height: 200px; }
-
-  .card-grid { grid-template-columns: 1fr; }
-}
-
-/* ============================================================
-   RESPONSIVE — mobile (≤ 600px)
-   ============================================================ */
-
-@media (max-width: 600px) {
-  :root {
-    /* the chrome hugs the corners a step tighter on a phone, and the
-       clearance below follows it down */
-    --chrome-inset: var(--space-3);
-    /* Мэта націску на мабільным — не менш за 44px. */
-    --chrome-h: 44px;
-    /* На тэлефоне хрома стаіць знізу (гл. ніжэй), таму запас зверху больш
-       не патрэбны, а знізу з'яўляецца месца пад самімі кнопкамі. */
-    --chrome-clearance: var(--space-5);
-    --page-gap: calc(
-      var(--chrome-inset) + var(--chrome-h) + var(--space-7) + var(--safe-bottom)
-    );
-  }
-
-  /* Тыя самыя кнопкі, але пад вялікі палец: кіраванне сыходзіць уніз. */
-  .top-chrome,
-  .back-button {
-    top: auto;
-    bottom: calc(var(--chrome-inset) + var(--safe-bottom));
-  }
-
-  /* І хаваецца яно цяпер уніз, а не ўверх. */
-  body.chrome-hidden .top-chrome,
-  body.chrome-hidden .back-button {
-    transform: translateY(140%);
-  }
-
-  .page,
-  .page--section,
-  .page--object {
-    width: 100%;
-    /* only the horizontal gutter changes here: the top clearance is left to
-       the base rules, so a phone cannot end up with a second top offset */
-    margin: 0 auto var(--page-gap);
-    padding-right: calc(var(--gutter) + var(--safe-right));
-    padding-left:  calc(var(--gutter) + var(--safe-left));
-  }
-
-  .map-section,
-  .map-section--section {
-    width: 100%;
-    height: 280px;
-    border-radius: 0;
-    margin-bottom: var(--page-gap);
-  }
-
-  /* only the label shrinks — the pill keeps the height of the other two, so
-     the whole chrome row stays on one baseline */
-  .back-button {
-    padding: var(--space-2) var(--space-3);
-    font-size: 0.82rem;
-  }
-
-  .card { min-height: 160px; }
-
-  .card__title { font-size: 1.1rem; }
-
-  .list-item {
-    /* keep the round thumbnail on the left and the title beside it:
-       stacking them pushed the name under the fold on phones */
-    flex-direction: row;
-    align-items: center;
-    gap: var(--space-3);
-    padding: var(--space-3);
-  }
-
-  .list-item__image {
-    width: 56px;
-    height: 56px;
-  }
-
-  .list-item__monogram { font-size: 1.1rem; }
-
-  .list-item__body { min-width: 0; }
-
-  .list-item__title { font-size: 1rem; }
-
-  .object-card {
-    padding: var(--space-4);
-    border-radius: var(--radius-md);
-  }
-
-  .object-card__image,
-  .gallery__track,
-  .gallery__image { border-radius: var(--radius-md); }
-
-  .status {
-    font-size: 0.9rem;
-    padding: var(--space-3) var(--space-4);
-  }
-}
-
-/* ============================================================
-   SHARE MODAL — QR code, "share to" targets and copy-link button
-   Everything is generated locally, so it works offline too.
-   ============================================================ */
-
-.share-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-5);
-}
-
-.share-modal[hidden] { display: none; }
-
-/* Locks the page behind the modal */
-body.share-open { overflow: hidden; }
-
-.share-modal__backdrop {
-  position: absolute;
-  inset: 0;
-  background: var(--hero-scrim);
-  animation: share-fade 0.2s ease both;
-}
-
-.share-modal__dialog {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  max-height: calc(100vh - 40px);
-  overflow-y: auto;
-  padding: var(--space-6) var(--space-6) var(--space-5);
-  border: 1px solid var(--border-muted);
-  border-radius: var(--radius-xl);
-  background: var(--surface);
-  box-shadow: var(--shadow-modal);
-  animation: share-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes share-fade {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-@keyframes share-pop {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Кнопка закрыцця бярэ форму ў .icon-btn, тут застаюцца толькі месца
-   і колер. */
-.share-modal__close {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-  background: var(--surface-2);
-  color: var(--muted);
-}
-
-.share-modal__close:hover,
-.share-modal__close:focus-visible {
-  background: var(--surface);
-  color: var(--text);
-}
-
-.share-modal__qr {
-  width: 100%;
-  max-width: 230px;
-  margin: 0 auto;
-}
-
-.share-modal__qr svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-md);
-}
-
-.share-modal__error {
-  font-size: 0.88rem;
-  color: var(--bad);
-  text-align: center;
-}
-
-.share-modal__hint {
-  margin-top: var(--space-3);
-  font-size: 0.82rem;
-  color: var(--muted);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.share-modal__divider {
-  height: 0;
-  margin: var(--space-5) 0 var(--space-4);
-  border: 0;
-  border-top: 1px solid var(--border-muted);
-}
-
-.share-modal__label {
-  margin-bottom: var(--space-4);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.share-modal__socials {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-5);
-}
-
-.share-social {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  width: 66px;
-  color: var(--muted);
-  font-size: 0.72rem;
-  text-decoration: none;
-  text-align: center;
-}
-
-.share-social__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  /* Колер кожнай сеткі прыходзіць інляйнам — гэта брэнд. */
-  color: var(--on-accent);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.share-social:hover .share-social__icon,
-.share-social:focus-visible .share-social__icon {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
-
-.share-social__name { overflow-wrap: anywhere; }
-
-/* The "more" target is a <button>, the rest are links */
-.share-social--native {
-  padding: 0;
-  border: none;
-  background: none;
-  font-family: var(--font-ui);
-  cursor: pointer;
-}
-
-.share-modal__copy {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  width: 100%;
-  padding: var(--space-3) var(--space-5);
-  border: 1px solid var(--brick);
+.gallery__arrow:disabled { opacity: 0.35; cursor: default; }
+.gallery__counter {
+  position: absolute; right: var(--space-3); bottom: var(--space-3); z-index: 2;
+  padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
-  background: var(--brick);
-  color: var(--on-accent);
-  font-family: var(--font-ui);
-  font-size: 0.92rem;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  transition: background 0.25s, transform 0.25s;
-}
-
-.share-modal__copy:hover,
-.share-modal__copy:focus-visible {
-  background: var(--brick-dark);
-  border-color: var(--brick-dark);
-  transform: translateY(-1px);
-}
-
-.share-modal__copy svg { flex-shrink: 0; }
-
-/* ============================================================
-   TOAST — "link copied" and similar short confirmations
-   ============================================================ */
-
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(var(--space-6) + var(--safe-bottom));
-  z-index: 80;   /* above the share modal */
-  max-width: min(92vw, 420px);
-  padding: var(--space-3) var(--space-5);
-  border-radius: var(--radius-pill);
-  /* У цёмнай тэме --text светлы, таму подпіс бярэ --bg: інвэрсія сама. */
-  background: var(--text);
-  color: var(--bg);
-  font-size: 0.9rem;
-  text-align: center;
-  box-shadow: var(--shadow);
-  opacity: 0;
-  transform: translate(-50%, 12px);
-  pointer-events: none;
-  transition: opacity 0.25s, transform 0.25s;
-}
-
-.toast--visible {
-  opacity: 1;
-  transform: translate(-50%, 0);
+  background: rgba(30, 16, 10, 0.6); color: #fff; font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ============================================================
-   MINI QUIZ
+   9. КВІЗ
    ============================================================ */
 
 .quiz {
-  /* A <details> element stays a plain block on purpose: the flexible part is
-     the panel inside it. A non-block display here has a history of breaking
-     the disclosure in Safari. */
-  margin-top: var(--space-2);
+  margin-top: var(--space-5);
   padding: var(--space-5);
   border: 1px solid var(--border-muted);
   border-radius: var(--radius-lg);
   background: var(--surface-2);
 }
-
-.quiz__summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  cursor: pointer;
-  /* the browser's own triangle is replaced by the chevron below */
-  list-style: none;
-}
-
+.quiz__summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); cursor: pointer; list-style: none; }
 .quiz__summary::-webkit-details-marker { display: none; }
-
-.quiz__summary:hover .quiz__title { color: var(--text); }
-
-.quiz__summary:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.quiz__chevron {
-  display: inline-flex;
-  flex-shrink: 0;
-  color: var(--muted);
-  transition: transform 0.2s ease;
-}
-
+.quiz__chevron { display: inline-flex; flex-shrink: 0; color: var(--muted); transition: transform 0.2s ease; }
 .quiz[open] .quiz__chevron { transform: rotate(180deg); }
-
-/* the panel: the gap lives here, so nothing separates the title from the
-   card edge while the quiz is still collapsed */
-.quiz__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding-top: var(--space-4);
-}
-
-/* Надпіс квіза («Праверце сябе») бярэ форму ў .eyebrow, а сваёй рэакцыі на
-   навядзенне не мае — яна ўжо вышэй, на .quiz__summary. */
-.quiz__question {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.quiz__options {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
+.quiz__body { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); }
+.quiz__title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); transition: color 0.2s; }
+.quiz__question { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+.quiz__options { display: flex; flex-direction: column; gap: var(--space-2); }
 .quiz__option {
-  width: 100%;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border-muted);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--text);
-  font-family: var(--font-ui);
-  font-size: 0.95rem;
-  text-align: left;
-  cursor: pointer;
+  width: 100%; padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-muted); border-radius: var(--radius-md);
+  background: var(--surface); color: var(--text);
+  font-family: var(--font-ui); font-size: 0.95rem; text-align: left; cursor: pointer;
   transition: border-color 0.2s, background 0.2s, transform 0.2s;
 }
-
-.quiz__option:hover:not(:disabled),
-.quiz__option:focus-visible:not(:disabled) {
-  border-color: var(--brick);
-  transform: translateY(-1px);
-}
-
+.quiz__option:focus-visible:not(:disabled) { border-color: var(--brick); transform: translateY(-1px); }
 .quiz__option:disabled { cursor: default; }
-
-.quiz__option--correct {
-  background: color-mix(in srgb, var(--ok) 14%, var(--surface));
-  border-color: var(--ok);
-  color: var(--ok);
-  font-weight: 700;
-}
-
+.quiz__option--correct { background: color-mix(in srgb, var(--ok) 14%, var(--surface)); border-color: var(--ok); color: var(--ok); font-weight: 700; }
 .quiz__option--correct::after { content: " ✓"; }
-
-.quiz__option--wrong {
-  background: color-mix(in srgb, var(--bad) 12%, var(--surface));
-  border-color: var(--bad);
-  color: var(--bad);
-  font-weight: 700;
-}
-
+.quiz__option--wrong { background: color-mix(in srgb, var(--bad) 12%, var(--surface)); border-color: var(--bad); color: var(--bad); font-weight: 700; }
 .quiz__option--wrong::after { content: " ✕"; }
+.quiz__feedback { font-size: 0.95rem; font-weight: 700; }
+.quiz__feedback:empty { display: none; }
+.quiz__feedback--correct { color: var(--ok); }
+.quiz__feedback--wrong { color: var(--bad); }
+.quiz__explanation { padding-left: var(--space-3); border-left: 3px solid var(--amber); font-size: 0.9rem; color: var(--muted); }
 
-.quiz__feedback {
-  font-size: 0.95rem;
-  font-weight: 700;
+/* ============================================================
+   10. СТАНЫ / ШКІЛЕТЫ
+   ============================================================ */
+
+.status {
+  max-width: 700px; margin: var(--space-5) auto; padding: var(--space-5);
+  border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow);
+  text-align: center; color: var(--muted);
+}
+.status--error { border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent); color: var(--bad); }
+.status--empty { border: 1px solid var(--border-muted); }
+.status__retry {
+  margin-top: var(--space-3); padding: var(--space-2) var(--space-5);
+  border: 0; border-radius: var(--radius-pill); background: var(--brick); color: #fff; cursor: pointer;
 }
 
-/* stays out of the layout until an answer is given */
-.quiz__feedback:empty { display: none; }
+.skeleton { display: flex; flex-direction: column; gap: var(--space-4); }
+.skeleton__card { border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.skeleton__media { aspect-ratio: 16 / 9; background: var(--surface-2); }
+.skeleton__line { height: 14px; margin: var(--space-3) var(--space-4); border-radius: var(--radius-pill); background: var(--surface-2); }
+.skeleton__line--short { width: 45%; }
+.skeleton--pulse * { animation: skeleton-pulse 1.2s ease-in-out infinite; }
+@keyframes skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 
-.quiz__feedback--correct { color: var(--ok); }
-.quiz__feedback--wrong   { color: var(--bad); }
+/* ============================================================
+   11. ЭКРАН «ЛІДА Ў АБ'ЕКТЫВЕ» (рэжым камеры)
+   ============================================================ */
 
-/* Тлумачэнне — гэта выдзелены тэкст, а не другасная дробязь: яго трымае
-   бурштынная мяжа, адзінае ўжыванне --amber па-за бэйджамі. */
-.quiz__explanation {
-  padding-left: var(--space-3);
-  border-left: 3px solid var(--amber);
-  font-size: 0.9rem;
-  color: var(--muted);
+.lens { position: relative; }
+
+/* Загаловак і апісанне экрана «Ліда ў аб'ектыве» */
+.lens-hero { text-align: center; margin-bottom: var(--space-4); }
+.lens-hero__title { margin-bottom: var(--space-4); }
+
+.lens-about {
+  display: flex; align-items: center; gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.lens-about__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; width: 52px; height: 52px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brick) 12%, var(--surface));
+  color: var(--brick);
+}
+.lens-about__text { color: var(--text); font-size: 1.02rem; }
+.lens__stage {
+  position: relative;
+  width: 100%;
+  min-height: 60vh;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #17100c;
+  box-shadow: var(--shadow);
+}
+.lens__video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.lens__hint {
+  /* Падказка павінна сядзець ВЫШЭЙ ніжняй панэлі кіравання, інакш пры жывой
+     камеры яна накладаецца на кнопкі «Загрузіць фота» / затвор. */
+  position: absolute; left: 50%; bottom: calc(var(--space-4) + 72px + var(--space-5) + var(--safe-bottom) + var(--space-3));
+  transform: translateX(-50%);
+  max-width: calc(100% - 2 * var(--space-5));
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: rgba(30, 16, 10, 0.55); color: #fff; font-size: 0.9rem;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  white-space: nowrap;
+  text-align: center;
+}
+.lens__hint[hidden] { display: none; }
+
+.lens__spinner {
+  position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border: 4px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%;
+  animation: lens-spin 0.8s linear infinite;
+}
+.lens__spinner[hidden] { display: none; }
+@keyframes lens-spin { to { transform: rotate(360deg); } }
+
+/* успышка пры здымку */
+.lens__flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.lens__flash--on { animation: flash 0.12s ease-out; }
+@keyframes flash { from { opacity: 0.9; } to { opacity: 0; } }
+
+/* кнопка «спыніць камеру» — бачная толькі калі камера ўключана */
+.lens__stop {
+  position: absolute; top: var(--space-3); right: var(--space-3); z-index: 6;
+  display: none; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: rgba(30, 16, 10, 0.5); color: #fff; cursor: pointer;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.lens--live .lens__stop { display: inline-flex; }
+.lens__stop:focus-visible { background: rgba(30, 16, 10, 0.75); }
+
+/* ніжняя панэль кіравання */
+.lens__controls {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-4) var(--space-5) calc(var(--space-5) + var(--safe-bottom));
+}
+.lens__tool {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+  width: 64px;
+  border: 0; background: none; color: #fff; font-size: 0.7rem; cursor: pointer;
+}
+.lens__tool svg { display: block; }
+.lens__tool:disabled { opacity: 0.45; cursor: default; }
+.lens__tool--spacer { pointer-events: none; }
+
+.shutter {
+  display: flex; align-items: center; justify-content: center;
+  width: 72px; height: 72px; padding: 0;
+  border: 4px solid #fff; border-radius: 50%;
+  background: transparent; cursor: pointer;
+}
+.shutter__inner { width: 54px; height: 54px; border-radius: 50%; background: var(--brick); transition: transform 0.15s; }
+.shutter:active .shutter__inner { transform: scale(0.86); }
+.shutter:disabled { opacity: 0.45; cursor: default; }
+
+/* экран «чаканне» (камера выключана) */
+.lens-idle {
+  position: absolute; inset: 0; z-index: 4;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-4); padding: var(--space-6); text-align: center;
+  background: linear-gradient(160deg, var(--brick-dark), var(--brick));
+  color: #fff;
+}
+.lens-idle[hidden] { display: none; }
+.lens-idle__icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 84px; height: 84px; border-radius: 50%; background: rgba(255, 255, 255, 0.16);
+}
+.lens-idle__text { max-width: 30ch; color: rgba(255, 255, 255, 0.9); }
+.lens-idle__btn {
+  padding: var(--space-3) var(--space-6);
+  border: 0; border-radius: var(--radius-pill);
+  background: #fff; color: var(--brick-dark);
+  font-weight: 700; cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.lens__error { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: color-mix(in srgb, var(--bad) 12%, var(--bg)); color: var(--bad); text-align: center; }
+
+/* шторка выніку */
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 65;
+  max-height: 70vh;
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border-top-left-radius: var(--radius-xl); border-top-right-radius: var(--radius-xl);
+  box-shadow: var(--shadow-modal);
+  transform: translateY(100%);
+  transition: transform 0.28s ease-out;
+  padding-bottom: var(--safe-bottom);
+}
+.sheet--open { transform: translateY(0); }
+.sheet[hidden] { display: none; }
+.sheet__handle { width: 44px; height: 5px; margin: var(--space-3) auto var(--space-1); border-radius: var(--radius-pill); background: var(--border-muted); }
+.sheet__ornament { height: 10px; background-image: var(--ornament); background-repeat: repeat-x; background-position: center; opacity: 0.8; margin-bottom: var(--space-3); }
+.sheet__inner { overflow-y: auto; padding: var(--space-2) var(--space-5) var(--space-6); }
+.sheet__badge { display: inline-block; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.sheet__badge--ok { background: color-mix(in srgb, var(--ok) 16%, var(--surface)); color: var(--ok); }
+.sheet__badge--unknown { background: var(--surface-2); color: var(--muted); }
+
+.sheet__hit { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-4); }
+.sheet__thumb { width: 96px; height: 96px; flex-shrink: 0; object-fit: cover; border-radius: var(--radius-md); }
+.sheet__meta { min-width: 0; }
+.sheet__title { font-size: 1.3rem; }
+.sheet__desc { color: var(--muted); font-size: 0.9rem; }
+
+/* кальцо ўпэўненасці */
+.ring { position: relative; width: 64px; height: 64px; flex-shrink: 0; margin-left: auto; }
+.ring svg { transform: rotate(-90deg); }
+.ring__track { fill: none; stroke: var(--surface-2); stroke-width: 6; }
+.ring__value { fill: none; stroke: var(--brick); stroke-width: 6; stroke-linecap: round; }
+.ring__label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; color: var(--brick); }
+
+.sheet__open {
+  display: block; width: 100%; margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--brick); color: #fff; font-weight: 700; text-align: center;
+  transition: background 0.2s;
+}
+.sheet__open:focus-visible { background: var(--brick-dark); }
+
+.sheet__details { margin-top: var(--space-4); }
+.sheet__details > summary { cursor: pointer; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+.lens-bars { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-3); }
+.lens-bar__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); font-size: 0.86rem; color: var(--muted); }
+.lens-bar__track { height: 7px; margin-top: var(--space-1); border-radius: var(--radius-pill); background: var(--surface-2); overflow: hidden; }
+.lens-bar__fill { height: 100%; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--amber), var(--brick)); }
+
+.tips { list-style: none; margin-top: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); }
+.tip { padding-left: var(--space-5); position: relative; color: var(--muted); font-size: 0.9rem; }
+.tip::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 8px; height: 8px; border-radius: 2px; background: var(--brick); transform: rotate(45deg); }
+.sheet__retry {
+  display: block; width: 100%; margin-top: var(--space-4);
+  padding: var(--space-3); border: 1px solid var(--brick); border-radius: var(--radius-pill);
+  background: transparent; color: var(--brick); font-weight: 600; cursor: pointer;
 }
 
 /* ============================================================
-   RESPONSIVE — mobile tweaks for the share modal
+   12. ЭКРАН «КАРТА»
    ============================================================ */
 
-@media (max-width: 600px) {
-  /* the modal turns into a bottom sheet, as in Telegram */
-  .share-modal {
-    align-items: flex-end;
-    padding: 0;
-  }
+/* экран «вялікая карта» — роўна памеру экрана, без скролу */
+body.route-map { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.mapscreen { position: relative; }
+.mapscreen__map,
+.mapscreen__fallback {
+  height: calc(100vh - var(--safe-top) - var(--topbar-h) - var(--bottomnav-h) - var(--safe-bottom));
+  height: calc(100dvh - var(--safe-top) - var(--topbar-h) - var(--bottomnav-h) - var(--safe-bottom));
+}
+.mapscreen__map { width: 100%; min-height: 0; }
+.mapscreen__locate {
+  position: absolute; right: var(--space-4); bottom: var(--space-5); z-index: 1100;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: var(--surface); color: var(--brick); box-shadow: var(--shadow); cursor: pointer;
+}
+.mapscreen__fallback { overflow: auto; padding: var(--space-6); text-align: center; color: var(--muted); }
+.mapscreen__fallback ul { list-style: none; margin-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.mapscreen__fallback a { color: var(--brick); }
 
-  .share-modal__dialog {
-    max-width: none;
-    max-height: 88vh;
-    padding: var(--space-5) var(--space-5) calc(var(--space-5) + var(--safe-bottom));
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-  }
+/* маркеры: круглы цагляны з белым нумарам */
+.map-marker { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brick); color: #fff; font-family: var(--font-ui); font-weight: 700; font-size: 0.85rem; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
 
-  .share-modal__close { top: var(--space-3); right: var(--space-3); }
+/* ніжняя картка аб'екта на карце */
+.map-card {
+  position: absolute; left: var(--space-4); right: var(--space-4); bottom: calc(var(--space-4) + var(--safe-bottom)); z-index: 1100;
+  display: flex; gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--surface); box-shadow: var(--shadow-modal);
+  transform: translateY(140%);
+  transition: transform 0.25s ease-out;
+}
+.map-card--open { transform: translateY(0); }
+.map-card__img { width: 84px; height: 84px; flex-shrink: 0; object-fit: cover; border-radius: var(--radius-sm); }
+.map-card__body { min-width: 0; flex: 1; }
+.map-card__title { font-family: var(--font-display); font-size: 1.1rem; }
+.map-card__desc { color: var(--muted); font-size: 0.85rem; }
+.map-card__actions { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.map-card__btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); font-size: 0.85rem; cursor: pointer; }
+.map-card__btn--primary { background: var(--brick); color: #fff; }
+.map-card__btn--ghost { border: 1px solid var(--border-muted); color: var(--text); }
+.map-card__close { position: absolute; top: var(--space-2); right: var(--space-2); width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--muted); cursor: pointer; }
 
-  .share-modal__qr { max-width: 200px; }
-
-  .share-social { width: 60px; }
-  .share-social__icon { width: 42px; height: 42px; }
-
-  .quiz { padding: var(--space-4); }
-
-  /* На мабільным мэта націску галоўнай кнопкі дарастае да 44px. */
-  .share-modal__copy { min-height: 44px; }
+/* попап Leaflet */
+.map-popup { display: flex; flex-direction: column; gap: var(--space-2); min-width: 160px; }
+.map-popup__img { width: 100%; height: 110px; object-fit: cover; border-radius: var(--radius-sm); }
+.map-popup__title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+.map-popup-wrap .leaflet-popup-content-wrapper { border-radius: var(--radius-md); padding: 0; overflow: hidden; }
+.map-popup-wrap .leaflet-popup-content { margin: 0; padding: var(--space-3); }
+.map-popup-wrap .leaflet-popup-close-button {
+  top: var(--space-2) !important; right: var(--space-2) !important;
+  width: 24px !important; height: 24px !important; line-height: 24px !important;
+  font-size: 18px !important; background: rgba(255, 255, 255, 0.85) !important;
+  border-radius: 50% !important; color: #231d1a !important; z-index: 10;
 }
 
-/* Ручка шторкі: палоска 44×5 зверху дыялога, толькі там, дзе ён
-   прыходзіць знізу. */
-.sheet__handle {
-  display: none;
-  width: 44px;
-  height: 5px;
-  margin-inline: auto;
-  margin-bottom: var(--space-4);
+/* ============================================================
+   13. АКНО «ПАДЗЯЛІЦЦА»
+   ============================================================ */
+
+.share-modal { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: var(--space-5); }
+.share-modal[hidden] { display: none; }
+body.share-open { overflow: hidden; }
+.share-modal__backdrop { position: absolute; inset: 0; background: rgba(20, 10, 5, 0.6); animation: share-fade 0.2s ease both; }
+.share-modal__dialog {
+  position: relative; width: 100%; max-width: 420px; max-height: calc(100vh - 40px); overflow-y: auto;
+  padding: var(--space-6) var(--space-6) var(--space-5);
+  border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-modal);
+  animation: share-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes share-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes share-pop { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.share-modal__close {
+  position: absolute; top: var(--space-4); right: var(--space-4);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; padding: 0; border: none; border-radius: 50%;
+  background: var(--surface-2); color: var(--muted); cursor: pointer; transition: background 0.2s, color 0.2s;
+}
+.share-modal__close:focus-visible { background: var(--border-muted); color: var(--text); }
+.share-modal__qr { width: 100%; max-width: 230px; margin: 0 auto; }
+.share-modal__qr svg { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+.share-modal__error { font-size: 0.88rem; color: var(--bad); text-align: center; }
+.share-modal__hint { margin-top: var(--space-3); font-size: 0.82rem; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+.share-modal__divider { height: 0; margin: var(--space-5) 0 var(--space-4); border: 0; border-top: 1px solid var(--border-muted); }
+.share-modal__label { margin-bottom: var(--space-4); font-size: 1rem; font-family: var(--font-display); color: var(--text); }
+.share-modal__socials { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-bottom: var(--space-5); }
+.share-social { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-2); width: 66px; color: var(--muted); font-size: 0.72rem; text-decoration: none; text-align: center; }
+.share-social__icon { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; color: #fff; transition: transform 0.2s, box-shadow 0.2s; }
+.share-social:focus-visible .share-social__icon { transform: translateY(-2px); box-shadow: var(--shadow); }
+.share-social__name { overflow-wrap: anywhere; }
+.share-social--native { padding: 0; border: none; background: none; font-family: var(--font-ui); cursor: pointer; }
+.share-modal__copy {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-3);
+  width: 100%; padding: var(--space-3) var(--space-5);
+  border: none; border-radius: var(--radius-pill); background: var(--brick); color: #fff;
+  font-family: var(--font-ui); font-size: 0.92rem; font-weight: 700; cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+.share-modal__copy:focus-visible { background: var(--brick-dark); transform: translateY(-1px); }
+
+/* ============================================================
+   14. TOAST
+   ============================================================ */
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--space-6) + var(--safe-bottom)); z-index: 80;
+  max-width: min(92vw, 420px); padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill); background: var(--text); color: var(--surface);
+  font-size: 0.9rem; text-align: center; box-shadow: var(--shadow);
+  opacity: 0; transform: translate(-50%, 12px); pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.toast--visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============================================================
+   15. ПЕРАКЛЮЧАЛЬНІК МОВЫ
+   ============================================================ */
+
+.lang-switcher { position: relative; font-family: var(--font-ui); }
+.lang-switcher__trigger {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: 40px; padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-muted); border-radius: var(--radius-pill);
+  background: var(--surface); color: var(--text); font-size: 0.9rem;
+  cursor: pointer; white-space: nowrap; user-select: none;
+  -webkit-appearance: none; appearance: none;
+  transition: background 0.2s, color 0.2s;
+}
+.lang-switcher__trigger:focus-visible { background: var(--surface-2); color: var(--brick); }
+.lang-switcher__globe, .lang-switcher__caret { flex-shrink: 0; }
+.lang-switcher--open .lang-switcher__caret { transform: rotate(180deg); }
+.lang-switcher__dropdown {
+  display: none; position: absolute; top: calc(100% + var(--space-2)); right: 0;
+  min-width: 148px; margin: 0; padding: var(--space-1) 0; list-style: none;
+  background: var(--surface); border: 1px solid var(--border-muted); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-menu); overflow: hidden; z-index: 80;
+}
+.lang-switcher__dropdown--open { display: block; }
+.lang-switcher__option { padding: var(--space-2) var(--space-4); font-size: 0.85rem; color: var(--muted); cursor: pointer; transition: background 0.15s, color 0.15s; outline: none; }
+.lang-switcher__option:focus { background: var(--surface-2); color: var(--text); }
+.lang-switcher__option--active { color: var(--brick); font-weight: 700; cursor: default; }
+
+/* ============================================================
+   16. АДАПТЫЎНАСЦЬ
+   ============================================================ */
+
+/* планшэт і дэсктоп */
+@media (min-width: 721px) {
+  :root { --gutter: var(--space-6); --bottomnav-h: 0px; }
+  .topbar__nav { display: flex; }
+  .bottomnav { display: none; }
+  body.has-bottomnav { padding-bottom: 0; }
+  .home-map__frame { height: 420px; }
+  .home-map__cta { display: inline-flex; width: auto; }
+  .sight-card { flex-basis: calc((100% - 2 * var(--space-4)) / 3); }
+  .lens__stage { min-height: 0; }
+}
+
+@media (min-width: 1100px) {
+  :root { --content-max: 1120px; }
+  .sight-card { flex-basis: calc((100% - 3 * var(--space-4)) / 4); }
+
+  /* старонка аб'екта: артыкул злева, прыліпная панэль справа */
+  .object-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 60%) minmax(0, 35%);
+    gap: var(--space-7);
+    justify-content: space-between;
+    align-items: start;
+    width: min(100% - 2 * var(--gutter), var(--content-max));
+    margin-inline: auto;
+  }
+  .object-aside { margin-top: var(--space-5); position: sticky; top: calc(var(--topbar-h) + var(--safe-top) + var(--space-4)); }
+  .audio-player { position: static; }
+}
+
+@media (max-width: 600px) {
+  .hero__monogram { height: 62vh; }
+  .audio-player--playing { top: calc(var(--topbar-h) + var(--safe-top)); }
+}
+
+@media (max-width: 400px) {
+  .sight-grid { gap: var(--space-3); }
+  .sight-card { flex-basis: calc((100% - var(--space-3)) / 2); }
+}
+
+
+/* ============================================================
+   17. HOVER — толькі для прылад з сапраўдным курсорам
+   ============================================================ */
+/* На сэнсарным экране браўзер пасля тапу пакідае :hover на элеменце,
+   пакуль не тапнеш у іншае месца. Праз гэта картка выглядае «выбранай»
+   (чырвоны загаловак, падняцце, цень), хоць нічога не выбрана.
+   Таму ўсе hover-эфекты жывуць пад @media (hover: hover). */
+@media (hover: hover) {
+  .topbar__back:hover { background: var(--surface-2); color: var(--brick); }
+  .topbar__navlink:hover { color: var(--text); background: var(--surface-2); }
+  .icon-btn:hover { background: var(--surface-2); color: var(--brick); transform: translateY(-1px); }
+  .topbar--over-hero .topbar__back:hover { background: rgba(30, 16, 10, 0.5); }
+  .topbar--over-hero .topbar__navlink:hover { background: rgba(30, 16, 10, 0.4); color: #fff; }
+  .bottomnav__item:hover { color: var(--text); }
+  .bottomnav__center:hover .bottomnav__fab { background: var(--brick-dark); transform: translateY(-2px); }
+  .lens-cta:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .sight-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .sight-card:hover .sight-card__title { color: var(--brick); }
+  .audio-player__play:hover { background: var(--brick-dark); transform: translateY(-1px); }
+  .audio-player__skip:hover { border-color: var(--brick); color: var(--brick); }
+  .mini-map__link:hover { background: var(--brick-dark); transform: translateY(-1px); }
+  .map-choose__item:hover { background: var(--surface-2); color: var(--brick); }
+  .gallery__dot:hover::before { background: var(--muted); }
+  .gallery__arrow:hover { background: rgba(30, 16, 10, 0.85); }
+  .quiz__summary:hover .quiz__title { color: var(--brick); }
+  .quiz__option:hover:not(:disabled) { border-color: var(--brick); transform: translateY(-1px); }
+  .lens__stop:hover { background: rgba(30, 16, 10, 0.75); }
+  .lens-idle__btn:hover { transform: translateY(-1px); }
+  .sheet__open:hover { background: var(--brick-dark); }
+  .share-modal__close:hover { background: var(--border-muted); color: var(--text); }
+  .share-social:hover .share-social__icon { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .share-modal__copy:hover { background: var(--brick-dark); transform: translateY(-1px); }
+  .lang-switcher__trigger:hover { background: var(--surface-2); color: var(--brick); }
+  .lang-switcher__option:hover { background: var(--surface-2); color: var(--text); }
+}
+
+/* ============================================================
+   18. LidaGid: галоўная з трыма раздзеламі
+   ============================================================ */
+
+.page--section { padding-top: var(--space-5); }
+
+.home-hero__lead {
+  max-width: 42rem;
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+.section-hero {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.section-hero__lead {
+  max-width: 44rem;
+  margin: var(--space-2) auto 0;
+  color: var(--muted);
+}
+
+.category-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+}
+
+.category-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 280px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--brick-dark);
+  box-shadow: var(--shadow);
+  color: #fff;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.category-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.category-card--people .category-card__img { object-position: top; }
+
+.category-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(30, 16, 10, 0.88) 0%,
+    rgba(30, 16, 10, 0.38) 48%,
+    rgba(30, 16, 10, 0.06) 100%);
+}
+
+.category-card__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-5);
+}
+
+.category-card__count {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.category-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.15;
+}
+
+.category-card__desc {
+  max-width: 28ch;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.92rem;
+}
+
+.category-card__arrow {
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.category-card:focus-visible {
+  outline: 2px solid var(--brick);
+  outline-offset: 3px;
+}
+
+@media (min-width: 721px) {
+  .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .category-card { min-height: 340px; }
+}
+
+@media (hover: hover) {
+  .category-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .category-card:hover .category-card__img { transform: scale(1.04); }
+}
+
+/* Людзі: партрэты не абразаем зверху */
+.feature-card--people .feature-card__img,
+.sight-card--people .sight-card__img,
+.map-card--people .map-card__img,
+.map-popup--people .map-popup__img {
+  object-position: top;
+}
+
+/* ============================================================
+   19. LidaGid: карта з катэгорыямі
+   ============================================================ */
+
+.map-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.map-pin svg { display: block; width: 16px; height: 16px; }
+.map-pin--sights      { background: var(--brick); }
+.map-pin--enterprises { background: #b26a20; }
+.map-pin--people      { background: var(--ok); }
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.map-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-legend__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.map-legend__dot--sights      { background: var(--brick); }
+.map-legend__dot--enterprises { background: #b26a20; }
+.map-legend__dot--people      { background: var(--ok); }
+
+.mapscreen__filters {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  right: 64px;
+  z-index: 1100;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.mapscreen__filters::-webkit-scrollbar { display: none; }
+
+.map-filter {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border: 1px solid var(--border-muted);
   border-radius: var(--radius-pill);
-  background: var(--border-muted);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(60, 30, 15, 0.12);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
-/* Шторка прыходзіць знізу толькі на мабільным — там і паказваем ручку. */
+.map-filter[aria-pressed="true"] {
+  border-color: var(--brick);
+  background: var(--brick);
+  color: #fff;
+}
+
+.mapscreen .map-legend {
+  position: absolute;
+  top: calc(var(--space-3) + 42px);
+  left: var(--space-3);
+  z-index: 1100;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: 0 2px 8px rgba(60, 30, 15, 0.12);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.map-card__source {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--brick);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.map-popup__source {
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* На мабільным пяць пунктаў ніжняй навігацыі: подпісы могуць пераносіцца. */
+@media (max-width: 720px) {
+  .bottomnav__item { gap: 0; padding: 0 2px; font-size: 0.58rem; }
+  .bottomnav__label { line-height: 1.15; }
+}
+
 @media (max-width: 600px) {
-  .sheet__handle { display: block; }
+  .category-card { min-height: 240px; }
+  .category-card__body { padding: var(--space-4); }
+  .category-card__arrow { right: var(--space-4); bottom: var(--space-4); }
 }

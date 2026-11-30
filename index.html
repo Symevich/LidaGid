@@ -3,33 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Інтэрактыўны аўдыёгід па Лідзе: славутасці, прадпрыемствы і вядомыя людзі." />
+    <meta name="description" content="Інтэрактыўны аўдыёгід па славутасцях, прадпрыемствах і вядомых людзях горада Ліда." />
     <meta name="theme-color" content="#f6f0e4" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1b1512" media="(prefers-color-scheme: dark)" />
-    <title>Аўдыёгід па горадзе Ліда</title>
+    <title>ЛідаГід — аўдыёгід па горадзе Ліда</title>
 
-    <!-- PWA: installable app + offline mode -->
     <link rel="manifest" href="./manifest.json" />
     <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="ЛідаГід" />
 
-    <!-- Fix #6: set correct lang before first render -->
     <script>
-      try { document.documentElement.lang = localStorage.getItem('lidagid_lang') || 'be'; } catch(e) {}
+      try { document.documentElement.lang = localStorage.getItem('lidagid_lang') || 'be'; } catch (e) {}
     </script>
 
-    <link rel="stylesheet" href="./css/normalize.css" />
-    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/normalize.css?v=v101" />
+    <link rel="stylesheet" href="./css/style.css?v=v101" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet" />
   </head>
   <body>
 
-    <!-- Fix #15: noscript fallback -->
     <noscript>
       <div class="noscript-msg">
         Для работы аўдыёгіда неабходна ўключыць JavaScript.<br />
@@ -41,17 +38,14 @@
     <main id="app" aria-live="polite" aria-atomic="false"></main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="./js/vendor/qrcode.js"></script>
-    <script src="./js/i18n.js"></script>
-    <script src="./js/app.js"></script>
+    <script src="./js/vendor/qrcode.js?v=v101"></script>
+    <script src="./js/i18n.js?v=v101"></script>
+    <script src="./js/app.js?v=v101"></script>
 
-    <!-- PWA: offline shell + instant repeat loads.
-         Only same-origin assets are handled by the service worker;
-         Leaflet tiles need a network connection (known limitation). -->
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js').catch(function () {});
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
         });
       }
     </script>

@@ -1,30 +1,17 @@
 /* ============================================================
-   sw.js — LidaGid service worker (PWA / offline mode)
+   sw.js — ЛідаГід (PWA / offline mode)
 
-   Caching strategy
-   ────────────────
-   • App shell (HTML, CSS, JS, data/*.json, icons) — cache-first.
-     All of it is precached on install, so the guide opens instantly
-     and fully works with no network.
-   • assets/images/* and assets/audio/* — stale-while-revalidate.
-     They are heavy and grow with every new object, so they are not
-     precached; the cached copy is served immediately and refreshed
-     in the background on the next visit.
-   • Leaflet from unpkg.com — stale-while-revalidate in its own cache,
-     so the library itself survives offline.
-   • Everything else cross-origin (OSM tiles, Google Fonts) — untouched.
-     KNOWN LIMITATION: with no network the map tiles and the web font are
-     simply not available — the map area stays empty. This is deliberate:
-     a third-party host must never be able to break the whole SW.
+   • Каркас (HTML, CSS, JS, data, icons) — cache-first + precache.
+   • Фота і аўдыя — stale-while-revalidate.
+   • Range-запыты да аўдыя (Safari/iOS) абслугоўваюцца з поўнай
+     копіі ў кэшы, каб агучка працавала і без сеткі.
+   • Leaflet з unpkg — stale-while-revalidate у асобным кэшы.
+   • OSM-тайлы і Google Fonts — толькі сетка (вядомае абмежаванне).
 
-   Deploy checklist
-   ────────────────
-   Bump VERSION below on every release that changes the app shell or any
-   content file. The new cache name makes the SW re-download everything,
-   and `activate` deletes every cache that is not part of this version.
+   Пры змене статыкі паднімайце VERSION ніжэй.
    ============================================================ */
 
-const VERSION = 'v27';
+const VERSION = 'v101';
 
 const SHELL_CACHE  = `lidagid-shell-${VERSION}`;
 const MEDIA_CACHE  = `lidagid-media-${VERSION}`;
@@ -32,7 +19,6 @@ const VENDOR_CACHE = `lidagid-vendor-${VERSION}`;
 
 const CURRENT_CACHES = [SHELL_CACHE, MEDIA_CACHE, VENDOR_CACHE];
 
-/* All three languages, so switching the language works offline too. */
 const DATA_FILES = [
   './data/sights.json', './data/sights.ru.json', './data/sights.en.json',
   './data/enterprises.json', './data/enterprises.ru.json', './data/enterprises.en.json',
@@ -59,14 +45,14 @@ const SHELL_ASSETS = [
 
 const VENDOR_ORIGINS = ['https://unpkg.com'];
 
+const withVersion = (url) => (/\.(css|js)$/.test(url) ? `${url}?v=${VERSION}` : url);
+
 /* ── install: precache the shell ── */
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    /* Added one by one on purpose: cache.addAll() rejects as a unit, and a
-       single missing optional asset must not abort the whole installation. */
     await Promise.all(SHELL_ASSETS.map(async (url) => {
-      try { await cache.add(new Request(url, { cache: 'reload' })); }
+      try { await cache.add(new Request(withVersion(url), { cache: 'reload' })); }
       catch (e) { /* optional asset — ignore */ }
     }));
     await self.skipWaiting();
@@ -78,7 +64,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(
-      keys.filter((key) => !CURRENT_CACHES.includes(key)).map((key) => caches.delete(key))
+      keys.filter((key) => key.startsWith('lidagid-') && !CURRENT_CACHES.includes(key)).map((key) => caches.delete(key))
     );
     await self.clients.claim();
   })());
@@ -95,12 +81,13 @@ self.addEventListener('fetch', (event) => {
     if (VENDOR_ORIGINS.some((origin) => url.origin === origin)) {
       event.respondWith(staleWhileRevalidate(req, VENDOR_CACHE));
     }
-    /* Other third-party hosts stay network-only (see header). */
     return;
   }
 
   if (url.pathname.includes('/assets/')) {
-    event.respondWith(staleWhileRevalidate(req, MEDIA_CACHE));
+    event.respondWith(req.headers.has('range')
+      ? serveRange(req, MEDIA_CACHE)
+      : staleWhileRevalidate(req, MEDIA_CACHE));
     return;
   }
 
@@ -121,7 +108,6 @@ async function cacheFirst(req) {
     }
     return res;
   } catch (e) {
-    /* Offline and not cached: unknown deep links still get the app shell. */
     if (req.mode === 'navigate') {
       const shell = await caches.match('./index.html');
       if (shell) return shell;
@@ -131,9 +117,6 @@ async function cacheFirst(req) {
 }
 
 async function staleWhileRevalidate(req, cacheName) {
-  /* Range requests (Safari/iOS audio) cannot be stored by the Cache API. */
-  if (req.headers.has('range')) return fetch(req);
-
   const cache  = await caches.open(cacheName);
   const cached = await cache.match(req);
 
@@ -145,6 +128,66 @@ async function staleWhileRevalidate(req, cacheName) {
     .catch(() => null);
 
   return cached || (await network) || offlineResponse();
+}
+
+/* Range-запыты: спачатку спрабуем узяць поўную копію з кэша,
+   інакш спампоўваем файл цалкам, кладзём у кэш і вяртаем зрэз. */
+async function serveRange(req, cacheName) {
+  const cache = await caches.open(cacheName);
+  const cachedFull = await cache.match(req, { ignoreVary: true }) || await cache.match(req.url);
+
+  if (cachedFull) {
+    try { return await rangeFromResponse(cachedFull, req); }
+    catch (e) { /* fall through to network */ }
+  }
+
+  try {
+    const headers = new Headers(req.headers);
+    headers.delete('range');
+    const fullReq = new Request(req.url, { headers, credentials: req.credentials });
+    const res = await fetch(fullReq);
+    if (!res || !res.ok) return res || offlineResponse();
+
+    const cacheRes = res.clone();
+    await cache.put(req.url, cacheRes);
+    return await rangeFromResponse(res, req);
+  } catch (e) {
+    return offlineResponse();
+  }
+}
+
+async function rangeFromResponse(response, req) {
+  const range = req.headers.get('range') || '';
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(range);
+  if (!match) return response;
+
+  const buffer = await response.clone().arrayBuffer();
+  const size = buffer.byteLength;
+  let start = match[1] ? parseInt(match[1], 10) : 0;
+  let end = match[2] ? parseInt(match[2], 10) : size - 1;
+
+  if (!Number.isFinite(start) || start < 0) start = 0;
+  if (!Number.isFinite(end) || end >= size) end = size - 1;
+
+  if (start >= size || start > end) {
+    return new Response(null, {
+      status: 416,
+      statusText: 'Range Not Satisfiable',
+      headers: { 'Content-Range': `bytes */${size}` },
+    });
+  }
+
+  const chunk = buffer.slice(start, end + 1);
+  return new Response(chunk, {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'Content-Type': response.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Length': String(chunk.byteLength),
+      'Content-Range': `bytes ${start}-${end}/${size}`,
+      'Accept-Ranges': 'bytes',
+    },
+  });
 }
 
 function offlineResponse() {

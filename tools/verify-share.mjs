@@ -20,6 +20,8 @@ const dom = new JSDOM('<!doctype html><html><body><main id="app"></main></body><
 const { window } = dom;
 const ctx = dom.getInternalVMContext();
 window.fetch = async () => ({ ok: false, status: 404, json: async () => ({}) });
+window.requestAnimationFrame = (cb) => setTimeout(cb, 0);
+window.cancelAnimationFrame = (id) => clearTimeout(id);
 vm.runInContext(read('js/i18n.js'), ctx, { filename: 'i18n.js' });
 vm.runInContext(read('js/vendor/qrcode.js'), ctx, { filename: 'qrcode.js' });
 vm.runInContext(read('js/app.js'), ctx, { filename: 'app.js' });
@@ -27,7 +29,7 @@ vm.runInContext(read('js/app.js'), ctx, { filename: 'app.js' });
 const doc = window.document;
 const shareBtn = await (async () => {
   for (let i = 0; i < 60; i++) {
-    const b = doc.querySelector('.share-button');
+    const b = doc.querySelector('#shareButton');
     if (b) return b;
     await new Promise((r) => setTimeout(r, 25));
   }
@@ -67,13 +69,13 @@ check('lang switcher is no longer fixed (lives in the chrome)',
 check('toast stays above the share modal',
   /\.share-modal\s*\{[^}]*z-index:\s*70/s.test(css) && /\.toast\s*\{[^}]*z-index:\s*80/s.test(css));
 check('share button is hidden on the home screen via css',
-  /\.share-button\[hidden\]\s*\{\s*display:\s*none/.test(css));
+  /\.icon-btn\[hidden\]\s*\{\s*display:\s*none/.test(css));
 
 /* every class the modal builds must be styled */
 for (const cls of ['share-modal', 'share-modal__backdrop', 'share-modal__dialog',
   'share-modal__close', 'share-modal__qr', 'share-modal__hint', 'share-modal__divider',
   'share-modal__label', 'share-modal__socials', 'share-modal__copy', 'share-social',
-  'share-social__icon', 'share-social__name', 'share-button', 'top-chrome']) {
+  'share-social__icon', 'share-social__name', 'icon-btn', 'topbar']) {
   check(`css styles .${cls}`, css.includes('.' + cls));
 }
 
