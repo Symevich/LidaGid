@@ -1371,6 +1371,7 @@ body.share-open { overflow: hidden; }
   flex-direction: column;
   gap: var(--space-1);
   width: 100%;
+  min-width: 0;
   padding: var(--space-5);
 }
 
@@ -1384,8 +1385,10 @@ body.share-open { overflow: hidden; }
 
 .category-card__title {
   font-family: var(--font-display);
-  font-size: clamp(24px, 4vw, 32px);
+  font-size: clamp(20px, 2.9vw, 32px);
   line-height: 1.15;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .category-card__desc {
@@ -1551,6 +1554,7 @@ body.share-open { overflow: hidden; }
 
 @media (max-width: 600px) {
   .category-card { min-height: 240px; }
+  .category-card__title { font-size: 30px; }
   .category-card__body { padding: var(--space-4); }
   .category-card__arrow { right: var(--space-4); bottom: var(--space-4); }
 }
