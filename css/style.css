@@ -350,7 +350,15 @@ body.nav-hidden .topbar { transform: translateY(-100%); }
 .page--map { padding-top: 0; }
 .page--object { padding-top: 0; display: flow-root; }
 /* hero-фота сядзіць пад празрыстай шапкай — без «пустога» зазору пад ёй */
-.page--object > .hero { margin-top: calc(-1 * (var(--topbar-h) + var(--safe-top))); }
+.page--object > .hero {
+  width: min(100% - 2 * var(--gutter), var(--content-max));
+  margin: var(--space-5) auto var(--space-4);
+  overflow: hidden;
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
 
 .container {
   width: min(100% - 2 * var(--gutter), var(--content-max));
@@ -608,9 +616,11 @@ body.nav-hidden .topbar { transform: translateY(-100%); }
 .hero__media { position: relative; background: var(--bg); }
 /* фота паказваем цалкам, без абрэзкі; ніз мякка раствараем у фон старонкі */
 .hero__img {
-  display: block; width: 100%; height: auto; max-height: min(85vh, 760px); object-fit: contain;
-  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: min(65vh, 600px);
+  object-fit: cover;
 }
 .hero__monogram {
   width: 100%; height: min(68vh, 560px);
@@ -619,12 +629,9 @@ body.nav-hidden .topbar { transform: translateY(-100%); }
   font-family: var(--font-display); font-size: 5rem;
 }
 /* зацямняем толькі верх — пад белыя кнопкі празрыстай шапкі */
-.hero__scrim {
-  position: absolute; inset: 0;
-  background: linear-gradient(to bottom, rgba(30, 16, 10, 0.5) 0%, transparent 30%);
-}
-/* загаловак заўсёды пад фота, каб не перакрываць здымак */
-.hero__caption { padding: var(--space-5) 0 var(--space-2); }
+.hero__scrim { display: none; }
+/* загаловак унутры карткі, пад фота */
+.hero__caption { padding: var(--space-4) var(--space-5); }
 .hero__title { color: var(--text); }
 .hero__chip {
   display: inline-block; margin-top: var(--space-2);
@@ -633,7 +640,7 @@ body.nav-hidden .topbar { transform: translateY(-100%); }
   background: var(--surface-2);
   color: var(--muted); font-size: 0.82rem;
 }
-.hero__inner { max-width: var(--content-max); margin-inline: auto; padding-inline: var(--gutter); }
+.hero__inner { max-width: none; margin: 0; padding: 0; }
 
 /* ── Прыліпная панэль аўдыягіда ── */
 .audio-player {

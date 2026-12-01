@@ -727,7 +727,6 @@
 
     activateAudioPlayer(player, obj);
     if (obj.lat && obj.lng) initHomeMap('miniMap', [{ ...obj, source }], 16, false);
-    observeHero();
   }
 
   /* ── Аўдыяплэер ── */
