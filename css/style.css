@@ -1544,6 +1544,9 @@ body.share-open { overflow: hidden; }
 
 /* На мабільным пяць пунктаў ніжняй навігацыі: подпісы могуць пераносіцца. */
 @media (max-width: 720px) {
+  :root { --bottomnav-h: 0px; }
+  .bottomnav { display: none; }
+  body.has-bottomnav { padding-bottom: 0; }
   .bottomnav__item { gap: 0; padding: 0 2px; font-size: 0.58rem; }
   .bottomnav__label { line-height: 1.15; }
 }
