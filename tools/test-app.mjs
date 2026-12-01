@@ -73,21 +73,40 @@ check('home counts enterprises', (document.querySelector('[data-count="enterpris
 check('home counts people', (document.querySelector('[data-count="people"]') || {}).textContent?.includes('7'));
 check('home hides the map without Leaflet', document.getElementById('homeMap')?.hidden === true);
 check('home has a map CTA', !!document.querySelector('.home-map__cta'));
+await wait(100);
+check('home lists the towns of the region', document.querySelectorAll('.city-item').length === 16);
+check('home uses town crests', document.querySelectorAll('.city-item__crest').length === 16);
 
 await go('#/sights');
 check('sights section title', document.querySelector('.section-hero__title')?.textContent.includes('Славутасці'));
-check('sights section has a feature card', document.querySelectorAll('.feature-card').length === 1);
-check('sights section has seven cards', document.querySelectorAll('.sight-card').length === 7);
-check('sights card links to the object', document.querySelector('.sight-card')?.getAttribute('href')?.startsWith('#/object/sights/'));
+check('sights section uses a list, not a card grid', document.querySelectorAll('.sight-row').length === 8 && document.querySelectorAll('.sight-grid').length === 0);
+check('sights row links to the object', document.querySelector('.sight-row')?.getAttribute('href')?.startsWith('#/object/sights/'));
 check('top bar marks sights active', document.getElementById('navSights')?.getAttribute('aria-current') === 'page');
 
 await go('#/enterprises');
 check('enterprises section title', document.querySelector('.section-hero__title')?.textContent.includes('Прадпрыемствы'));
-check('enterprises section has five cards', document.querySelectorAll('.sight-card').length === 5);
+check('enterprises section has six rows', document.querySelectorAll('.sight-row').length === 6);
 
 await go('#/people');
 check('people section title', document.querySelector('.section-hero__title')?.textContent.includes('Вядомыя людзі'));
-check('people section has six cards', document.querySelectorAll('.sight-card').length === 6);
+check('people section has seven rows', document.querySelectorAll('.sight-row').length === 7);
+
+await go('#/city/grodna');
+await wait(100);
+check('region city page shows the town', document.querySelector('.section-hero__title')?.textContent === 'Гродна');
+check('region city page lists its sights', document.querySelectorAll('.sight-row').length === 43);
+check('region city page has no card grid', document.querySelectorAll('.sight-grid').length === 0);
+check('region city page returns to the home screen', document.getElementById('topBack')?.getAttribute('href') === '#/');
+
+await go('#/object/region/grodna/320');
+await wait(100);
+check('region object page opens', document.querySelector('.hero__title')?.textContent === '«Лесвіца закаханых»');
+check('region object page returns to its city', document.getElementById('topBack')?.getAttribute('href') === '#/city/grodna');
+check('region object page has no quiz', !document.querySelector('.quiz'));
+
+await go('#/city/lida');
+await wait(100);
+check('Lida city route returns to the main guide', document.querySelectorAll('.category-card').length === 3);
 
 await go('#/object/people/hedymin');
 check('object page title', document.querySelector('.hero__title')?.textContent === 'Гедымін');

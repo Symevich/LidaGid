@@ -11,7 +11,7 @@
    Пры змене статыкі паднімайце VERSION ніжэй.
    ============================================================ */
 
-const VERSION = 'v101';
+const VERSION = 'v102';
 
 const SHELL_CACHE  = `lidagid-shell-${VERSION}`;
 const MEDIA_CACHE  = `lidagid-media-${VERSION}`;
@@ -23,6 +23,8 @@ const DATA_FILES = [
   './data/sights.json', './data/sights.ru.json', './data/sights.en.json',
   './data/enterprises.json', './data/enterprises.ru.json', './data/enterprises.en.json',
   './data/people.json', './data/people.ru.json', './data/people.en.json',
+  './data/cities.json', './data/cities.ru.json', './data/cities.en.json',
+  './data/region.json', './data/region.ru.json', './data/region.en.json',
 ];
 
 const SHELL_ASSETS = [

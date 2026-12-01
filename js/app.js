@@ -45,6 +45,15 @@
       sourceKey: 'sourcePeople',
       image:     './assets/images/arkadz-migdal.jpg',
     },
+    region: {
+      titleKey:  'sightsTitle',
+      leadKey:   'sightsLead',
+      descKey:   'sightsDesc',
+      countKey:  'countSights',
+      badgeKey:  'badgeSights',
+      sourceKey: 'sourceSights',
+      image:     './assets/images/lidski-zamak.jpg',
+    },
   };
 
   /* ── Стан ── */
@@ -147,9 +156,13 @@
     if (!hash) return { view: 'home' };
     const parts = hash.split('/');
     if (parts[0] === 'map') return { view: 'map' };
+    if (parts[0] === 'object' && parts[1] === 'region' && parts[2] && parts[3]) {
+      return { view: 'object', source: 'region', citySlug: decodeURIComponent(parts[2]), id: decodeURIComponent(parts[3]) };
+    }
     if (parts[0] === 'object' && SOURCES.includes(parts[1]) && parts[2]) {
       return { view: 'object', source: parts[1], id: decodeURIComponent(parts[2]) };
     }
+    if (parts[0] === 'city' && parts[1]) return { view: 'city', slug: decodeURIComponent(parts[1]) };
     if (SOURCES.includes(parts[0])) return { view: 'section', source: parts[0] };
     return { view: 'home' };
   }
@@ -175,8 +188,9 @@
       page.className = 'page__progress';
       app.appendChild(page);
 
-      if (route.view === 'object')       renderObject(app, page, route.source, route.id);
+      if (route.view === 'object')       renderObject(app, page, route.source, route.id, route.citySlug);
       else if (route.view === 'section') renderSection(app, page, route.source);
+      else if (route.view === 'city')    renderCity(app, page, route.slug);
       else if (route.view === 'map')     renderMapScreen(app, page);
       else                               renderHome(app, page);
     };
@@ -275,7 +289,9 @@
 
     _el.back.hidden  = isHome;
     _el.brand.hidden = !isHome;
-    _el.back.href = route.view === 'object' ? `#/${route.source}` : '#/';
+    _el.back.href = route.view === 'object'
+      ? (route.source === 'region' && route.citySlug ? `#/city/${route.citySlug}` : `#/${route.source}`)
+      : '#/';
 
     const navs = [
       [_el.navSights, source === 'sights'],
@@ -398,6 +414,11 @@
         <a class="home-map__cta" href="#/map">${ICONS.map}<span>${esc(I18N.t('openBigMap'))}</span></a>
       </section>
 
+      <section class="home-cities container" id="homeCities" hidden>
+        <h2 class="section-title">${esc(I18N.t('citiesTitle'))}</h2>
+        <div id="citiesList" class="city-list"></div>
+      </section>
+
       <footer class="page-footer">
         <div class="ornament ornament--bleed" aria-hidden="true"></div>
       </footer>`;
@@ -418,6 +439,47 @@
       status.innerHTML = `${esc(I18N.t('errorLoad'))}<br><button class="status__retry" type="button">${esc(I18N.t('retry'))}</button>`;
       status.querySelector('.status__retry').addEventListener('click', () => navigate(parseRoute()));
     });
+
+    loadData('cities').then(cities => {
+      if (!page.isConnected) return;
+      renderHomeCities(cities);
+    }).catch(() => {});
+  }
+
+  function renderHomeCities(cities) {
+    const section = document.getElementById('homeCities');
+    const list    = document.getElementById('citiesList');
+    if (!section || !list || !Array.isArray(cities)) return;
+
+    list.innerHTML = '';
+    cities.forEach(city => {
+      const a = document.createElement('a');
+      a.className = 'city-item' + (city.slug === 'lida' ? ' city-item--primary' : '');
+      a.href = city.slug === 'lida' ? '#/' : `#/city/${encodeURIComponent(city.slug)}`;
+
+      const img = document.createElement('img');
+      img.className = 'city-item__crest';
+      img.src = fixPath(city.crest || city.cover);
+      img.alt = city.name;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.onerror = () => img.replaceWith(document.createTextNode(firstGlyph(city.name)));
+
+      const body = document.createElement('span');
+      body.className = 'city-item__body';
+      const title = document.createElement('span');
+      title.className = 'city-item__title';
+      title.textContent = city.name;
+      const count = document.createElement('span');
+      count.className = 'city-item__count';
+      count.textContent = I18N.t('citySights', { count: city.count });
+      body.append(title, count);
+
+      a.append(img, body);
+      list.appendChild(a);
+    });
+
+    section.hidden = false;
   }
 
   /* ============================================================
@@ -430,6 +492,60 @@
     const rest = items.slice();
     const [castle] = rest.splice(castleIdx, 1);
     return [castle, ...rest];
+  }
+
+  async function renderCity(app, page, slug) {
+    if (slug === 'lida') {
+      location.hash = '#/';
+      return;
+    }
+
+    document.documentElement.lang = I18N.get();
+    page.className = 'page page--section page__progress source-region';
+    page.innerHTML = `<div class="container"><div id="status" class="status">${esc(I18N.t('loading'))}</div></div>`;
+
+    let city = null;
+    try {
+      const cities = await loadData('cities');
+      city = cities.find(c => c.slug === slug);
+    } catch (e) {
+      if (page.isConnected) showError(page, I18N.t('errorLoad'));
+      return;
+    }
+    if (!page.isConnected) return;
+    if (!city) { showError(page, I18N.t('cityNotFound')); return; }
+
+    document.title = `${city.name} ${I18N.t('pageTitle')}`;
+    page.innerHTML = `
+      <header class="section-hero">
+        <div class="container">
+          <span class="eyebrow">${esc(I18N.t('citiesTitle'))}</span>
+          <h1 class="section-hero__title">${esc(city.name)}</h1>
+          <p class="section-hero__lead">${esc(I18N.t('citySights', { count: city.count }))}</p>
+        </div>
+        <div class="ornament ornament--bleed" aria-hidden="true"></div>
+      </header>
+
+      <section class="home-map container">
+        <h2 class="section-title">${esc(I18N.t('cityMapTitle', { city: city.name }))}</h2>
+        <div class="home-map__frame" id="cityMap"></div>
+      </section>
+
+      <div class="container">
+        <div id="status" class="skeleton skeleton--pulse" aria-hidden="true">
+          <div class="skeleton__card"><div class="skeleton__media"></div><div class="skeleton__line"></div><div class="skeleton__line skeleton__line--short"></div></div>
+        </div>
+        <section id="itemList" class="sight-list" aria-label="${esc(city.name)}"></section>
+      </div>`;
+
+    try {
+      const items = (await loadData('region')).filter(i => i.city_slug === slug);
+      if (!page.isConnected) return;
+      renderItemList(items, 'region', slug);
+      initHomeMap('cityMap', items.map(i => ({ ...i, source: 'sights' })), 12, true);
+    } catch (e) {
+      if (page.isConnected) showError(page, I18N.t('errorLoad'));
+    }
   }
 
   async function renderSection(app, page, source) {
@@ -472,7 +588,7 @@
     }
   }
 
-  function renderItemList(items, source) {
+  function renderItemList(items, source, citySlug) {
     const list   = document.getElementById('itemList');
     const status = document.getElementById('status');
     if (!list) return;
@@ -490,60 +606,41 @@
       return;
     }
 
-    const meta = META[source];
-    const numberOf = (id) => pad2(all.findIndex(i => i.id === id) + 1);
-
-    list.appendChild(buildFeatureCard(all[0], numberOf(all[0].id), source, meta.badgeKey));
-
-    const grid = document.createElement('div');
-    grid.className = 'sight-grid';
-    all.slice(1).forEach(item => grid.appendChild(buildItemCard(item, numberOf(item.id), source)));
-    list.appendChild(grid);
+    const rows = document.createElement('div');
+    rows.className = 'sight-rows';
+    all.forEach((item, index) => {
+      rows.appendChild(buildSightRow(item, pad2(index + 1), source, citySlug));
+    });
+    list.appendChild(rows);
   }
 
-  function buildFeatureCard(item, num, source, badgeKey) {
+  function buildSightRow(item, num, source, citySlug) {
     const a = document.createElement('a');
-    a.className = `feature-card feature-card--${source}`;
-    a.href = `#/object/${source}/${encodeURIComponent(item.id)}`;
+    a.className = `sight-row sight-row--${source}`;
+    a.href = source === 'region'
+      ? `#/object/region/${encodeURIComponent(citySlug)}/${encodeURIComponent(item.id)}`
+      : `#/object/${source}/${encodeURIComponent(item.id)}`;
 
     const media = item.image
-      ? `<img class="feature-card__img" src="${esc(fixPath(item.image))}" alt="${esc(item.title)}" fetchpriority="high" decoding="async">`
-      : `<div class="feature-card__monogram" aria-hidden="true">${esc(firstGlyph(item.title))}</div>`;
+      ? `<span class="sight-row__media"><img class="sight-row__img" src="${esc(fixPath(item.image))}" alt="${esc(item.title)}" loading="lazy" decoding="async"></span>`
+      : `<span class="sight-row__media"><span class="sight-row__monogram" aria-hidden="true">${esc(firstGlyph(item.title))}</span></span>`;
 
     a.innerHTML = `
       ${media}
-      <span class="feature-card__scrim" aria-hidden="true"></span>
-      <span class="feature-card__badge">${esc(I18N.t(badgeKey))}</span>
-      <span class="feature-card__caption">
-        <span class="feature-card__title">${esc(item.title)}</span>
-        <span class="feature-card__desc">${esc(itemDesc(item))}</span>
-      </span>`;
-    return a;
-  }
-
-  function buildItemCard(item, num, source) {
-    const a = document.createElement('a');
-    a.className = `sight-card sight-card--${source}`;
-    a.href = `#/object/${source}/${encodeURIComponent(item.id)}`;
-
-    const media = item.image
-      ? `<div class="sight-card__media"><img class="sight-card__img" src="${esc(fixPath(item.image))}" alt="${esc(item.title)}" loading="lazy" decoding="async"><span class="sight-card__num">${num}</span></div>`
-      : `<div class="sight-card__media"><div class="sight-card__monogram" aria-hidden="true">${esc(firstGlyph(item.title))}</div><span class="sight-card__num">${num}</span></div>`;
-
-    a.innerHTML = `
-      ${media}
-      <div class="sight-card__body">
-        <h2 class="sight-card__title">${esc(item.title)}</h2>
-        <p class="sight-card__desc">${esc(itemDesc(item))}</p>
-      </div>`;
+      <span class="sight-row__body">
+        <span class="sight-row__num">${num}</span>
+        <span class="sight-row__title">${esc(item.title)}</span>
+        <span class="sight-row__desc">${esc(itemDesc(item))}</span>
+      </span>
+      <span class="sight-row__arrow" aria-hidden="true">→</span>`;
     return a;
   }
 
   /* ============================================================
      АРТЫКУЛ
      ============================================================ */
-  async function renderObject(app, page, source, id) {
-    if (!SOURCES.includes(source)) { navigate({ view: 'home' }); return; }
+  async function renderObject(app, page, source, id, citySlug) {
+    if (!SOURCES.includes(source) && source !== 'region') { navigate({ view: 'home' }); return; }
 
     document.documentElement.lang = I18N.get();
     page.className = `page page--object page__progress source-${source}`;
@@ -551,7 +648,7 @@
     let items = [], obj = null;
     try {
       items = await loadData(source);
-      obj = items.find(i => i.id === id) || null;
+      obj = items.find(i => String(i.id) === String(id)) || null;
     } catch (e) {
       if (page.isConnected) showError(page, I18N.t('errorObj'));
       return;
@@ -990,10 +1087,11 @@
   }
 
   function sourceIcon(source) {
-    const icon = source === 'enterprises' ? ICONS.factory : source === 'people' ? ICONS.person : ICONS.building;
+    const uiSource = source === 'region' ? 'sights' : source;
+    const icon = uiSource === 'enterprises' ? ICONS.factory : uiSource === 'people' ? ICONS.person : ICONS.building;
     return L.divIcon({
       className: '',
-      html: `<div class="map-pin map-pin--${source}">${icon}</div>`,
+      html: `<div class="map-pin map-pin--${uiSource}">${icon}</div>`,
       iconSize: [30, 30],
       iconAnchor: [15, 15],
       popupAnchor: [0, -15],
@@ -1114,6 +1212,7 @@
     items.forEach(item => {
       if (!item.lat || !item.lng) return;
       const source = item.source || 'sights';
+      const uiSource = source === 'region' ? 'sights' : source;
       pts.push([item.lat, item.lng]);
       const marker = L.marker([item.lat, item.lng], {
         icon: sourceIcon(source),
@@ -1124,7 +1223,7 @@
       if (!interactive) return;
 
       const popup = document.createElement('div');
-      popup.className = `map-popup map-popup--${source}`;
+      popup.className = `map-popup map-popup--${uiSource}`;
       if (item.image) {
         const img = document.createElement('img');
         img.src = fixPath(item.image);
@@ -1136,7 +1235,9 @@
       src.className = 'map-popup__source';
       src.textContent = sourceLabel(source);
       const lnk = document.createElement('a');
-      lnk.href = `#/object/${source}/${encodeURIComponent(item.id)}`;
+      lnk.href = item.city_slug
+        ? `#/object/region/${encodeURIComponent(item.city_slug)}/${encodeURIComponent(item.id)}`
+        : `#/object/${source}/${encodeURIComponent(item.id)}`;
       lnk.className = 'map-popup__title';
       lnk.textContent = item.title;
       popup.append(src, lnk);

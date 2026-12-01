@@ -1,0 +1,130 @@
+[
+ {
+  "slug": "lida",
+  "name": "Лида",
+  "cover": "./assets/images/lidski-zamak.jpg",
+  "count": 8,
+  "featured": true,
+  "crest": "./assets/region/crests/lida.png"
+ },
+ {
+  "slug": "grodna",
+  "name": "Гродно",
+  "cover": "./assets/region/images/324.jpg",
+  "count": 43,
+  "featured": false,
+  "crest": "./assets/region/crests/grodna.png"
+ },
+ {
+  "slug": "slonim",
+  "name": "Слоним",
+  "cover": "./assets/region/images/507.jpg",
+  "count": 7,
+  "featured": false,
+  "crest": "./assets/region/crests/slonim.png"
+ },
+ {
+  "slug": "astravets",
+  "name": "Островец",
+  "cover": "./assets/region/images/499.jpg",
+  "count": 6,
+  "featured": false,
+  "crest": "./assets/region/crests/astravets.png"
+ },
+ {
+  "slug": "ashmyany",
+  "name": "Ошмяны",
+  "cover": "./assets/region/images/58.jpg",
+  "count": 5,
+  "featured": false,
+  "crest": "./assets/region/crests/ashmyany.png"
+ },
+ {
+  "slug": "svislach",
+  "name": "Свислочь",
+  "cover": "./assets/region/images/121.jpg",
+  "count": 5,
+  "featured": false,
+  "crest": "./assets/region/crests/svislach.png"
+ },
+ {
+  "slug": "skidzel",
+  "name": "Скидель",
+  "cover": "./assets/region/images/299.jpg",
+  "count": 5,
+  "featured": false,
+  "crest": "./assets/region/crests/skidzel.png"
+ },
+ {
+  "slug": "shchuchyn",
+  "name": "Щучин",
+  "cover": "./assets/region/images/289.jpg",
+  "count": 5,
+  "featured": false,
+  "crest": "./assets/region/crests/shchuchyn.png"
+ },
+ {
+  "slug": "mir",
+  "name": "Мир",
+  "cover": "./assets/region/images/312.jpg",
+  "count": 4,
+  "featured": false,
+  "crest": "./assets/region/crests/mir.png"
+ },
+ {
+  "slug": "navahrudak",
+  "name": "Новогрудок",
+  "cover": "./assets/region/images/413.jpg",
+  "count": 4,
+  "featured": false,
+  "crest": "./assets/region/crests/navahrudak.png"
+ },
+ {
+  "slug": "vawkavysk",
+  "name": "Волковыск",
+  "cover": "./assets/region/images/119.jpg",
+  "count": 3,
+  "featured": false,
+  "crest": "./assets/region/crests/vawkavysk.png"
+ },
+ {
+  "slug": "karelichy",
+  "name": "Кореличи",
+  "cover": "./assets/region/images/140.jpg",
+  "count": 3,
+  "featured": false,
+  "crest": "./assets/region/crests/karelichy.png"
+ },
+ {
+  "slug": "masty",
+  "name": "Мосты",
+  "cover": "./assets/region/images/420.jpg",
+  "count": 3,
+  "featured": false,
+  "crest": "./assets/region/crests/masty.png"
+ },
+ {
+  "slug": "hervyaty",
+  "name": "Гервяты",
+  "cover": "./assets/region/images/515.jpg",
+  "count": 2,
+  "featured": false,
+  "crest": "./assets/region/crests/hervyaty.png"
+ },
+ {
+  "slug": "smarhon",
+  "name": "Сморгонь",
+  "cover": "./assets/region/images/377.jpg",
+  "count": 2,
+  "featured": false,
+  "crest": "./assets/region/crests/smarhon.png"
+ },
+ {
+  "slug": "kreva",
+  "name": "Крево",
+  "cover": "./assets/region/images/555.png",
+  "count": 1,
+  "featured": false,
+  "crest": "./assets/region/crests/kreva.png"
+ }
+]
