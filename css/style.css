@@ -594,7 +594,7 @@ body.nav-hidden .topbar { transform: translateY(-100%); }
 .feature-card__monogram { aspect-ratio: 16 / 9; }
 
 /* ── Міні-карта ── */
-.home-map { margin-top: var(--space-7); }
+.home-map { margin-top: var(--space-7); margin-bottom: var(--space-7); }
 .home-map__frame { height: 320px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
 .home-map__frame[hidden] { display: none; }
 .home-map__cta {
