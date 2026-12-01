@@ -68,7 +68,9 @@ if (!document.querySelector('.topbar')) {
 check('shell builds the top bar', !!document.querySelector('.topbar'));
 check('shell builds the bottom navigation', document.querySelectorAll('.bottomnav__item').length === 5);
 check('home has three category cards', document.querySelectorAll('.category-card').length === 3);
-check('home shows only category titles', [...document.querySelectorAll('.category-card__title')].map(el => el.textContent).join('|') === 'Славутасці|Прадпрыемствы|Вядомыя людзі');
+check('home counts sights', (document.querySelector('[data-count="sights"]') || {}).textContent?.includes('8'));
+check('home counts enterprises', (document.querySelector('[data-count="enterprises"]') || {}).textContent?.includes('6'));
+check('home counts people', (document.querySelector('[data-count="people"]') || {}).textContent?.includes('7'));
 check('home hides the map without Leaflet', document.getElementById('homeMap')?.hidden === true);
 check('home has a map CTA', !!document.querySelector('.home-map__cta'));
 await wait(100);

@@ -376,9 +376,13 @@
       return `
         <a class="category-card category-card--${source}" href="#/${source}">
           <img class="category-card__img" src="${esc(meta.image)}" alt="" loading="lazy" decoding="async">
+          <span class="category-card__scrim" aria-hidden="true"></span>
           <span class="category-card__body">
+            <span class="category-card__count" data-count="${source}">${esc(I18N.t(meta.countKey, { n: '—' }))}</span>
             <span class="category-card__title">${esc(I18N.t(source))}</span>
+            <span class="category-card__desc">${esc(I18N.t(meta.descKey))}</span>
           </span>
+          <span class="category-card__arrow" aria-hidden="true">→</span>
         </a>`;
     }).join('');
 
