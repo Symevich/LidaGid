@@ -75,6 +75,7 @@ check('home hides the map without Leaflet', document.getElementById('homeMap')?.
 check('home has a map CTA', !!document.querySelector('.home-map__cta'));
 check('home hero has no tagline', !document.querySelector('.home-hero__lead'));
 check('home has no tagline', !document.querySelector('.home-cities__lead'));
+check('home has an ornament between the map and the cities', document.querySelector('.home-map')?.nextElementSibling?.classList.contains('home-divider') === true && document.querySelector('.home-divider')?.nextElementSibling?.id === 'homeCities');
 await wait(100);
 check('home lists the towns of the region', document.querySelectorAll('.city-item').length === 16);
 check('home uses town crests', document.querySelectorAll('.city-item__crest').length === 16);

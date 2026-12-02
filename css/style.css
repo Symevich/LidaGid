@@ -446,6 +446,7 @@ body.nav-hidden .topbar { transform: translateY(-100%); }
 
 /* ── Гарады вобласці ── */
 .home-cities { margin-bottom: var(--space-7); }
+.home-divider { margin: 0 0 var(--space-5); }
 .city-list { display: flex; flex-direction: column; gap: var(--space-3); }
 .city-item {
   display: flex;
