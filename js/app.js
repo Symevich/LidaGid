@@ -391,7 +391,6 @@
         <div class="container">
           <span class="eyebrow">${esc(I18N.t('homeEyebrow'))}</span>
           <h1 class="home-hero__title">${esc(I18N.t('homeTitle'))}</h1>
-          <p class="home-hero__lead">${esc(I18N.t('homeLead'))}</p>
         </div>
         <div class="ornament ornament--bleed" aria-hidden="true"></div>
       </header>
@@ -413,6 +412,8 @@
         </div>
         <a class="home-map__cta" href="#/map">${ICONS.map}<span>${esc(I18N.t('openBigMap'))}</span></a>
       </section>
+
+      <p class="home-cities__lead container">${esc(I18N.t('homeLead'))}</p>
 
       <section class="home-cities container" id="homeCities" hidden>
         <h2 class="section-title">${esc(I18N.t('citiesTitle'))}</h2>

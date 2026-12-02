@@ -18,8 +18,8 @@
       try { document.documentElement.lang = localStorage.getItem('lidagid_lang') || 'be'; } catch (e) {}
     </script>
 
-    <link rel="stylesheet" href="./css/normalize.css?v=v109" />
-    <link rel="stylesheet" href="./css/style.css?v=v109" />
+    <link rel="stylesheet" href="./css/normalize.css?v=v110" />
+    <link rel="stylesheet" href="./css/style.css?v=v110" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,9 +38,9 @@
     <main id="app" aria-live="polite" aria-atomic="false"></main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="./js/vendor/qrcode.js?v=v109"></script>
-    <script src="./js/i18n.js?v=v109"></script>
-    <script src="./js/app.js?v=v109"></script>
+    <script src="./js/vendor/qrcode.js?v=v110"></script>
+    <script src="./js/i18n.js?v=v110"></script>
+    <script src="./js/app.js?v=v110"></script>
 
     <script>
       /* Лакальны візуальны рэдактар: грузіцца толькі па ?edit=1. */
@@ -48,10 +48,10 @@
         if (!new URLSearchParams(location.search).has('edit')) return;
         var link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = './css/editor.css?v=v109';
+        link.href = './css/editor.css?v=v110';
         document.head.appendChild(link);
         var script = document.createElement('script');
-        script.src = './js/editor.js?v=v109';
+        script.src = './js/editor.js?v=v110';
         script.async = true;
         document.body.appendChild(script);
       })();
