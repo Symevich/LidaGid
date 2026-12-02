@@ -81,21 +81,25 @@ check('home uses town crests', document.querySelectorAll('.city-item__crest').le
 
 await go('#/sights');
 check('sights section title', document.querySelector('.section-hero__title')?.textContent.includes('Славутасці'));
+check('sights section has no lead', !document.querySelector('.section-hero__lead'));
 check('sights section uses a list, not a card grid', document.querySelectorAll('.sight-row').length === 8 && document.querySelectorAll('.sight-grid').length === 0);
 check('sights row links to the object', document.querySelector('.sight-row')?.getAttribute('href')?.startsWith('#/object/sights/'));
 check('top bar marks sights active', document.getElementById('navSights')?.getAttribute('aria-current') === 'page');
 
 await go('#/enterprises');
 check('enterprises section title', document.querySelector('.section-hero__title')?.textContent.includes('Прадпрыемствы'));
+check('enterprises section has no lead', !document.querySelector('.section-hero__lead'));
 check('enterprises section has six rows', document.querySelectorAll('.sight-row').length === 6);
 
 await go('#/people');
 check('people section title', document.querySelector('.section-hero__title')?.textContent.includes('Вядомыя людзі'));
+check('people section has no lead', !document.querySelector('.section-hero__lead'));
 check('people section has seven rows', document.querySelectorAll('.sight-row').length === 7);
 
 await go('#/city/grodna');
 await wait(100);
 check('region city page shows the town', document.querySelector('.section-hero__title')?.textContent === 'Гродна');
+check('region city page has no lead', !document.querySelector('.section-hero__lead'));
 check('region city page lists its sights', document.querySelectorAll('.sight-row').length === 43);
 check('region city page has no card grid', document.querySelectorAll('.sight-grid').length === 0);
 check('region city page returns to the home screen', document.getElementById('topBack')?.getAttribute('href') === '#/');

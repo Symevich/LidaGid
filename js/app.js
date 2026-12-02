@@ -519,7 +519,6 @@
         <div class="container">
           <span class="eyebrow">${esc(I18N.t('citiesTitle'))}</span>
           <h1 class="section-hero__title">${esc(city.name)}</h1>
-          <p class="section-hero__lead">${esc(I18N.t('citySights', { count: city.count }))}</p>
         </div>
         <div class="ornament ornament--bleed" aria-hidden="true"></div>
       </header>
@@ -559,7 +558,6 @@
         <div class="container">
           <span class="eyebrow">${esc(I18N.t(source))}</span>
           <h1 class="section-hero__title">${esc(I18N.t(meta.titleKey))}</h1>
-          <p class="section-hero__lead">${esc(I18N.t(meta.leadKey))}</p>
         </div>
         <div class="ornament ornament--bleed" aria-hidden="true"></div>
       </header>

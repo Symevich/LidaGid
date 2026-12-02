@@ -1315,21 +1315,9 @@ body.share-open { overflow: hidden; }
 
 .page--section { padding-top: var(--space-5); }
 
-.home-hero__lead {
-  max-width: 42rem;
-  margin: 0 auto;
-  color: var(--muted);
-}
-
 .section-hero {
   text-align: center;
   margin-bottom: var(--space-6);
-}
-
-.section-hero__lead {
-  max-width: 44rem;
-  margin: var(--space-2) auto 0;
-  color: var(--muted);
 }
 
 .category-grid {
