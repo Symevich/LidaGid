@@ -26,6 +26,7 @@
     selected: null,
     hovered: null,
     panelCollapsed: false,
+    navMode: false,
     note: '',
     ops: [],
     undo: [],
@@ -276,6 +277,7 @@
         <div class="le-status">
           <div class="le-status__left">
             <span class="le-mode__text" id="leModeText">лакальны рэжым</span>
+            <button class="le-navbtn" type="button" data-act="navmode" title="Дазволіць звычайныя клікі па сайце">Пераходы</button>
           </div>
           <span class="le-save-state" id="leSaveState">без змен</span>
         </div>
@@ -332,6 +334,11 @@
         <button class="le-icon" type="button" data-act="expand" title="Разгарнуць панэль" aria-label="Разгарнуць">▣</button>
       </div>
 
+      <div class="le-navbadge" id="leNavBadge" hidden>
+        <span>Пераходы · клікі свабодныя</span>
+        <button type="button" data-act="navmode">Вярнуцца да праўкі</button>
+      </div>
+
       <div class="le-outline" id="leOutline" hidden>
         <span class="le-outline__label" id="leOutlineLabel"></span>
         <button class="le-drag" id="leDrag" type="button" title="Перацягнуць элемент" aria-label="Перацягнуць элемент">⠿</button>
@@ -353,6 +360,7 @@
             <li>Каб <b>перамясціць</b> блок, цягніце за аранжавую кропку ў правым верхнім куце. Або карыстайцеся стрэлкамі ↑ ↓.</li>
             <li>Кнопкі <b>⧉</b>, <b>◌</b> і <b>🗑</b> дублююць, хаваюць і выдаляюць элемент. Усё можна адмяніць праз <kbd>Ctrl</kbd> + <kbd>Z</kbd>.</li>
             <li>Напішыце <b>каментар для AI</b>, калі трэба патлумачыць задуму.</li>
+            <li>Каб перайсці на іншую старонку або націснуць кнопку сайта, уключыце <b>«Пераходы»</b> ўверсе панэлі. Пакуль рэжым уключаны, клікі праходзяць як звычайна; вярнуцца да праўкі можна кнопкай унізе злева.</li>
             <li>Націсніце <b>Захаваць</b>. Чарнавік з’явіцца ў <code>tools/.tmp/design-draft.json</code>, а таксама ў <code>.html</code> і <code>.md</code>.</li>
             <li>Скажыце AI: «гатова, чытай draft» — і ён перанясе праўкі ў код.</li>
           </ol>
@@ -371,6 +379,8 @@
 
     ui.panel = $('#lePanel', root);
     ui.collapsed = $('#leCollapsed', root);
+    ui.navBadge = $('#leNavBadge', root);
+    ui.navBtn = $('[data-act="navmode"]', ui.panel);
     ui.outline = $('#leOutline', root);
     ui.outlineLabel = $('#leOutlineLabel', root);
     ui.drag = $('#leDrag', root);
@@ -1258,10 +1268,10 @@
       const data = await response.json();
       if (!data || !data.ok) throw new Error('no server');
       state.saveAvailable = true;
-      ui.modeText.textContent = 'лакальны рэжым · захаванне даступна';
+      if (!state.navMode) ui.modeText.textContent = 'лакальны рэжым · захаванне даступна';
     } catch (error) {
       state.saveAvailable = false;
-      ui.modeText.textContent = 'лакальны рэжым · толькі спампаванне';
+      if (!state.navMode) ui.modeText.textContent = 'лакальны рэжым · толькі спампаванне';
     }
   }
 
@@ -1271,6 +1281,29 @@
     state.panelCollapsed = collapsed;
     ui.panel.hidden = collapsed;
     ui.collapsed.hidden = !collapsed;
+  }
+
+  function setNavMode(enabled) {
+    state.navMode = !!enabled;
+    document.body.classList.toggle('le-navmode', state.navMode);
+    ui.navBadge.hidden = !state.navMode;
+    if (state.navMode) {
+      select(null);
+      ui.panel.hidden = true;
+      ui.collapsed.hidden = true;
+      ui.navBtn.classList.add('is-active');
+      ui.navBtn.textContent = 'Пераходы: укл.';
+      toast('Клікі па сайце дазволены. Вярнуцца — кнопка ўнізе злева.', 'ok');
+    } else {
+      ui.panel.hidden = false;
+      ui.collapsed.hidden = true;
+      ui.navBtn.classList.remove('is-active');
+      ui.navBtn.textContent = 'Пераходы';
+      ui.modeText.textContent = state.saveAvailable
+        ? 'лакальны рэжым · захаванне даступна'
+        : 'лакальны рэжым · толькі спампаванне';
+      toast('Зноў рэжым праўкі.', 'ok');
+    }
   }
 
   function openHelp() {
@@ -1310,6 +1343,7 @@
     else if (act === 'close-help') closeHelp();
     else if (act === 'collapse') collapsePanel(true);
     else if (act === 'expand') collapsePanel(false);
+    else if (act === 'navmode') setNavMode(!state.navMode);
     else if (act === 'exit') exitEditor();
     else if (act === 'reset-page') resetPage();
     else if (act === 'up') moveSelected(-1);
@@ -1324,6 +1358,7 @@
 
   function onDocumentClick(event) {
     if (event.target.closest('#le-ui')) return;
+    if (state.navMode) return;
     if (!document.body.contains(event.target)) return;
     const selected = pickElement(event.target);
     const link = event.target.closest('a');
@@ -1340,7 +1375,7 @@
   }
 
   function onPointerMove(event) {
-    if (state.drag) return;
+    if (state.drag || state.navMode) return;
     const target = event.target;
     if (!(target instanceof Element) || target.closest('#le-ui')) {
       updateHover(null);
@@ -1353,6 +1388,10 @@
     if (event.key === 'Escape') {
       if (!ui.help.hidden) {
         closeHelp();
+        return;
+      }
+      if (state.navMode) {
+        setNavMode(false);
         return;
       }
       if (state.selected) {

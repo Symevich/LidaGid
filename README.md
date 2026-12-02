@@ -65,7 +65,7 @@ npm test
 python tools/editor_server.py
 ```
 
-Откройте `http://localhost:8099/?edit=1`. Черновики сохраняются в `tools/.tmp/design-draft.json`, `.html` и `.md`; публичный сайт при этом не меняется. Подробная инструкция — в [`tools/EDITOR.md`](tools/EDITOR.md).
+Откройте `http://localhost:8099/?edit=1`. Черновики сохраняются в `tools/.tmp/design-draft.json`, `.html` и `.md`; публичный сайт при этом не меняется. Для перехода по ссылкам и кнопкам включите режим **«Переходы»**. Подробная инструкция — в [`tools/EDITOR.md`](tools/EDITOR.md).
 
 ## Деплой
 
