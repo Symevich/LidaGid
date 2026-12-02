@@ -18,8 +18,8 @@
       try { document.documentElement.lang = localStorage.getItem('lidagid_lang') || 'be'; } catch (e) {}
     </script>
 
-    <link rel="stylesheet" href="./css/normalize.css?v=v115" />
-    <link rel="stylesheet" href="./css/style.css?v=v115" />
+    <link rel="stylesheet" href="./css/normalize.css?v=v116" />
+    <link rel="stylesheet" href="./css/style.css?v=v116" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,27 +38,12 @@
     <main id="app" aria-live="polite" aria-atomic="false"></main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="./js/vendor/qrcode.js?v=v115"></script>
-    <script src="./js/i18n.js?v=v115"></script>
-    <script src="./js/app.js?v=v115"></script>
+    <script src="./js/vendor/qrcode.js?v=v116"></script>
+    <script src="./js/i18n.js?v=v116"></script>
+    <script src="./js/app.js?v=v116"></script>
 
     <script>
-      /* Лакальны візуальны рэдактар: грузіцца толькі па ?edit=1. */
-      (function () {
-        if (!new URLSearchParams(location.search).has('edit')) return;
-        var link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = './css/editor.css?v=v115';
-        document.head.appendChild(link);
-        var script = document.createElement('script');
-        script.src = './js/editor.js?v=v115';
-        script.async = true;
-        document.body.appendChild(script);
-      })();
-    </script>
-
-    <script>
-      if (!new URLSearchParams(location.search).has('edit') && 'serviceWorker' in navigator) {
+      if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
           navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
         });
