@@ -73,6 +73,8 @@ check('home counts enterprises', (document.querySelector('[data-count="enterpris
 check('home counts people', (document.querySelector('[data-count="people"]') || {}).textContent?.includes('7'));
 check('home hides the map without Leaflet', document.getElementById('homeMap')?.hidden === true);
 check('home has a map CTA', !!document.querySelector('.home-map__cta'));
+check('home hero has no tagline', !document.querySelector('.home-hero__lead'));
+check('home tagline follows the map', document.querySelector('.home-map')?.nextElementSibling === document.querySelector('.home-cities__lead'));
 await wait(100);
 check('home lists the towns of the region', document.querySelectorAll('.city-item').length === 16);
 check('home uses town crests', document.querySelectorAll('.city-item__crest').length === 16);
