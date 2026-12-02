@@ -265,6 +265,7 @@
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
+.le-panel[hidden],
 .le-inspector[hidden],
 .le-empty[hidden],
 .le-hidden[hidden],
