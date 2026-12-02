@@ -413,8 +413,6 @@
         <a class="home-map__cta" href="#/map">${ICONS.map}<span>${esc(I18N.t('openBigMap'))}</span></a>
       </section>
 
-      <p class="home-cities__lead container">${esc(I18N.t('homeLead'))}</p>
-
       <section class="home-cities container" id="homeCities" hidden>
         <h2 class="section-title">${esc(I18N.t('citiesTitle'))}</h2>
         <div id="citiesList" class="city-list"></div>
