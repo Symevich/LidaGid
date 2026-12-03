@@ -11,7 +11,7 @@
    Пры змене статыкі паднімайце VERSION ніжэй.
    ============================================================ */
 
-const VERSION = 'v116';
+const VERSION = 'v118';
 
 const SHELL_CACHE  = `lidagid-shell-${VERSION}`;
 const MEDIA_CACHE  = `lidagid-media-${VERSION}`;
@@ -199,3 +199,29 @@ function offlineResponse() {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 }
+
+/* Захоўванне выбраных аўдыёфайлаў для офлайна (па запыце з сайта). */
+self.addEventListener('message', event => {
+  const data = event.data;
+  if (!data || data.type !== 'CACHE_URLS' || !Array.isArray(data.urls)) return;
+  const urls = [...new Set(data.urls.filter(Boolean))];
+  if (!urls.length) return;
+
+  event.waitUntil((async () => {
+    const cache = await caches.open(MEDIA_CACHE);
+    let done = 0;
+    for (const url of urls) {
+      try {
+        const absolute = new URL(url, self.registration.scope).href;
+        await cache.add(new Request(absolute, { cache: 'reload' }));
+        done++;
+      } catch (e) {
+        /* optional media — ignore */
+      }
+    }
+    const message = { type: 'CACHE_DONE', done, total: urls.length };
+    try { event.source?.postMessage(message); } catch (e) {}
+    const clients = await self.clients.matchAll({ type: 'window' });
+    clients.forEach(client => client.postMessage(message));
+  })());
+});
