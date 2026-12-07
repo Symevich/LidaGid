@@ -303,6 +303,7 @@
 
     _el.back.hidden  = isHome;
     _el.brand.hidden = !isHome;
+    _el.back.setAttribute('aria-label', I18N.t('back'));
     _el.back.href = route.view === 'object'
       ? (route.source === 'region' && route.citySlug ? `#/city/${route.citySlug}` : `#/${route.source}`)
       : '#/';
@@ -1457,7 +1458,9 @@
     card.id = 'mapCard';
     document.getElementById('mapscreen').appendChild(card);
 
-    _mapLayer = L.layerGroup().addTo(_map);
+    _mapLayer = (typeof L.markerClusterGroup === 'function')
+      ? L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 48, disableClusteringAtZoom: 17 }).addTo(_map)
+      : L.layerGroup().addTo(_map);
 
     const buttons = Array.from(page.querySelectorAll('.map-filter'));
     buttons.forEach(btn => btn.addEventListener('click', () => applyMapFilter(btn.dataset.filter, buttons)));
