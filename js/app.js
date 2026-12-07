@@ -76,8 +76,6 @@
     factory: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V11l5 3V9l5 3V5h8v16z"/><path d="M2 21h20"/><path d="M15 9h3"/></svg>`,
     person: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.6-4.2 3.2-6.5 7-6.5s6.4 2.3 7 6.5"/></svg>`,
     map: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.5-6.5-10.5A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.5C18.5 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>`,
-    passport: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="m8.8 13.2-1.2 7 4.4-2.3 4.4 2.3-1.2-7"/><path d="m10.6 9 1 1 1.8-2"/></svg>`,
-    heart: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 5.4-8.8 10.2-8.8 10.2S3.2 14 3.2 8.6A4.6 4.6 0 0 1 12 6.1a4.6 4.6 0 0 1 8.8 2.5z"/></svg>`,
     back: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>`,
     share: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="5" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="19" r="2.6"/><line x1="8.9" y1="10.7" x2="15.1" y2="6.3"/><line x1="8.9" y1="13.3" x2="15.1" y2="17.7"/></svg>`,
     close: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>`,
@@ -159,7 +157,6 @@
     if (!hash) return { view: 'home' };
     const parts = hash.split('/');
     if (parts[0] === 'map') return { view: 'map' };
-    if (parts[0] === 'passport') return { view: 'passport' };
     if (parts[0] === 'object' && parts[1] === 'region' && parts[2] && parts[3]) {
       return { view: 'object', source: 'region', citySlug: decodeURIComponent(parts[2]), id: decodeURIComponent(parts[3]) };
     }
@@ -195,7 +192,6 @@
       if (route.view === 'object')       renderObject(app, page, route.source, route.id, route.citySlug);
       else if (route.view === 'section') renderSection(app, page, route.source);
       else if (route.view === 'city')    renderCity(app, page, route.slug);
-      else if (route.view === 'passport') renderPassport(app, page);
       else if (route.view === 'map')     renderMapScreen(app, page);
       else                               renderHome(app, page);
     };
@@ -259,16 +255,7 @@
     share.addEventListener('click', () => openShareModal(share));
     _shareButton = share;
 
-    const passport = document.createElement('a');
-    passport.className = 'icon-btn passport-btn';
-    passport.id = 'passportButton';
-    passport.href = '#/passport';
-    passport.innerHTML = ICONS.passport;
-    passport.setAttribute('aria-label', I18N.t('passportTitle'));
-    passport.setAttribute('title', I18N.t('passportTitle'));
-
     const actions = document.getElementById('topActions');
-    actions.appendChild(passport);
     actions.appendChild(share);
     actions.appendChild(I18N.renderToggle());
 
@@ -344,8 +331,6 @@
       document.title = `${I18N.t('appTitle')} ${I18N.t('pageTitle')}`;
     } else if (route.view === 'section') {
       document.title = `${I18N.t(META[route.source].titleKey)} ${I18N.t('pageTitle')}`;
-    } else if (route.view === 'passport') {
-      document.title = `${I18N.t('passportTitle')} ${I18N.t('pageTitle')}`;
     } else if (route.view === 'map') {
       document.title = `${I18N.t('mapTitle')} ${I18N.t('pageTitle')}`;
     }
@@ -378,191 +363,6 @@
       (data[source] || []).forEach(item => out.push({ ...item, source }));
     });
     return out;
-  }
-
-  /* ============================================================
-     ПАШПАРТ ТУРЫСТА
-     ============================================================ */
-  const PASSPORT_KEY = 'lidagid_passport';
-
-  function passportRead() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(PASSPORT_KEY) || '{}');
-      return {
-        visited: Array.isArray(raw.visited) ? raw.visited.filter(Boolean) : [],
-        favorites: Array.isArray(raw.favorites) ? raw.favorites.filter(Boolean) : [],
-      };
-    } catch (e) {
-      return { visited: [], favorites: [] };
-    }
-  }
-
-  function passportWrite(data) {
-    try { localStorage.setItem(PASSPORT_KEY, JSON.stringify(data)); } catch (e) {}
-  }
-
-  function passportKey(source, obj) {
-    const city = source === 'region' ? (obj.city_slug || '') : 'lida';
-    return `${source}:${city}:${obj.id}`;
-  }
-
-  function passportVisit(source, obj) {
-    const state = passportRead();
-    const key = passportKey(source, obj);
-    if (!state.visited.includes(key)) {
-      state.visited.push(key);
-      passportWrite(state);
-    }
-  }
-
-  function passportIsFavorite(key) {
-    return passportRead().favorites.includes(key);
-  }
-
-  function passportToggleFavorite(key) {
-    const state = passportRead();
-    const index = state.favorites.indexOf(key);
-    const added = index < 0;
-    if (added) state.favorites.push(key);
-    else state.favorites.splice(index, 1);
-    passportWrite(state);
-    return added;
-  }
-
-  async function renderPassport(app, page) {
-    document.documentElement.lang = I18N.get();
-    page.className = 'page page--passport page__progress';
-    page.innerHTML = `<div class="container"><div class="status">${esc(I18N.t('loading'))}</div></div>`;
-
-    let data;
-    let region;
-    let cities;
-    try {
-      [data, region, cities] = await Promise.all([loadAll(), loadData('region'), loadData('cities')]);
-    } catch (e) {
-      if (page.isConnected) showError(page, I18N.t('errorLoad'));
-      return;
-    }
-    if (!page.isConnected) return;
-
-    const entries = [];
-    const cityNames = Object.fromEntries((cities || []).map(city => [city.slug, city.name]));
-    SOURCES.forEach(source => {
-      (data[source] || []).forEach(item => {
-        entries.push({
-          key: passportKey(source, item),
-          title: item.title,
-          image: item.image,
-          audio: item.audio,
-          source,
-          citySlug: 'lida',
-          cityName: I18N.t('homeTitle'),
-          href: `#/object/${source}/${encodeURIComponent(item.id)}`,
-        });
-      });
-    });
-    (region || []).forEach(item => {
-      const citySlug = item.city_slug || '';
-      entries.push({
-        key: passportKey('region', item),
-        title: item.title,
-        image: item.image,
-        audio: item.audio,
-        source: 'region',
-        citySlug,
-        cityName: cityNames[citySlug] || item.city || '',
-        href: `#/object/region/${encodeURIComponent(citySlug)}/${encodeURIComponent(item.id)}`,
-      });
-    });
-
-    const state = passportRead();
-    const visitedSet = new Set(state.visited);
-    const favoriteSet = new Set(state.favorites);
-    const visited = entries.filter(entry => visitedSet.has(entry.key));
-    const favorites = entries.filter(entry => favoriteSet.has(entry.key));
-    const lida = entries.filter(entry => entry.source !== 'region');
-    const regionEntries = entries.filter(entry => entry.source === 'region');
-    const lidaVisited = visited.filter(entry => entry.source !== 'region').length;
-    const regionVisited = visited.filter(entry => entry.source === 'region').length;
-    const visitedCities = new Set(visited.map(entry => entry.citySlug)).size;
-    const totalCities = (cities || []).length;
-
-    const badges = [
-      { label: I18N.t('badgeFirst'), done: visited.length >= 1 },
-      { label: I18N.t('badgeLida'), done: lidaVisited >= 5 },
-      { label: I18N.t('badgeRegion'), done: regionVisited >= 5 || visitedCities >= 3 },
-      { label: I18N.t('badgeAll'), done: totalCities > 0 && visitedCities >= totalCities },
-      { label: I18N.t('badgeAudio'), done: favorites.filter(entry => entry.audio).length >= 3 },
-    ];
-
-    const row = (entry) => `
-      <a class="passport-item" href="${entry.href}">
-        ${entry.image ? `<img class="passport-item__img" src="${esc(fixPath(entry.image))}" alt="" loading="lazy" decoding="async">` : `<span class="passport-item__monogram" aria-hidden="true">${esc(firstGlyph(entry.title))}</span>`}
-        <span class="passport-item__body">
-          <span class="passport-item__title">${esc(entry.title)}</span>
-          <span class="passport-item__city">${esc(entry.cityName)}</span>
-        </span>
-        <span class="passport-item__arrow" aria-hidden="true">→</span>
-      </a>`;
-
-    const recent = visited.slice(-8).reverse();
-    page.innerHTML = `
-      <header class="section-hero">
-        <div class="container">
-          <span class="eyebrow">${esc(I18N.t('passportTitle'))}</span>
-          <h1 class="section-hero__title">${esc(I18N.t('passportTitle'))}</h1>
-        </div>
-        <div class="ornament ornament--bleed" aria-hidden="true"></div>
-      </header>
-
-      <div class="container">
-        <p class="passport__lead">${esc(I18N.t('passportLead'))}</p>
-
-        <div class="passport__stats">
-          <div class="passport-stat">
-            <strong>${visited.length}</strong>
-            <span>${esc(I18N.t('passportVisited'))} · ${esc(I18N.t('passportOf'))} ${entries.length}</span>
-          </div>
-          <div class="passport-stat">
-            <strong>${favorites.length}</strong>
-            <span>${esc(I18N.t('passportFavorites'))}</span>
-          </div>
-          <div class="passport-stat">
-            <strong>${visitedCities}</strong>
-            <span>${esc(I18N.t('passportCities'))} · ${esc(I18N.t('passportOf'))} ${totalCities}</span>
-          </div>
-        </div>
-
-        <section class="passport__section" aria-labelledby="passportBadgesTitle">
-          <h2 id="passportBadgesTitle" class="section-title">${esc(I18N.t('passportBadges'))}</h2>
-          <div class="passport-badges">
-            ${badges.map(badge => `<span class="passport-badge${badge.done ? ' passport-badge--done' : ''}">${badge.done ? '✓' : '·'} ${esc(badge.label)}</span>`).join('')}
-          </div>
-        </section>
-
-        ${favorites.length ? `
-          <section class="passport__section" aria-labelledby="passportFavTitle">
-            <h2 id="passportFavTitle" class="section-title">${esc(I18N.t('passportFavorites'))}</h2>
-            <div class="passport-list">${favorites.map(row).join('')}</div>
-          </section>` : ''}
-
-        ${recent.length ? `
-          <section class="passport__section" aria-labelledby="passportRecentTitle">
-            <h2 id="passportRecentTitle" class="section-title">${esc(I18N.t('passportVisited'))}</h2>
-            <div class="passport-list">${recent.map(row).join('')}</div>
-          </section>` : ''}
-
-        ${!favorites.length && !recent.length ? `<p class="passport__empty">${esc(I18N.t('passportEmpty'))}</p>` : ''}
-
-        <button class="passport__clear" type="button">${esc(I18N.t('passportClear'))}</button>
-      </div>`;
-
-    const clear = page.querySelector('.passport__clear');
-    clear.addEventListener('click', () => {
-      if (!window.confirm(I18N.t('passportClearConfirm'))) return;
-      passportWrite({ visited: [], favorites: [] });
-      renderPassport(app, page);
-    });
   }
 
   /* ============================================================
@@ -1030,13 +830,10 @@
 
   function populateObject(page, obj, source) {
     page.innerHTML = '';
-    passportVisit(source, obj);
 
     const shots = [obj.image, ...(Array.isArray(obj.gallery) ? obj.gallery : [])].filter(Boolean);
     const heroSrc = shots[0];
     const meta = META[source];
-    const passportObjKey = passportKey(source, obj);
-    const isFavorite = passportIsFavorite(passportObjKey);
 
     const hero = document.createElement('div');
     hero.className = 'hero';
@@ -1051,27 +848,10 @@
       <div class="hero__caption">
         <div class="hero__inner">
           <h1 class="hero__title">${esc(obj.title)}</h1>
-          <div class="hero__meta-row">
-            ${chipParts.length ? `<span class="hero__chip">${esc(chipParts.join(' · '))}</span>` : ''}
-            <button class="object-fav${isFavorite ? ' object-fav--active' : ''}" id="objectFav" type="button"
-                    aria-pressed="${isFavorite}" aria-label="${esc(I18N.t(isFavorite ? 'passportMarked' : 'passportMark'))}">
-              ${ICONS.heart}<span>${esc(I18N.t(isFavorite ? 'passportMarked' : 'passportMark'))}</span>
-            </button>
-          </div>
+          ${chipParts.length ? `<span class="hero__chip">${esc(chipParts.join(' · '))}</span>` : ''}
         </div>
       </div>`;
     page.appendChild(hero);
-
-    const favButton = page.querySelector('#objectFav');
-    favButton.addEventListener('click', () => {
-      const added = passportToggleFavorite(passportObjKey);
-      favButton.classList.toggle('object-fav--active', added);
-      favButton.setAttribute('aria-pressed', String(added));
-      favButton.setAttribute('aria-label', I18N.t(added ? 'passportMarked' : 'passportMark'));
-      const label = favButton.querySelector('span');
-      if (label) label.textContent = I18N.t(added ? 'passportMarked' : 'passportMark');
-      showToast(I18N.t(added ? 'passportAdded' : 'passportRemoved'));
-    });
 
     const layout = document.createElement('div');
     layout.className = 'object-layout';
@@ -1893,10 +1673,30 @@
   /* ============================================================
      ЗАПУСК
      ============================================================ */
+  function onInternalLinkClick(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest('a[href]');
+    if (!link || link.target || link.hasAttribute('download')) return;
+
+    const href = link.getAttribute('href');
+    if (!href) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || !url.hash.startsWith('#/')) return;
+    const path = url.pathname.replace(/\/+$/, '');
+    if (path && !/\/index\.html?$/i.test(path)) return;
+
+    event.preventDefault();
+    if (location.hash === url.hash) navigate(parseRoute());
+    else location.hash = url.hash;
+  }
+
   function init() {
     buildShell();
     initScrollChrome();
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    document.addEventListener('click', onInternalLinkClick);
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.addEventListener('message', event => {
         if (event.data && event.data.type === 'CACHE_DONE') {

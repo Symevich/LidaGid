@@ -76,7 +76,6 @@ check('home has a map CTA', !!document.querySelector('.home-map__cta'));
 check('home hero has no tagline', !document.querySelector('.home-hero__lead'));
 check('home has no tagline', !document.querySelector('.home-cities__lead'));
 check('home has an ornament between the map and the cities', document.querySelector('.home-map')?.nextElementSibling?.classList.contains('home-divider') === true && document.querySelector('.home-divider')?.nextElementSibling?.id === 'homeCities');
-check('top bar has a passport link', document.getElementById('passportButton')?.getAttribute('href') === '#/passport');
 await wait(100);
 check('home lists the towns of the region', document.querySelectorAll('.city-item').length === 16);
 check('home uses town crests', document.querySelectorAll('.city-item__crest').length === 16);
@@ -106,11 +105,6 @@ check('region city page has no lead', !document.querySelector('.section-hero__le
 check('region city page lists its sights', document.querySelectorAll('.sight-row').length === 43);
 check('region city page has no card grid', document.querySelectorAll('.sight-grid').length === 0);
 check('region city page returns to the home screen', document.getElementById('topBack')?.getAttribute('href') === '#/');
-
-await go('#/passport');
-await wait(200);
-check('passport page renders', !!document.querySelector('.passport__stats'));
-check('passport has badges', document.querySelectorAll('.passport-badge').length === 5);
 
 await go('#/object/region/grodna/320');
 await wait(100);
