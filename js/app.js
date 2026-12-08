@@ -1379,12 +1379,12 @@
       maxZoom: 19,
     }).addTo(map);
 
-    const cluster = interactive && items.length > 50 && typeof L.markerClusterGroup === 'function'
+    const cluster = interactive && items.length > 8 && typeof L.markerClusterGroup === 'function'
       ? L.markerClusterGroup({
           showCoverageOnHover: false,
-          maxClusterRadius: 48,
+          maxClusterRadius: 40,
           spiderfyOnMaxZoom: true,
-          disableClusteringAtZoom: 17,
+          disableClusteringAtZoom: 15,
         })
       : null;
     const markerLayer = cluster || map;
