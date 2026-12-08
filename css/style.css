@@ -308,7 +308,7 @@ body.nav-hidden .topbar { transform: translateY(-100%); }
   font-size: 0.68rem;
   transition: color 0.2s;
 }
-.bottomnav__item--active { color: var(--brick); }
+.bottomnav__item--active { color: var(--brick-text); }
 .bottomnav__item svg { display: block; }
 
 /* цэнтральная кнопка камеры — акцэнтавая, крыху выступае */
