@@ -1,7 +1,8 @@
 /* Decodes the exact SVG the app renders (cellSize 4, margin 8).
    Run: node tools/verify-svg-qr.mjs */
 import qrcode from '../js/vendor/qrcode.js';
-import { QRCodeReader, RGBLuminanceSource, BinaryBitmap, HybridBinarizer } from '@zxing/library';
+import zxing from '@zxing/library';
+const { QRCodeReader, RGBLuminanceSource, BinaryBitmap, HybridBinarizer } = zxing;
 
 const CELL = 4;
 const MARGIN = 8;
