@@ -15,7 +15,7 @@
 cd /home/server/projects/lidagid
 # змены праз git pull / scp / рэдагаванне
 sudo rsync -a --delete \
-  --exclude=.git --exclude=tools --exclude=README.md --exclude=DEPLOY.md \
+  --exclude=.git --exclude=tools --exclude=docs --exclude=README.md --exclude=DEPLOY.md \
   /home/server/projects/lidagid/ /var/www/lidagid/
 sudo chmod -R a+rX /var/www/lidagid
 ```
