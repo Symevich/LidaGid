@@ -57,7 +57,37 @@ background auto-update). Run `install.bat` from the flash drive; the service is
 named `LidaGidTTS`, starts automatically with Windows and checks GitHub
 (`tools/remote-tts/version.txt`) every 5 minutes.
 
+## Live dashboard
+
+The worker serves a self-contained telemetry dashboard (no CDN, no external
+fonts, works on the LAN):
+
+- `http://<worker-ip>:8765/` → UI: overall progress, current object and
+  fragment, RU/EN queues, audio duration, GPU memory, service/auto-update state,
+  live synthesis feed and generator events.
+- `GET /api/dashboard` → JSON with service info, GPU memory, request counters,
+  the active synthesis and the latest progress snapshot from the laptop.
+- `POST /api/batch` → the laptop mirrors its live batch progress here.
+- `GET /health` → lightweight JSON health check (unchanged).
+
+`tools/tts-remote.py` writes progress to `%LOCALAPPDATA%\LidaGidTTS\progress.json`
+and mirrors it to the worker. For a dashboard on the laptop (also works while
+the remote worker still runs an older build):
+
+```powershell
+python tools\tts-dashboard.py --server http://<worker-ip>:8765 --open
+# http://127.0.0.1:8766/
+```
+
+`--force` regenerates every file; without it already fresh MP3s are marked as
+done and only the rest is generated. After an error or restart the progress
+state is kept and the next run resumes from the first unfinished object.
+
 API (for reference):
-- `GET /health` → JSON with status, model, device, sample rate, languages.
-- `POST /synthesize` with JSON `{"text": "...", "language": "ru"|"en"}` → WAV.
-- `--auto-update` → background updater (enabled by the Windows service).
+- `GET /health` → status, model, device, sample rate, languages.
+- `GET /api/dashboard` → full telemetry for the dashboard.
+- `POST /synthesize` with JSON `{"text": "...", "language": "ru"|"en", "speed": 1.0}` → WAV.
+  Optional `job` metadata (`batch_id`, `job_id`, `title`, `chunk_index`, `chunks_total`, ...)
+  is ignored by old clients and recorded in telemetry by this version.
+- `--auto-update` → background updater (enabled by the Windows service); it
+  also syncs `dashboard/` assets and exposes its state in `/api/dashboard`.

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="be">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#09141b" />
+  <title>LidaGid TTS · Дыспетчарская</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309141b'/%3E%3Cg fill='%23ffb454'%3E%3Crect x='12' y='24' width='6' height='16' rx='3'/%3E%3Crect x='22' y='14' width='6' height='36' rx='3'/%3E%3Crect x='32' y='20' width='6' height='24' rx='3'/%3E%3Crect x='42' y='10' width='6' height='44' rx='3' fill='%2355d6c0'/%3E%3Crect x='52' y='26' width='4' height='12' rx='2'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./dashboard.css" />
+</head>
+<body>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+  <div class="grid-noise" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="LidaGid TTS — на галоўную">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" role="img"><rect x="4" y="15" width="4" height="10" rx="2"/><rect x="11" y="8" width="4" height="24" rx="2"/><rect x="18" y="12" width="4" height="16" rx="2"/><rect x="25" y="4" width="4" height="32" rx="2"/><rect x="32" y="16" width="4" height="8" rx="2"/></svg>
+      </span>
+      <span class="brand__copy">
+        <span class="brand__name">LidaGid <i>TTS</i></span>
+        <span class="brand__sub">Дыспетчарская генерацыі · XTTS-v2</span>
+      </span>
+    </a>
+    <div class="topbar__right">
+      <span class="live-pill" id="connectionPill"><span class="live-pill__dot"></span><span id="connectionText">Падключэнне…</span></span>
+      <span class="clock" id="clock" title="Мясцовы час">--:--:--</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="notice" id="notice" hidden></div>
+
+    <section class="hero-grid" aria-label="Агульны прагрэс">
+      <article class="card progress-card">
+        <div class="card__glow card__glow--amber" aria-hidden="true"></div>
+        <div class="eyebrow"><span class="eyebrow__line"></span> Бягучы запуск <span class="run-badge" id="runBadge">Чаканне</span></div>
+        <div class="progress-layout">
+          <div class="ring" role="img" aria-label="Агульны прагрэс">
+            <svg viewBox="0 0 220 220" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffb454"/><stop offset="100%" stop-color="#55d6c0"/>
+                </linearGradient>
+                <filter id="ringGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <circle class="ring__track" cx="110" cy="110" r="90"/>
+              <circle class="ring__value" id="ringValue" cx="110" cy="110" r="90" stroke="url(#ringGradient)" filter="url(#ringGlow)"/>
+            </svg>
+            <div class="ring__center">
+              <span class="ring__percent" id="overallPercent">0%</span>
+              <span class="ring__label">гатова</span>
+            </div>
+          </div>
+          <div class="progress-summary">
+            <div class="progress-summary__main"><span id="doneJobs">0</span><span class="slash">/</span><span id="totalJobs">42</span><span class="unit">аб’ектаў</span></div>
+            <p class="progress-summary__caption" id="progressCaption">Чакаем звесткі ад генератара…</p>
+            <div class="run-stats">
+              <div class="run-stat"><span class="run-stat__label">Запуск ідзе</span><span class="run-stat__value mono" id="runElapsed">00:00</span></div>
+              <div class="run-stat"><span class="run-stat__label">Засталося</span><span class="run-stat__value mono" id="remainingJobsValue">—</span></div>
+              <div class="run-stat"><span class="run-stat__label">RU / EN</span><span class="run-stat__value mono" id="langSplit">— / —</span></div>
+            </div>
+            <div class="char-progress" aria-hidden="true"><span id="charProgressBar"></span></div>
+            <div class="char-progress__meta"><span>Прагрэс па аб’ёме тэксту</span><span class="mono" id="charProgressText">0 з 0 знакаў</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card now-card" id="nowCard">
+        <div class="card__glow card__glow--teal" aria-hidden="true"></div>
+        <div class="eyebrow"><span class="eyebrow__line eyebrow__line--teal"></span> <span id="nowEyebrowText">Зараз у працы</span> <span class="now-card__live" id="nowLive"><span></span>LIVE</span></div>
+        <div class="now-card__head">
+          <div>
+            <h1 class="now-card__title" id="nowTitle">Няма актыўнага задання</h1>
+            <p class="now-card__path mono" id="nowPath">—</p>
+          </div>
+          <span class="lang-badge lang-badge--empty" id="nowLang">—</span>
+        </div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <p class="now-card__preview" id="nowPreview">Дашборд паказвае бягучы фрагмент, як толькі генератар пачне працу.</p>
+        <div class="chunk-progress">
+          <div class="chunk-progress__top"><span>Фрагмент</span><span class="mono" id="chunkCounter">— / —</span></div>
+          <div class="chunk-progress__track"><span id="chunkProgressBar"></span></div>
+        </div>
+        <div class="now-card__foot">
+          <div><span class="mini-label">У гэтым аб’екце</span><span class="mono" id="nowJobElapsed">00:00</span></div>
+          <div><span class="mini-label">Сімвалаў у аб’екце</span><span class="mono" id="nowChars">—</span></div>
+          <div><span class="mini-label">Ацэнка RTF</span><span class="mono" id="nowRtf">—</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="kpi-grid" aria-label="Ключавыя паказчыкі">
+      <article class="kpi">
+        <span class="kpi__icon kpi__icon--amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14v-4m5 8V6m6 14V4m5 10v-4"/></svg></span>
+        <div class="kpi__body"><span class="kpi__label">Агучына аўдыя</span><span class="kpi__value mono" id="kpiAudio">00:00</span><span class="kpi__hint" id="kpiAudioHint">у гэтым запуску</span></div>
+      </article>
+      <article class="kpi">
+        <span class="kpi__icon kpi__icon--teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9V3z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15V3.5z"/></svg></span>
+        <div class="kpi__body"><span class="kpi__label">Засталося па ацэнцы</span><span class="kpi__value mono" id="kpiEta">—</span><span class="kpi__hint" id="kpiEtaHint">разлічваем па хуткасці</span></div>
+      </article>
+      <article class="kpi">
+        <span class="kpi__icon kpi__icon--violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg></span>
+        <div class="kpi__body"><span class="kpi__label">Хуткасць генерацыі</span><span class="kpi__value mono" id="kpiRtf">—</span><span class="kpi__hint" id="kpiRtfHint">RTF · ніжэй — хутчэй</span></div>
+      </article>
+      <article class="kpi">
+        <span class="kpi__icon kpi__icon--green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.6 3.4 8 8 9 4.6-1 8-4.4 8-9V6l-8-3z"/><path d="m8.5 12 2.4 2.4 4.8-5"/></svg></span>
+        <div class="kpi__body"><span class="kpi__label">Памылкі синтэзу</span><span class="kpi__value mono" id="kpiErrors">0</span><span class="kpi__hint" id="kpiErrorsHint">усё ідзе па плане</span></div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="card queue-card">
+        <header class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__line"></span> Чарга аб’ектаў</div>
+            <h2>Што ўжо агучына, а што яшчэ наперадзе</h2>
+          </div>
+          <div class="legend">
+            <span><i class="legend__dot legend__dot--done"></i>гатовы</span>
+            <span><i class="legend__dot legend__dot--run"></i>у працы</span>
+            <span><i class="legend__dot legend__dot--wait"></i>у чарзе</span>
+          </div>
+        </header>
+        <div class="lanes">
+          <section class="lane" aria-label="Руская мова">
+            <header class="lane__head"><span class="lang-badge lang-badge--ru">RU</span><div><h3>Руская агучка</h3><p>21 аб’ект Ліды</p></div><span class="lane__count mono" id="laneRuCount">0 / 21</span></header>
+            <div class="lane__bar"><span id="laneRuBar"></span></div>
+            <ol class="jobs" id="jobsRu"></ol>
+          </section>
+          <section class="lane" aria-label="Англійская мова">
+            <header class="lane__head"><span class="lang-badge lang-badge--en">EN</span><div><h3>English narration</h3><p>21 Lida object</p></div><span class="lane__count mono" id="laneEnCount">0 / 21</span></header>
+            <div class="lane__bar lane__bar--en"><span id="laneEnBar"></span></div>
+            <ol class="jobs" id="jobsEn"></ol>
+          </section>
+        </div>
+      </article>
+
+      <aside class="side">
+        <article class="card service-card">
+          <div class="eyebrow"><span class="eyebrow__line eyebrow__line--teal"></span> Сервер генерацыі</div>
+          <div class="service-card__title-row"><h2 id="serviceTitle">XTTS-v2</h2><span class="status-badge" id="serviceBadge"><i></i>чаканне</span></div>
+          <p class="service-card__model mono" id="serviceModel">tts_models/…/xtts_v2</p>
+          <dl class="specs">
+            <div><dt>Прылада</dt><dd id="specDevice">—</dd></div>
+            <div><dt>Частата</dt><dd class="mono" id="specRate">—</dd></div>
+            <div><dt>Мовы</dt><dd id="specLangs">—</dd></div>
+            <div><dt>Аптайм</dt><dd class="mono" id="specUptime">—</dd></div>
+            <div><dt>Версія</dt><dd class="mono" id="specVersion">—</dd></div>
+            <div><dt>Аўтаабнаўленне</dt><dd id="specUpdate">—</dd></div>
+          </dl>
+          <div class="update-note"><span class="pulse-dot" id="updateDot"></span><span id="updateText">Стан абнаўлення невядомы</span></div>
+        </article>
+
+        <article class="card gpu-card">
+          <div class="gpu-card__head"><div><div class="eyebrow"><span class="eyebrow__line eyebrow__line--violet"></span> GPU · памяць</div><h2 id="gpuName">Відэакарта</h2></div><span class="gpu-card__chip mono" id="gpuPercent">—</span></div>
+          <div class="gpu-meter"><span id="gpuBar"></span></div>
+          <div class="gpu-meter__meta"><span class="mono" id="gpuUsed">—</span><span class="mono" id="gpuTotal">—</span></div>
+          <p class="gpu-card__note" id="gpuNote">Тэлеметрыя з'явіцца пасля абнаўлення сэрвіса.</p>
+          <div class="mini-metrics">
+            <div><span>Агулам сінтэзу</span><strong class="mono" id="metricRequests">0</strong><small>фрагментаў</small></div>
+            <div><span>Сімвалаў апрацавана</span><strong class="mono" id="metricChars">0</strong><small>знакаў</small></div>
+            <div><span>Сярэдні RTF</span><strong class="mono" id="metricAvgRtf">—</strong><small>сэрвісам</small></div>
+          </div>
+        </article>
+
+        <article class="card feed-card">
+          <header class="section-head section-head--compact"><div><div class="eyebrow"><span class="eyebrow__line"></span> Стужка падзей</div><h2>Апошнія аперацыі</h2></div><span class="feed-card__count mono" id="feedCount">0</span></header>
+          <ul class="feed" id="feed"></ul>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>LidaGid TTS · унутраная дыспетчарская</span>
+    <span id="footerMeta">Аўтаабнаўленне кожныя 1,5 с</span>
+  </footer>
+  <script src="./dashboard.js"></script>
+</body>
+</html>
