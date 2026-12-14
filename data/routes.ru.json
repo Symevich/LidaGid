@@ -1,0 +1,85 @@
+[
+  {
+    "id": "histarychnaye-kola-lidy",
+    "title": "Историческое кольцо Лиды",
+    "eyebrow": "Пешеходный маршрут",
+    "description": "Пешеходное кольцо по историческому центру Лиды: 8 объектов, 2,36 км, 32–35 минут ходьбы и 1,5–2 часа с осмотром. Маршрут начинается и заканчивается у Лидского замка.",
+    "image": "../assets/images/lidski-zamak.jpg",
+    "distance_m": 2364,
+    "distance_label": "2,36 км",
+    "walk_label": "32–35 мин",
+    "visit_label": "1,5–2 часа",
+    "stops": [
+      {
+        "source": "sights",
+        "id": "lidski-zamak",
+        "label": "Лидский замок — старт",
+        "note": "Основание города, главный символ",
+        "leg_m": 0,
+        "leg_min": 0
+      },
+      {
+        "source": "people",
+        "id": "hedymin",
+        "label": "Памятник Гедимину",
+        "note": "Основатель, начало истории",
+        "leg_m": 150,
+        "leg_min": 2
+      },
+      {
+        "source": "sights",
+        "id": "kamandzirovaczny",
+        "label": "«Командировочный»",
+        "note": "Современная городская скульптура",
+        "leg_m": 54,
+        "leg_min": 1
+      },
+      {
+        "source": "sights",
+        "id": "kamien-u-honar-zasnavannia-lidy",
+        "label": "Камень в честь основания Лиды",
+        "note": "Символ 685-летия города",
+        "leg_m": 106,
+        "leg_min": 2
+      },
+      {
+        "source": "sights",
+        "id": "kasciol-uzvyszennia-sviatoha-kryzha",
+        "label": "Костёл Воздвижения Святого Креста",
+        "note": "Барокко, 1770 год",
+        "leg_m": 37,
+        "leg_min": 1
+      },
+      {
+        "source": "sights",
+        "id": "pomnik-francysku-skarynu",
+        "label": "Памятник Франциску Скорине",
+        "note": "Просветитель, эпоха Возрождения",
+        "leg_m": 54,
+        "leg_min": 1
+      },
+      {
+        "source": "sights",
+        "id": "sviata-michajlauski-kafedralny-sabor",
+        "label": "Свято-Михайловский кафедральный собор",
+        "note": "Классицизм, 1797–1824",
+        "leg_m": 449,
+        "leg_min": 6
+      },
+      {
+        "source": "sights",
+        "id": "carkva-usich-sviatych",
+        "label": "Церковь Всех Святых",
+        "note": "Современная архитектурная доминанта",
+        "leg_m": 1128,
+        "leg_min": 15
+      }
+    ],
+    "return_leg": {
+      "label": "Возвращение к замку",
+      "note": "Замыкание кольца",
+      "leg_m": 386,
+      "leg_min": 5
+    }
+  }
+]

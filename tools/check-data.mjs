@@ -71,5 +71,51 @@ for (const source of ['sights', 'enterprises', 'people']) {
   });
 }
 
+/* ── Routes: three languages, same geometry, valid stops, complete audio ── */
+const routeFiles = { be: 'routes.json', ru: 'routes.ru.json', en: 'routes.en.json' };
+const routeLangs = Object.fromEntries(Object.entries(routeFiles).map(([lang, file]) => [lang, load(file)]));
+const sourceItems = Object.fromEntries(['sights', 'enterprises', 'people'].map((source) => [source, load(source + '.json')]));
+routeLangs.be.forEach((route) => {
+  const baseStops = route.stops || [];
+  if (!route.id || !route.title || !baseStops.length) fail('route', route.id, 'empty route');
+  if (!Array.isArray(baseStops) || baseStops.length < 2) fail('route', route.id, 'too few stops');
+  let legSum = 0;
+  for (const stop of baseStops) {
+    if (!sourceItems[stop.source]) fail('route', route.id, 'unknown source', stop.source);
+    else if (!sourceItems[stop.source].some((item) => item.id === stop.id)) {
+      fail('route', route.id, 'unknown stop', stop.source + '/' + stop.id);
+    }
+    legSum += Number(stop.leg_m) || 0;
+  }
+  if (route.return_leg) legSum += Number(route.return_leg.leg_m) || 0;
+  if (route.distance_m && legSum !== route.distance_m) {
+    fail('route', route.id, 'legs do not add up to distance_m', legSum, route.distance_m);
+  }
+  for (const lang of ['ru', 'en']) {
+    const other = (routeLangs[lang] || []).find((r) => r.id === route.id);
+    if (!other) { fail('route', lang, route.id, 'missing'); continue; }
+    if (other.stops.length !== baseStops.length) fail('route', lang, route.id, 'stop count');
+    baseStops.forEach((stop, i) => {
+      const s = other.stops[i];
+      if (!s) { fail('route', lang, route.id, 'missing stop', i); return; }
+      if (s.source !== stop.source || s.id !== stop.id || s.leg_m !== stop.leg_m || s.leg_min !== stop.leg_min) {
+        fail('route', lang, route.id, 'stop geometry mismatch', i);
+      }
+      if (s.label === stop.label && lang !== 'be') fail('route', lang, route.id, 'stop label not translated', i);
+      if (s.note && s.note === stop.note && lang !== 'be') fail('route', lang, route.id, 'stop note not translated', i);
+    });
+  }
+  for (const lang of ['be', 'ru', 'en']) {
+    const items = lang === 'be' ? null : load('routes.' + lang + '.json');
+    const stops = lang === 'be' ? route.stops : ((items || []).find((r) => r.id === route.id) || {}).stops || [];
+    stops.forEach((stop, i) => {
+      const sourceName = stop.source === 'region' ? 'sights' : stop.source;
+      const file = sourceName + (lang === 'be' ? '.json' : '.' + lang + '.json');
+      const item = load(file).find((x) => x.id === stop.id);
+      if (item && !item.audio) fail('route', lang, route.id, 'stop has no audio', stop.id);
+    });
+  }
+});
+
 console.log(problems ? problems + ' PROBLEMS' : 'CROSS-LANGUAGE DATA CONSISTENT');
 process.exit(problems ? 1 : 0);

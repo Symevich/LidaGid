@@ -4,6 +4,7 @@
     "title": "Lida Peat Briquette Plant",
     "description": "<p>An enterprise in the Lida district that produces fuel briquettes from peat. This product is used for heating and in the energy sector. The plant plays an important role in the utilisation of local natural resources.</p>",
     "image": "../assets/images/torfabryketny.jpg",
+    "audio": "../assets/audio/en/torfabryketny.en.mp3",
     "lat": 53.886742,
     "lng": 25.416148,
     "quiz": {
@@ -43,6 +44,7 @@
     "title": "Lidselmash",
     "description": "<p>A machine-building plant specialising in the manufacture of agricultural machinery and equipment for animal husbandry and crop farming. The plant's products are used in agriculture across Belarus and other countries. It has a long history and is one of the city's major industrial facilities.</p>",
     "image": "../assets/images/lidselmash.jpg",
+    "audio": "../assets/audio/en/lidselmash.en.mp3",
     "lat": 53.902585,
     "lng": 25.298678,
     "quiz": {
@@ -62,6 +64,7 @@
     "title": "Konus Hot-Dip Galvanising Plant",
     "description": "<p>The enterprise specialises in hot-dip galvanising of metal structures. This treatment protects metal from corrosion and extends its service life. The plant's services are used in construction, industry, and other sectors where reliable metal structures are required.</p>",
     "image": "../assets/images/konus.jpg",
+    "audio": "../assets/audio/en/konus.en.mp3",
     "lat": 53.863790,
     "lng": 25.268880,
     "quiz": {
@@ -81,6 +84,7 @@
     "title": "Liplast",
     "description": "<p>The enterprise specialises in the production of plastic and polymer products. It manufactures packaging, technical parts, and other products used across various industries and in everyday life.</p>",
     "image": "../assets/images/liplast.jpg",
+    "audio": "../assets/audio/en/liplast.en.mp3",
     "lat": 53.903788,
     "lng": 25.324376,
     "quiz": {
@@ -100,6 +104,7 @@
     "title": "Lakafarba",
     "description": "<p>A large chemical enterprise that produces paints, varnishes, and other coatings. Its products are used in construction, industry, and renovation. The plant is one of the largest manufacturers of paint and varnish materials in Belarus.</p>",
     "image": "../assets/images/lakafarba.jpg",
+    "audio": "../assets/audio/en/lakafarba.en.mp3",
     "lat": 53.906953,
     "lng": 25.316834,
     "quiz": {

@@ -1,0 +1,85 @@
+[
+  {
+    "id": "histarychnaye-kola-lidy",
+    "title": "Historic Ring of Lida",
+    "eyebrow": "Walking route",
+    "description": "A walking loop through the historic centre of Lida: 8 stops, 2.36 km, 32–35 minutes of walking and 1.5–2 hours with sightseeing. The route starts and finishes at Lida Castle.",
+    "image": "../assets/images/lidski-zamak.jpg",
+    "distance_m": 2364,
+    "distance_label": "2.36 km",
+    "walk_label": "32–35 min",
+    "visit_label": "1.5–2 hours",
+    "stops": [
+      {
+        "source": "sights",
+        "id": "lidski-zamak",
+        "label": "Lida Castle — start",
+        "note": "Foundation of the city, its main symbol",
+        "leg_m": 0,
+        "leg_min": 0
+      },
+      {
+        "source": "people",
+        "id": "hedymin",
+        "label": "Gediminas Monument",
+        "note": "Founder, the beginning of history",
+        "leg_m": 150,
+        "leg_min": 2
+      },
+      {
+        "source": "sights",
+        "id": "kamandzirovaczny",
+        "label": "The Business Traveller",
+        "note": "Contemporary urban sculpture",
+        "leg_m": 54,
+        "leg_min": 1
+      },
+      {
+        "source": "sights",
+        "id": "kamien-u-honar-zasnavannia-lidy",
+        "label": "Foundation Stone of Lida",
+        "note": "Symbol of the city's 685th anniversary",
+        "leg_m": 106,
+        "leg_min": 2
+      },
+      {
+        "source": "sights",
+        "id": "kasciol-uzvyszennia-sviatoha-kryzha",
+        "label": "Church of the Exaltation of the Holy Cross",
+        "note": "Baroque, 1770",
+        "leg_m": 37,
+        "leg_min": 1
+      },
+      {
+        "source": "sights",
+        "id": "pomnik-francysku-skarynu",
+        "label": "Monument to Francysk Skaryna",
+        "note": "Enlightener, the Renaissance era",
+        "leg_m": 54,
+        "leg_min": 1
+      },
+      {
+        "source": "sights",
+        "id": "sviata-michajlauski-kafedralny-sabor",
+        "label": "St. Michael the Archangel Cathedral",
+        "note": "Classicism, 1797–1824",
+        "leg_m": 449,
+        "leg_min": 6
+      },
+      {
+        "source": "sights",
+        "id": "carkva-usich-sviatych",
+        "label": "Church of All Saints",
+        "note": "Contemporary architectural landmark",
+        "leg_m": 1128,
+        "leg_min": 15
+      }
+    ],
+    "return_leg": {
+      "label": "Back to the castle",
+      "note": "Closing the loop",
+      "leg_m": 386,
+      "leg_min": 5
+    }
+  }
+]

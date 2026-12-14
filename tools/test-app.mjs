@@ -66,7 +66,7 @@ if (!document.querySelector('.topbar')) {
 }
 
 check('shell builds the top bar', !!document.querySelector('.topbar'));
-check('shell builds the bottom navigation', document.querySelectorAll('.bottomnav__item').length === 5);
+check('shell builds the bottom navigation', document.querySelectorAll('.bottomnav__item').length === 6);
 check('home has three category cards', document.querySelectorAll('.category-card').length === 3);
 check('home counts sights', (document.querySelector('[data-count="sights"]') || {}).textContent?.includes('8'));
 check('home counts enterprises', (document.querySelector('[data-count="enterprises"]') || {}).textContent?.includes('6'));
@@ -79,6 +79,34 @@ check('home has an ornament between the map and the cities', document.querySelec
 await wait(100);
 check('home lists the towns of the region', document.querySelectorAll('.city-item').length === 16);
 check('home uses town crests', document.querySelectorAll('.city-item__crest').length === 16);
+check('home promotes the route', document.querySelectorAll('#homeRoutesList .route-card').length === 1);
+check('home route card links to the route page', document.querySelector('#homeRoutesList .route-card')?.getAttribute('href') === '#/route/histarychnaye-kola-lidy');
+
+await go('#/routes');
+await wait(80);
+check('routes list page title', document.querySelector('.section-hero__title')?.textContent === 'Маршруты Ліды');
+check('routes list shows the route card', document.querySelectorAll('#routesList .route-card').length === 1);
+check('routes list marks routes tab active', document.getElementById('navRoutes')?.getAttribute('aria-current') === 'page' && document.getElementById('bnRoutes')?.getAttribute('aria-current') === 'page');
+
+await go('#/route/histarychnaye-kola-lidy');
+await wait(120);
+check('route page title', document.querySelector('.section-hero__title')?.textContent === 'Гістарычнае кола Ліды');
+check('route page shows four stats', document.querySelectorAll('.route-stat').length === 4 && document.querySelector('.route-stats')?.textContent.includes('2,36 км'));
+check('route page lists eight stops and the return leg', document.querySelectorAll('.route-stop__link').length === 8 && document.querySelectorAll('.route-stop').length === 9);
+check('route first stop links to the castle', document.querySelector('.route-stop__link')?.getAttribute('href') === '#/object/sights/lidski-zamak');
+check('route second stop links to Gediminas', document.querySelectorAll('.route-stop__link')[1]?.getAttribute('href') === '#/object/people/hedymin');
+check('route page has an audio queue', !!document.querySelector('#routeAudioMount .audio-queue__start'));
+check('route map degrades gracefully without Leaflet', !!document.querySelector('.route-map__fallback'));
+check('route page back button returns to routes', document.getElementById('topBack')?.getAttribute('href') === '#/routes');
+check('route page marks routes tab active', document.getElementById('navRoutes')?.getAttribute('aria-current') === 'page');
+
+await go('#/object/sights/lidski-zamak');
+await wait(80);
+check('object opened from a route returns to the route', document.getElementById('topBack')?.getAttribute('href') === '#/route/histarychnaye-kola-lidy');
+
+await go('#/route/unknown');
+await wait(60);
+check('unknown route shows the not-found message', document.querySelector('.status--error')?.textContent.includes('Маршрут не знойдзены'));
 
 await go('#/sights');
 check('sights section title', document.querySelector('.section-hero__title')?.textContent.includes('Славутасці'));

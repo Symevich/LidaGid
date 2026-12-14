@@ -1,0 +1,85 @@
+[
+  {
+    "id": "histarychnaye-kola-lidy",
+    "title": "Гістарычнае кола Ліды",
+    "eyebrow": "Пешаходны маршрут",
+    "description": "Пешаходнае кола па гістарычным цэнтры Ліды: 8 аб'ектаў, 2,36 км, 32–35 хвілін ходу і 1,5–2 гадзіны з аглядам. Маршрут пачынаецца і заканчваецца каля Лідскага замка.",
+    "image": "../assets/images/lidski-zamak.jpg",
+    "distance_m": 2364,
+    "distance_label": "2,36 км",
+    "walk_label": "32–35 хв",
+    "visit_label": "1,5–2 гадзіны",
+    "stops": [
+      {
+        "source": "sights",
+        "id": "lidski-zamak",
+        "label": "Лідскі замак — старт",
+        "note": "Заснаванне горада, галоўны сімвал",
+        "leg_m": 0,
+        "leg_min": 0
+      },
+      {
+        "source": "people",
+        "id": "hedymin",
+        "label": "Помнік Гедыміну",
+        "note": "Заснавальнік, пачатак гісторыі",
+        "leg_m": 150,
+        "leg_min": 2
+      },
+      {
+        "source": "sights",
+        "id": "kamandzirovaczny",
+        "label": "«Камандзіровачны»",
+        "note": "Сучасная гарадская скульптура",
+        "leg_m": 54,
+        "leg_min": 1
+      },
+      {
+        "source": "sights",
+        "id": "kamien-u-honar-zasnavannia-lidy",
+        "label": "Камень у гонар заснавання Ліды",
+        "note": "Сімвал 685-годдзя горада",
+        "leg_m": 106,
+        "leg_min": 2
+      },
+      {
+        "source": "sights",
+        "id": "kasciol-uzvyszennia-sviatoha-kryzha",
+        "label": "Касцёл Узвышэння Святога Крыжа",
+        "note": "Барока, 1770 год",
+        "leg_m": 37,
+        "leg_min": 1
+      },
+      {
+        "source": "sights",
+        "id": "pomnik-francysku-skarynu",
+        "label": "Помнік Францыску Скарыну",
+        "note": "Асветнік, эпоха Адраджэння",
+        "leg_m": 54,
+        "leg_min": 1
+      },
+      {
+        "source": "sights",
+        "id": "sviata-michajlauski-kafedralny-sabor",
+        "label": "Свята-Міхайлаўскі кафедральны сабор",
+        "note": "Класіцызм, 1797–1824",
+        "leg_m": 449,
+        "leg_min": 6
+      },
+      {
+        "source": "sights",
+        "id": "carkva-usich-sviatych",
+        "label": "Царква Усіх Святых",
+        "note": "Сучасная архітэктурная дамінанта",
+        "leg_m": 1128,
+        "leg_min": 15
+      }
+    ],
+    "return_leg": {
+      "label": "Вяртанне да замка",
+      "note": "Замыканне кола",
+      "leg_m": 386,
+      "leg_min": 5
+    }
+  }
+]

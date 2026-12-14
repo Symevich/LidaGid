@@ -7,6 +7,8 @@
      #/enterprises              — спіс прадпрыемстваў
      #/people                    — спіс вядомых людзей
      #/object/<source>/<id>      — артыкул аб'екта
+     #/routes                    — спіс маршрутаў
+     #/route/<id>                — старонка маршруту
      #/map                       — вялікая карта
 
    Прынцып: чысты HTML/CSS/JS, усе тэксты праз I18N.t().
@@ -61,6 +63,7 @@
   const _maps     = [];
   const _cache    = Object.create(null);
   let _route      = null;
+  let _objectBack = null;
   let _homeScroll = 0;
   let _mapLayer   = null;
   let _mapItems   = [];
@@ -87,6 +90,7 @@
     prev: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>`,
     next: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>`,
     down: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 9.5 6.5 6.5 6.5-6.5"/></svg>`,
+    route: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19h6.3a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7h6.3"/></svg>`,
   };
 
   /* ── Дапаможныя ── */
@@ -157,6 +161,8 @@
     if (!hash) return { view: 'home' };
     const parts = hash.split('/');
     if (parts[0] === 'map') return { view: 'map' };
+    if (parts[0] === 'routes') return { view: 'routes' };
+    if (parts[0] === 'route' && parts[1]) return { view: 'route', id: decodeURIComponent(parts[1]) };
     if (parts[0] === 'object' && parts[1] === 'region' && parts[2] && parts[3]) {
       return { view: 'object', source: 'region', citySlug: decodeURIComponent(parts[2]), id: decodeURIComponent(parts[3]) };
     }
@@ -171,6 +177,16 @@
   function navigate(route) {
     if (_route && _route.view === 'home' && route.view !== 'home') {
       _homeScroll = window.scrollY || window.pageYOffset || 0;
+    }
+
+    if (route.view === 'object') {
+      if (_route && _route.view === 'route' && _route.id) {
+        _objectBack = `#/route/${encodeURIComponent(_route.id)}`;
+      } else if (!(_route && _route.view === 'object')) {
+        _objectBack = null;
+      }
+    } else {
+      _objectBack = null;
     }
 
     killMap();
@@ -192,6 +208,8 @@
       if (route.view === 'object')       renderObject(app, page, route.source, route.id, route.citySlug);
       else if (route.view === 'section') renderSection(app, page, route.source);
       else if (route.view === 'city')    renderCity(app, page, route.slug);
+      else if (route.view === 'routes')  renderRoutes(app, page);
+      else if (route.view === 'route')   renderRoute(app, page, route.id);
       else if (route.view === 'map')     renderMapScreen(app, page);
       else                               renderHome(app, page);
     };
@@ -226,6 +244,7 @@
           <a class="topbar__navlink" id="navSights" href="#/sights">${esc(I18N.t('navSights'))}</a>
           <a class="topbar__navlink" id="navEnterprises" href="#/enterprises">${esc(I18N.t('navEnterprises'))}</a>
           <a class="topbar__navlink" id="navPeople" href="#/people">${esc(I18N.t('navPeople'))}</a>
+          <a class="topbar__navlink" id="navRoutes" href="#/routes">${esc(I18N.t('navRoutes'))}</a>
           <a class="topbar__navlink" id="navMap" href="#/map">${esc(I18N.t('navMap'))}</a>
         </nav>
         <div class="topbar__actions" id="topActions"></div>
@@ -240,6 +259,7 @@
       <a class="bottomnav__item" id="bnSights" href="#/sights">${ICONS.building}<span class="bottomnav__label">${esc(I18N.t('navSights'))}</span></a>
       <a class="bottomnav__item" id="bnEnterprises" href="#/enterprises">${ICONS.factory}<span class="bottomnav__label">${esc(I18N.t('navEnterprises'))}</span></a>
       <a class="bottomnav__item" id="bnPeople" href="#/people">${ICONS.person}<span class="bottomnav__label">${esc(I18N.t('navPeople'))}</span></a>
+      <a class="bottomnav__item" id="bnRoutes" href="#/routes">${ICONS.route}<span class="bottomnav__label">${esc(I18N.t('navRoutes'))}</span></a>
       <a class="bottomnav__item" id="bnMap" href="#/map">${ICONS.map}<span class="bottomnav__label">${esc(I18N.t('navMap'))}</span></a>`;
     document.body.appendChild(bottomnav);
 
@@ -266,12 +286,14 @@
       navSights:      document.getElementById('navSights'),
       navEnterprises: document.getElementById('navEnterprises'),
       navPeople:      document.getElementById('navPeople'),
+      navRoutes:      document.getElementById('navRoutes'),
       navMap:         document.getElementById('navMap'),
       bottomnav,
       bnHome:         document.getElementById('bnHome'),
       bnSights:       document.getElementById('bnSights'),
       bnEnterprises:  document.getElementById('bnEnterprises'),
       bnPeople:       document.getElementById('bnPeople'),
+      bnRoutes:       document.getElementById('bnRoutes'),
       bnMap:          document.getElementById('bnMap'),
     };
   }
@@ -292,13 +314,15 @@
     _el.brand.hidden = !isHome;
     _el.back.setAttribute('aria-label', I18N.t('back'));
     _el.back.href = route.view === 'object'
-      ? (route.source === 'region' && route.citySlug ? `#/city/${route.citySlug}` : `#/${route.source}`)
-      : '#/';
+      ? (_objectBack || (route.source === 'region' && route.citySlug ? `#/city/${route.citySlug}` : `#/${route.source}`))
+      : route.view === 'route' ? '#/routes' : '#/';
 
+    const routesActive = route.view === 'routes' || route.view === 'route';
     const navs = [
       [_el.navSights, source === 'sights'],
       [_el.navEnterprises, source === 'enterprises'],
       [_el.navPeople, source === 'people'],
+      [_el.navRoutes, routesActive],
       [_el.navMap, route.view === 'map'],
     ];
     navs.forEach(([el, on]) => {
@@ -312,6 +336,7 @@
       [_el.bnSights, source === 'sights'],
       [_el.bnEnterprises, source === 'enterprises'],
       [_el.bnPeople, source === 'people'],
+      [_el.bnRoutes, routesActive],
       [_el.bnMap, route.view === 'map'],
     ];
     bottoms.forEach(([el, on]) => {
@@ -331,6 +356,10 @@
       document.title = `${I18N.t('appTitle')} ${I18N.t('pageTitle')}`;
     } else if (route.view === 'section') {
       document.title = `${I18N.t(META[route.source].titleKey)} ${I18N.t('pageTitle')}`;
+    } else if (route.view === 'routes') {
+      document.title = `${I18N.t('routesTitle')} ${I18N.t('pageTitle')}`;
+    } else if (route.view === 'route') {
+      document.title = `${I18N.t('routeEyebrow')} ${I18N.t('pageTitle')}`;
     } else if (route.view === 'map') {
       document.title = `${I18N.t('mapTitle')} ${I18N.t('pageTitle')}`;
     }
@@ -404,6 +433,11 @@
         <div id="homeStatus" class="status status--error" role="status" hidden></div>
       </div>
 
+      <section class="home-routes container" id="homeRoutes" hidden>
+        <h2 class="section-title">${esc(I18N.t('homeRoutesTitle'))}</h2>
+        <div id="homeRoutesList" class="routes-list routes-list--home"></div>
+      </section>
+
       <section class="home-map container">
         <h2 class="section-title">${esc(I18N.t('homeMapTitle'))}</h2>
         <div class="home-map__frame" id="homeMap"></div>
@@ -446,6 +480,11 @@
     loadData('cities').then(cities => {
       if (!page.isConnected) return;
       renderHomeCities(cities);
+    }).catch(() => {});
+
+    loadData('routes').then(routes => {
+      if (!page.isConnected) return;
+      renderHomeRoutes(routes);
     }).catch(() => {});
   }
 
@@ -616,24 +655,28 @@
     list.appendChild(rows);
   }
 
-  /* ── Аўдыяплэйліст раздзела / горада ── */
-  function renderAudioQueue(items, source, citySlug) {
-    const mount = document.getElementById('audioQueueMount');
+  /* ── Аўдыяплэйліст раздзела / горада / маршруту ── */
+  function renderAudioQueue(items, source, citySlug, options) {
+    const opts = options || {};
+    const mount = document.getElementById(opts.mountId || 'audioQueueMount');
     if (!mount) return;
-    const tracks = orderedItems((items || []).filter(item => item && item.audio && item.title), source);
+    const rawTracks = (opts.tracks || items || []).filter(item => item && item.audio && item.title);
+    const tracks = opts.tracks ? rawTracks : orderedItems(rawTracks, source);
     if (!tracks.length) return;
 
-    const hrefFor = (item) => source === 'region'
+    const hrefFor = opts.hrefFor || ((item) => source === 'region'
       ? `#/object/region/${encodeURIComponent(citySlug || item.city_slug)}/${encodeURIComponent(item.id)}`
-      : `#/object/${source}/${encodeURIComponent(item.id)}`;
+      : `#/object/${source}/${encodeURIComponent(item.id)}`);
+    const titleKey = opts.titleKey || 'audioQueueTitle';
+    const leadKey = opts.leadKey || 'audioQueueLead';
 
     const section = document.createElement('section');
     section.className = 'audio-queue';
     section.innerHTML = `
       <div class="audio-queue__head">
         <div>
-          <span class="audio-queue__eyebrow">${esc(I18N.t('audioQueueTitle'))}</span>
-          <p class="audio-queue__lead">${esc(I18N.t('audioQueueLead'))}</p>
+          <span class="audio-queue__eyebrow">${esc(I18N.t(titleKey))}</span>
+          <p class="audio-queue__lead">${esc(I18N.t(leadKey))}</p>
         </div>
         <button class="audio-queue__start" type="button" id="aqStart">${ICONS.play}<span>${esc(I18N.t('audioQueueStart'))}</span></button>
       </div>
@@ -641,7 +684,7 @@
         <audio id="aqAudio" preload="metadata"></audio>
         <div class="audio-queue__top">
           <div class="audio-queue__meta">
-            <span class="audio-queue__eyebrow">${esc(I18N.t('audioQueueTitle'))}</span>
+            <span class="audio-queue__eyebrow">${esc(I18N.t(titleKey))}</span>
             <a class="audio-queue__title" id="aqTitle" href="#/"></a>
           </div>
           <span class="audio-queue__count" id="aqCount"></span>
@@ -684,7 +727,7 @@
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: item.title,
-          artist: I18N.t('audioQueueTitle'),
+          artist: I18N.t(titleKey),
           album: I18N.t('appTitle') || 'ЛідаГід',
         });
       } catch (e) {}
@@ -1164,6 +1207,306 @@
       else if (show && _chromeHidden) { document.body.classList.remove('nav-hidden'); _chromeHidden = false; }
       _lastScrollY = y;
     }, { passive: true });
+  }
+
+  /* ============================================================
+     МАРШРУТЫ
+     ============================================================ */
+  function formatRouteDistance(meters) {
+    const value = Number(meters) || 0;
+    if (value >= 1000) {
+      const lang = I18N.get();
+      return I18N.t('routeKm', { value: (value / 1000).toFixed(2).replace('.', lang === 'en' ? '.' : ',') });
+    }
+    return I18N.t('routeMeters', { value });
+  }
+
+  function routeCardChips(route) {
+    const count = Array.isArray(route.stops) ? route.stops.length : 0;
+    return [
+      I18N.t('routeStopsCount', { n: count }),
+      route.distance_label || formatRouteDistance(route.distance_m),
+      route.walk_label,
+      route.visit_label,
+    ].filter(Boolean);
+  }
+
+  function buildRouteCard(route) {
+    const a = document.createElement('a');
+    a.className = 'route-card';
+    a.href = `#/route/${encodeURIComponent(route.id)}`;
+    const media = route.image
+      ? `<span class="route-card__media"><img class="route-card__img" src="${esc(fixPath(route.image))}" alt="" loading="lazy" decoding="async"></span>`
+      : '';
+    const chips = routeCardChips(route).map(text => `<span class="route-chip">${esc(text)}</span>`).join('');
+    a.innerHTML = `
+      ${media}
+      <span class="route-card__body">
+        <span class="route-card__eyebrow">${esc(route.eyebrow || I18N.t('routeEyebrow'))}</span>
+        <span class="route-card__title">${esc(route.title)}</span>
+        <span class="route-card__desc">${esc(route.description || '')}</span>
+        <span class="route-card__stats">${chips}</span>
+        <span class="route-card__cta">${esc(I18N.t('routeOpen'))} <span aria-hidden="true">→</span></span>
+      </span>`;
+    return a;
+  }
+
+  function renderHomeRoutes(routes) {
+    const section = document.getElementById('homeRoutes');
+    const list = document.getElementById('homeRoutesList');
+    if (!section || !list || !Array.isArray(routes) || !routes.length) return;
+    list.innerHTML = '';
+    routes.slice(0, 2).forEach(route => {
+      if (route && route.id && route.title) list.appendChild(buildRouteCard(route));
+    });
+    if (list.children.length) section.hidden = false;
+  }
+
+  async function renderRoutes(app, page) {
+    document.documentElement.lang = I18N.get();
+    document.title = `${I18N.t('routesTitle')} ${I18N.t('pageTitle')}`;
+    page.className = 'page page--routes page__progress';
+
+    page.innerHTML = `
+      <header class="section-hero">
+        <div class="container">
+          <span class="eyebrow">${esc(I18N.t('routesEyebrow'))}</span>
+          <h1 class="section-hero__title">${esc(I18N.t('routesTitle'))}</h1>
+          <p class="routes-lead">${esc(I18N.t('routesLead'))}</p>
+        </div>
+        <div class="ornament ornament--bleed" aria-hidden="true"></div>
+      </header>
+      <div class="container">
+        <div id="routesList" class="routes-list">
+          <div class="status">${esc(I18N.t('loading'))}</div>
+        </div>
+      </div>`;
+
+    try {
+      const routes = await loadData('routes');
+      if (!page.isConnected) return;
+      const list = page.querySelector('#routesList');
+      if (!list) return;
+      list.innerHTML = '';
+      const valid = (routes || []).filter(r => r && r.id && r.title);
+      if (!valid.length) {
+        const empty = document.createElement('div');
+        empty.className = 'status status--empty';
+        empty.textContent = I18N.t('empty');
+        list.appendChild(empty);
+        return;
+      }
+      valid.forEach(route => list.appendChild(buildRouteCard(route)));
+    } catch (e) {
+      if (page.isConnected) showError(page, I18N.t('errorLoad'));
+    }
+  }
+
+  async function renderRoute(app, page, id) {
+    document.documentElement.lang = I18N.get();
+    page.className = 'page page--route page__progress';
+    page.innerHTML = `<div class="container"><div class="status">${esc(I18N.t('loading'))}</div></div>`;
+
+    let route = null;
+    const data = {};
+    try {
+      const routes = await loadData('routes');
+      route = (routes || []).find(r => String(r.id) === String(id)) || null;
+      if (!route) {
+        if (page.isConnected) showError(page, I18N.t('routeNotFound'));
+        return;
+      }
+      const sources = [...new Set((route.stops || []).map(s => s && s.source).filter(s => SOURCES.includes(s)))];
+      const pairs = await Promise.all(sources.map(async source => [source, await loadData(source)]));
+      pairs.forEach(([source, items]) => { data[source] = items; });
+    } catch (e) {
+      if (page.isConnected) showError(page, I18N.t('errorLoad'));
+      return;
+    }
+    if (!page.isConnected) return;
+
+    const stops = [];
+    (route.stops || []).forEach(stop => {
+      if (!stop) return;
+      const item = (data[stop.source] || []).find(i => String(i.id) === String(stop.id));
+      if (!item) return;
+      stops.push({
+        ...item,
+        source: stop.source,
+        originalTitle: item.title,
+        title: stop.label || item.title,
+        note: stop.note || '',
+        leg_m: Number(stop.leg_m) || 0,
+        leg_min: Number(stop.leg_min) || 0,
+        href: `#/object/${stop.source}/${encodeURIComponent(stop.id)}`,
+        stopIndex: stops.length + 1,
+      });
+    });
+
+    const returnLeg = route.return_leg || null;
+    document.title = `${route.title} ${I18N.t('pageTitle')}`;
+
+    const stats = [
+      { label: I18N.t('routeStatStops'), value: String(stops.length) },
+      { label: I18N.t('routeStatDistance'), value: route.distance_label || formatRouteDistance(route.distance_m || 0) },
+      { label: I18N.t('routeStatWalk'), value: route.walk_label || '' },
+      { label: I18N.t('routeStatWithStops'), value: route.visit_label || '' },
+    ].filter(s => s.value);
+
+    page.innerHTML = `
+      <header class="section-hero">
+        <div class="container">
+          <span class="eyebrow">${esc(route.eyebrow || I18N.t('routeEyebrow'))}</span>
+          <h1 class="section-hero__title">${esc(route.title)}</h1>
+          <p class="routes-lead">${esc(route.description || '')}</p>
+        </div>
+        <div class="ornament ornament--bleed" aria-hidden="true"></div>
+      </header>
+
+      <div class="container route-layout">
+        <div class="route-stats">
+          ${stats.map(s => `<div class="route-stat"><span class="route-stat__value">${esc(s.value)}</span><span class="route-stat__label">${esc(s.label)}</span></div>`).join('')}
+        </div>
+
+        <section class="route-map-card" aria-labelledby="routeMapTitle">
+          <h2 class="section-title" id="routeMapTitle">${esc(I18N.t('routeMapTitle'))}</h2>
+          <div class="route-map__frame" id="routeMap"></div>
+        </section>
+
+        <div id="routeAudioMount"></div>
+
+        <section class="route-stops-block" aria-labelledby="routeStopsTitle">
+          <h2 class="section-title" id="routeStopsTitle">${esc(I18N.t('routeStopsTitle'))}</h2>
+          <ol class="route-stops" id="routeStops"></ol>
+        </section>
+
+        <p class="route-note">${esc(I18N.t('routeDisclaimer'))}</p>
+      </div>`;
+
+    const stopsList = page.querySelector('#routeStops');
+    if (stopsList) {
+      stops.forEach((stop, index) => {
+        let nextLeg = null;
+        if (index < stops.length - 1) {
+          const nextStop = stops[index + 1];
+          nextLeg = { m: nextStop.leg_m, min: nextStop.leg_min };
+        } else if (returnLeg) {
+          nextLeg = { m: returnLeg.leg_m, min: returnLeg.leg_min };
+        }
+        let legText = '';
+        if (nextLeg && (nextLeg.m || nextLeg.min)) {
+          const legKey = index === stops.length - 1 ? 'routeLegToReturn' : 'routeLegToNext';
+          legText = I18N.t(legKey, {
+            distance: formatRouteDistance(nextLeg.m || 0),
+            time: I18N.t('routeWalkMin', { n: nextLeg.min || 0 }),
+          });
+        }
+
+        const li = document.createElement('li');
+        li.className = 'route-stop';
+        const a = document.createElement('a');
+        a.className = 'route-stop__link';
+        a.href = stop.href;
+        const media = stop.image
+          ? `<img class="route-stop__img" src="${esc(fixPath(stop.image))}" alt="" loading="lazy" decoding="async">`
+          : `<span class="sight-row__monogram" aria-hidden="true">${esc(firstGlyph(stop.title))}</span>`;
+        const eyebrow = I18N.t('routeStopLabel', { n: index + 1 }) +
+          (stop.originalTitle && stop.originalTitle !== stop.title ? ' · ' + stop.originalTitle : '');
+        a.innerHTML = `
+          <span class="route-stop__num" aria-hidden="true">${index + 1}</span>
+          <span class="route-stop__media route-stop__media--${esc(stop.source)}">${media}</span>
+          <span class="route-stop__body">
+            <span class="route-stop__eyebrow">${esc(eyebrow)}</span>
+            <span class="route-stop__title">${esc(stop.title)}</span>
+            ${stop.note ? `<span class="route-stop__note">${esc(stop.note)}</span>` : ''}
+            ${legText ? `<span class="route-stop__leg">${esc(legText)}</span>` : ''}
+          </span>
+          <span class="route-stop__arrow" aria-hidden="true">→</span>`;
+        li.appendChild(a);
+        stopsList.appendChild(li);
+      });
+
+      if (returnLeg && stops.length) {
+        const li = document.createElement('li');
+        li.className = 'route-stop route-stop--return';
+        const time = I18N.t('routeWalkMin', { n: returnLeg.leg_min || 0 });
+        li.innerHTML = `
+          <span class="route-stop__num" aria-hidden="true">↺</span>
+          <span class="route-stop__body">
+            <span class="route-stop__eyebrow">${esc(I18N.t('routeFinishLabel'))}</span>
+            <span class="route-stop__title">${esc(returnLeg.label || '')}</span>
+            ${returnLeg.note ? `<span class="route-stop__note">${esc(returnLeg.note)}</span>` : ''}
+            <span class="route-stop__leg">${esc(formatRouteDistance(returnLeg.leg_m || 0) + ' · ' + time)}</span>
+          </span>`;
+        stopsList.appendChild(li);
+      }
+    }
+
+    initRouteMap('routeMap', stops);
+    renderAudioQueue(stops, 'route', null, {
+      mountId: 'routeAudioMount',
+      tracks: stops,
+      hrefFor: stop => stop.href,
+      titleKey: 'routeAudioTitle',
+      leadKey: 'routeAudioLead',
+    });
+  }
+
+  function initRouteMap(containerId, stops) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const points = (stops || []).filter(s => s.lat && s.lng);
+    if (typeof L === 'undefined') {
+      el.classList.add('route-map__fallback');
+      el.innerHTML = `<p>${esc(I18N.t('mapOffline'))}</p>`;
+      return;
+    }
+    if (!points.length) { el.hidden = true; return; }
+
+    const map = L.map(containerId, { zoomControl: true, scrollWheelZoom: false })
+      .setView([points[0].lat, points[0].lng], 15);
+    _maps.push(map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19,
+    }).addTo(map);
+
+    const coords = points.map(p => [p.lat, p.lng]);
+    const brick = (getComputedStyle(document.documentElement).getPropertyValue('--brick') || '').trim() || '#9c3b2a';
+    L.polyline([...coords, coords[0]], { color: brick, weight: 4, opacity: 0.85, lineJoin: 'round' }).addTo(map);
+
+    points.forEach((stop, index) => {
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="map-pin map-pin--route${index === 0 ? ' map-pin--route-start' : ''}">${index + 1}</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -15],
+      });
+      const marker = L.marker([stop.lat, stop.lng], { icon, title: stop.title }).addTo(map);
+      const popup = document.createElement('div');
+      popup.className = 'map-popup';
+      if (stop.image) {
+        const img = document.createElement('img');
+        img.className = 'map-popup__img';
+        img.src = fixPath(stop.image);
+        img.alt = stop.title;
+        img.style.objectPosition = stop.source === 'people' ? 'top' : '';
+        popup.appendChild(img);
+      }
+      const src = document.createElement('span');
+      src.className = 'map-popup__source';
+      src.textContent = I18N.t('routeStopLabel', { n: index + 1 });
+      const lnk = document.createElement('a');
+      lnk.className = 'map-popup__title';
+      lnk.href = stop.href;
+      lnk.textContent = stop.title;
+      popup.append(src, lnk);
+      marker.bindPopup(popup, { maxWidth: 230, className: 'map-popup-wrap' });
+      marker.on('click', () => map.setView([stop.lat, stop.lng], 16));
+    });
+
+    map.fitBounds(coords, { padding: [32, 32] });
   }
 
   /* ============================================================

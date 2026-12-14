@@ -19,6 +19,7 @@
 - Другие города: только достопримечательности, единый список.
 - Белорусская, русская и английская версии.
 - Аудиогид, аудиоплейлист раздела, загрузка аудио для офлайна, карта Leaflet, мини-тесты, QR-код и «Поделиться».
+- Маршруты: список маршрутов, карта с нумерованными точками и линией пути, расчёт длины и времени, аудиоплейлист по остановкам и переходы к объектам.
 - Кластеризация меток на карте и нижняя навигация на мобильном.
 - Офлайн-режим (service worker).
 
@@ -28,7 +29,7 @@
 index.html · welcome.html · manifest.json · sw.js
 css/ · js/
 data/sights*.json · data/enterprises*.json · data/people*.json
-data/cities*.json · data/region*.json
+data/cities*.json · data/region*.json · data/routes*.json
 assets/images/ · assets/audio/ · assets/region/
 tools/
 ```
@@ -38,6 +39,8 @@ tools/
 - `#/` — главная.
 - `#/sights`, `#/enterprises`, `#/people` — разделы Лиды.
 - `#/object/<source>/<id>` — объект Лиды.
+- `#/routes` — список пешеходных маршрутов.
+- `#/route/<id>` — маршрут: карта, статистика, аудиогид и список остановок.
 - `#/map` — карта Лиды.
 - `#/city/<slug>` — город области.
 - `#/object/region/<slug>/<id>` — объект города области.
