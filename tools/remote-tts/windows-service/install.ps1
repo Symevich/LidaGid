@@ -94,13 +94,25 @@ try {
     Log 'Installing PyTorch (CUDA 12.8 wheel, offline)...'
     $code = Run-Pip @('install', '--no-index', '--find-links', $wheelhouse, '--disable-pip-version-check', 'torch==2.9.1+cu128', 'torchaudio==2.9.1+cu128')
     if ($code -ne 0) {
-        Log 'CUDA PyTorch installation failed; trying any torch wheel in the wheelhouse...'
+        Log 'Offline CUDA PyTorch install failed; trying any torch wheel in the wheelhouse...'
         $code = Run-Pip @('install', '--no-index', '--find-links', $wheelhouse, '--disable-pip-version-check', 'torch', 'torchaudio')
-        if ($code -ne 0) { throw 'PyTorch installation failed; see install.log' }
     }
+    if ($code -ne 0) {
+        Log 'Offline PyTorch install failed; trying online fallback (requires internet)...'
+        $code = Run-Pip @('install', '--disable-pip-version-check', 'torch==2.9.1+cu128', 'torchaudio==2.9.1+cu128', '--index-url', 'https://download.pytorch.org/whl/cu128', '--extra-index-url', 'https://pypi.org/simple')
+    }
+    if ($code -ne 0) {
+        Log 'CUDA PyTorch online install failed; trying default PyPI PyTorch...'
+        $code = Run-Pip @('install', '--disable-pip-version-check', 'torch', 'torchaudio')
+    }
+    if ($code -ne 0) { throw 'PyTorch installation failed; see install.log' }
 
     Log 'Installing Coqui XTTS-v2 and audio codec (offline)...'
-    $code = Run-Pip @('install', '--no-index', '--find-links', $wheelhouse, '--disable-pip-version-check', 'coqui-tts==0.28.0', 'torchcodec==1.0.0', 'six==1.17.0')
+    $code = Run-Pip @('install', '--no-index', '--find-links', $wheelhouse, '--disable-pip-version-check', 'coqui-tts==0.28.0', 'torchcodec==0.9.1', 'six==1.17.0')
+    if ($code -ne 0) {
+        Log 'Offline Coqui install failed; trying online fallback (requires internet)...'
+        $code = Run-Pip @('install', '--disable-pip-version-check', 'coqui-tts==0.28.0', 'torchcodec==0.9.1', 'six==1.17.0')
+    }
     if ($code -ne 0) { throw 'Coqui XTTS-v2 dependency installation failed; see install.log' }
 
     Log 'Copying worker files and reference voices...'
