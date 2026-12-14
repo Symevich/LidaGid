@@ -162,8 +162,9 @@
     if (avgPerChar == null && telemetry && num(telemetry.total_chars) > 0 && num(telemetry.total_synth_s) > 0) {
       avgPerChar = num(telemetry.total_synth_s) / num(telemetry.total_chars);
     }
-    let rtf = audioNew > 0 && wallNew > 0 ? wallNew / audioNew : null;
-    if (rtf == null && telemetry && num(telemetry.avg_rtf) > 0) rtf = num(telemetry.avg_rtf);
+    // Prefer the GPU worker's own synthesis timing when available; otherwise use wall time of finished jobs.
+    let rtf = telemetry && num(telemetry.avg_rtf) > 0 ? num(telemetry.avg_rtf) : null;
+    if (rtf == null && audioNew > 0 && wallNew > 0) rtf = wallNew / audioNew;
     let eta = null;
     if (status === 'completed') eta = 0;
     else if (status === 'running' && avgPerChar != null && remainingChars > 0) eta = avgPerChar * remainingChars;
