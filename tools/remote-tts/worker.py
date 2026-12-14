@@ -156,10 +156,17 @@ class XttsEngine:
         self.torch = torch
         if device in (None, "", "auto"):
             device = "cuda" if torch.cuda.is_available() else "cpu"
-        self.device = device
         log(f"loading {MODEL_NAME} on {device} ...")
         t0 = time.time()
-        self.tts = TTS(MODEL_NAME).to(device)
+        try:
+            self.tts = TTS(MODEL_NAME).to(device)
+        except Exception as exc:  # noqa: BLE001
+            if device == "cpu":
+                raise
+            log(f"GPU initialisation failed ({exc!r}); falling back to CPU")
+            device = "cpu"
+            self.tts = TTS(MODEL_NAME).to("cpu")
+        self.device = device
         self.sample_rate = int(getattr(self.tts.synthesizer, "output_sample_rate", 24000) or 24000)
         self.lock = threading.Lock()
         self.voices = {}

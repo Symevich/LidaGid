@@ -205,6 +205,7 @@ try {
         $lines | ForEach-Object { Write-Host $_ -ForegroundColor Green }
         Write-Host ''
         Write-Host 'Send the LAN URL to the laptop (also saved in C:\LidaGidTTS\URL.txt).' -ForegroundColor Cyan
+        Read-Host 'Press Enter to close this window' | Out-Null
     } else {
         Log 'Service did not become healthy in time.'
         if (Test-Path (Join-Path $logs 'worker.log')) {
@@ -216,5 +217,6 @@ try {
 } catch {
     Log "ERROR: $($_.Exception.Message)"
     Write-Host "Installation failed: $($_.Exception.Message)" -ForegroundColor Red
+    Read-Host 'Press Enter to close this window' | Out-Null
     exit 1
 }
