@@ -18,6 +18,8 @@ import sys
 import threading
 import time
 import traceback
+import urllib.parse
+import urllib.request
 import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -26,14 +28,100 @@ HERE = Path(__file__).resolve().parent
 VOICES = HERE / "voices"
 MODEL_NAME = "tts_models/multilingual/multi-dataset/xtts_v2"
 LANGUAGES = ("ru", "en")
+GITHUB_REPO = "Symevich/LidaGid"
+GITHUB_BRANCH = "main"
+RAW_BASE = f"https://raw.githubusercontent.com/{GITHUB_REPO}/{GITHUB_BRANCH}/tools/remote-tts/"
+TREE_API = f"https://api.github.com/repos/{GITHUB_REPO}/git/trees/{GITHUB_BRANCH}?recursive=1"
+REMOTE_PREFIX = "tools/remote-tts/"
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 os.environ.setdefault("COQUI_TOS_AGREED", "1")
 
+# Bundled FFmpeg shared DLLs (needed by torchcodec to decode reference WAVs on a clean PC).
+_BUNDLED_FFMPEG = HERE.parent / "ffmpeg" / "bin"
+if _BUNDLED_FFMPEG.is_dir():
+    os.environ["PATH"] = str(_BUNDLED_FFMPEG) + os.pathsep + os.environ.get("PATH", "")
+    try:
+        os.add_dll_directory(str(_BUNDLED_FFMPEG))
+    except (AttributeError, OSError):
+        pass
+
 
 def log(*args) -> None:
     print(time.strftime("[%H:%M:%S]"), *args, flush=True)
+
+
+def http_get(url: str, timeout: int = 30) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "LidaGidTTS-worker/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return res.read()
+
+
+class AutoUpdater(threading.Thread):
+    """Pull updates of tools/remote-tts from GitHub in the background."""
+
+    def __init__(self, app_dir: Path, interval: int, lock: threading.Lock, on_restart) -> None:
+        super().__init__(daemon=True, name="lidagid-auto-update")
+        self.app_dir = app_dir
+        self.interval = max(30, int(interval))
+        self.lock = lock
+        self.on_restart = on_restart
+        self.stop_event = threading.Event()
+
+    def run(self) -> None:
+        # Give the model and HTTP server time to settle, then check periodically.
+        if self.stop_event.wait(15):
+            return
+        while not self.stop_event.is_set():
+            self.check_once()
+            if self.stop_event.wait(self.interval):
+                return
+
+    def check_once(self) -> None:
+        version_file = self.app_dir / "version.txt"
+        local_version = version_file.read_text(encoding="utf-8").strip() if version_file.exists() else ""
+        try:
+            stamp = str(int(time.time()))
+            remote_version = http_get(f"{RAW_BASE}version.txt?t={stamp}", timeout=20).decode("utf-8").strip()
+            if not remote_version or remote_version == local_version:
+                return
+            log(f"auto-update: found {remote_version} (local {local_version or 'none'})")
+            tree = json.loads(http_get(TREE_API, timeout=30).decode("utf-8"))
+            downloads: list[tuple[Path, bytes]] = []
+            for entry in tree.get("tree", []):
+                if entry.get("type") != "blob":
+                    continue
+                path = entry.get("path", "")
+                if not path.startswith(REMOTE_PREFIX):
+                    continue
+                rel = Path(path[len(REMOTE_PREFIX):])
+                if not rel.parts or "__pycache__" in rel.parts or rel.suffix == ".pyc":
+                    continue
+                url = RAW_BASE + urllib.parse.quote(rel.as_posix()) + f"?t={stamp}"
+                data = http_get(url, timeout=120)
+                target = self.app_dir / rel
+                if not target.exists() or target.read_bytes() != data:
+                    downloads.append((rel, data))
+            if not downloads:
+                version_file.write_text(remote_version + "\n", encoding="utf-8")
+                return
+            restart_needed = any(rel.name == "worker.py" or (rel.parts and rel.parts[0] == "voices")
+                                 for rel, _ in downloads)
+            with self.lock:
+                for rel, data in downloads:
+                    target = self.app_dir / rel
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    tmp = target.with_name(target.name + ".upd")
+                    tmp.write_bytes(data)
+                    os.replace(tmp, target)
+                version_file.write_text(remote_version + "\n", encoding="utf-8")
+            log("auto-update: applied " + ", ".join(str(rel) for rel, _ in downloads))
+            if restart_needed:
+                log("auto-update: restarting worker to load the updated code/voices")
+                self.on_restart()
+        except Exception as exc:  # noqa: BLE001
+            log(f"auto-update check failed: {exc!r}")
 
 
 def lan_ips() -> list[str]:
@@ -195,11 +283,22 @@ def main() -> int:
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--device", default="auto", help="auto, cuda, cuda:0 or cpu")
+    parser.add_argument("--auto-update", action="store_true", help="check GitHub for worker updates in the background")
+    parser.add_argument("--update-interval", type=int,
+                        default=int(os.environ.get("LIDAGID_UPDATE_INTERVAL", "300") or "300"),
+                        help="seconds between update checks (default 300)")
     args = parser.parse_args()
 
     engine = XttsEngine(args.device)
     Handler.engine = engine
     server = ThreadingHTTPServer((args.host, args.port), Handler)
+    if args.auto_update:
+        def _restart() -> None:
+            time.sleep(1.5)
+            os._exit(1)
+
+        AutoUpdater(HERE, args.update_interval, engine.lock, _restart).start()
+        log(f"auto-update enabled (every {args.update_interval}s)")
     print("=" * 64, flush=True)
     print("READY — XTTS-v2 worker is listening. Send this URL to the laptop:", flush=True)
     for ip in lan_ips():

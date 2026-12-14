@@ -51,6 +51,13 @@ Send the printed `http://...:8765` URL to the assistant — the laptop will run
 `tools/tts-remote.py --server <URL>`, send the rewritten texts and collect the
 finished audio.
 
+For a clean Windows PC without Python/Git, use the offline flash package built
+from `windows-service/` (bundled Python, wheels, model, NSSM service and
+background auto-update). Run `install.bat` from the flash drive; the service is
+named `LidaGidTTS`, starts automatically with Windows and checks GitHub
+(`tools/remote-tts/version.txt`) every 5 minutes.
+
 API (for reference):
 - `GET /health` → JSON with status, model, device, sample rate, languages.
 - `POST /synthesize` with JSON `{"text": "...", "language": "ru"|"en"}` → WAV.
+- `--auto-update` → background updater (enabled by the Windows service).
