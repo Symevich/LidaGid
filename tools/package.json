@@ -3,7 +3,7 @@
   "private": true,
   "description": "Checks for the LidaGid SPA: routing, data/asset consistency, i18n, share modal and QR encoding.",
   "scripts": {
-    "test": "node test-app.mjs && node verify-share.mjs && node verify-qr.js && node verify-svg-qr.mjs && node check-data.mjs && node check-assets.mjs && node check-i18n.mjs",
+    "test": "node test-app.mjs && node verify-share.mjs && node verify-qr.js && node verify-svg-qr.mjs && node check-data.mjs && node check-assets.mjs && node check-i18n.mjs && node check-tts-texts.mjs",
     "test:app": "node test-app.mjs",
     "test:share": "node verify-share.mjs",
     "test:qr": "node verify-qr.js && node verify-svg-qr.mjs",
