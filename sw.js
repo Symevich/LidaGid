@@ -11,7 +11,7 @@
    Пры змене статыкі паднімайце VERSION ніжэй.
    ============================================================ */
 
-const VERSION = 'v130';
+const VERSION = 'v131';
 
 const SHELL_CACHE  = `lidagid-shell-${VERSION}`;
 const MEDIA_CACHE  = `lidagid-media-${VERSION}`;
